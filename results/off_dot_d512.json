@@ -1,0 +1,192 @@
+{
+ "config": {
+  "proc": "/root/autodl-tmp/jobprep/recsys/data/proc",
+  "protocol": "official",
+  "days": "7,8",
+  "head": "dot",
+  "feat": "sid,emb",
+  "no_lv": false,
+  "xattn": false,
+  "d": 512,
+  "layers": 6,
+  "heads": 8,
+  "L": 64,
+  "S": 32,
+  "H": 50,
+  "min_len": 20,
+  "epochs": 2,
+  "bs": 256,
+  "lr": 0.0005,
+  "warmup": 500,
+  "beam": 200,
+  "quota": [
+   0.1,
+   0.2,
+   0.3
+  ],
+  "quota_beam": 100,
+  "eval_bs": 256,
+  "eval_max": 30000,
+  "dot_pos": 4096,
+  "dot_neg": 4096,
+  "temp": 0.05,
+  "log_every": 400,
+  "seed": 0,
+  "save": "/root/autodl-tmp/jobprep/recsys/ckpt/off_dot_d512.pt",
+  "load": "",
+  "eval_only": false,
+  "cold": false,
+  "out": "/root/autodl-tmp/jobprep/recsys/results/off_dot_d512.json"
+ },
+ "n_params": 21867520,
+ "rounds": [
+  {
+   "n_query": 30000,
+   "pool": {
+    "HR@10": 0.0114,
+    "NDCG@10": 0.00561,
+    "HR@20": 0.0191,
+    "NDCG@20": 0.00754,
+    "HR@50": 0.03437,
+    "NDCG@50": 0.01052,
+    "HR@100": 0.05427,
+    "NDCG@100": 0.01374,
+    "HR@200": 0.08013,
+    "NDCG@200": 0.01735,
+    "fresh_target": {
+     "HR@50": 0.05396,
+     "HR@200": 0.11354
+    },
+    "old_target": {
+     "HR@50": 0.01745,
+     "HR@200": 0.0513
+    },
+    "fresh_share@50": 0.51581,
+    "fresh_share@K": 0.44822,
+    "ms_per_query": 0.511
+   },
+   "fresh_pool": 861646,
+   "target_fresh_rate": 0.46326666666666666,
+   "target_in_seen_rate_sample": 0.0124,
+   "pop": {
+    "HR@10": 0.0039,
+    "NDCG@10": 0.00166,
+    "HR@20": 0.00723,
+    "NDCG@20": 0.00249,
+    "HR@50": 0.01433,
+    "NDCG@50": 0.0039,
+    "HR@100": 0.02177,
+    "NDCG@100": 0.0051,
+    "HR@200": 0.03267,
+    "NDCG@200": 0.00661,
+    "fresh_target": {
+     "HR@50": 0.02087,
+     "HR@200": 0.04353
+    },
+    "old_target": {
+     "HR@50": 0.00869,
+     "HR@200": 0.02329
+    },
+    "fresh_share@50": 0.5401
+   },
+   "pool+seen": {
+    "HR@10": 0.013,
+    "NDCG@10": 0.00656,
+    "HR@20": 0.02083,
+    "NDCG@20": 0.00854,
+    "HR@50": 0.03703,
+    "NDCG@50": 0.01171,
+    "HR@100": 0.05723,
+    "NDCG@100": 0.01496,
+    "HR@200": 0.08227,
+    "NDCG@200": 0.01845,
+    "fresh_target": {
+     "HR@50": 0.05713,
+     "HR@200": 0.11577
+    },
+    "old_target": {
+     "HR@50": 0.01969,
+     "HR@200": 0.05335
+    },
+    "fresh_share@50": 0.50279,
+    "fresh_share@K": 0.44096,
+    "ms_per_query": 0.49
+   },
+   "day": 7
+  },
+  {
+   "n_query": 30000,
+   "pool": {
+    "HR@10": 0.01267,
+    "NDCG@10": 0.00662,
+    "HR@20": 0.02183,
+    "NDCG@20": 0.00891,
+    "HR@50": 0.04063,
+    "NDCG@50": 0.01259,
+    "HR@100": 0.06347,
+    "NDCG@100": 0.01627,
+    "HR@200": 0.09477,
+    "NDCG@200": 0.02063,
+    "fresh_target": {
+     "HR@50": 0.0534,
+     "HR@200": 0.11762
+    },
+    "old_target": {
+     "HR@50": 0.02911,
+     "HR@200": 0.07414
+    },
+    "fresh_share@50": 0.39624,
+    "fresh_share@K": 0.3483,
+    "ms_per_query": 0.712
+   },
+   "fresh_pool": 871187,
+   "target_fresh_rate": 0.4744,
+   "target_in_seen_rate_sample": 0.0136,
+   "pop": {
+    "HR@10": 0.00587,
+    "NDCG@10": 0.00367,
+    "HR@20": 0.0089,
+    "NDCG@20": 0.00444,
+    "HR@50": 0.0168,
+    "NDCG@50": 0.00596,
+    "HR@100": 0.02813,
+    "NDCG@100": 0.00779,
+    "HR@200": 0.04233,
+    "NDCG@200": 0.00978,
+    "fresh_target": {
+     "HR@50": 0.02361,
+     "HR@200": 0.05635
+    },
+    "old_target": {
+     "HR@50": 0.01065,
+     "HR@200": 0.02968
+    },
+    "fresh_share@50": 0.54222
+   },
+   "pool+seen": {
+    "HR@10": 0.0148,
+    "NDCG@10": 0.00793,
+    "HR@20": 0.02413,
+    "NDCG@20": 0.01029,
+    "HR@50": 0.04377,
+    "NDCG@50": 0.01415,
+    "HR@100": 0.06703,
+    "NDCG@100": 0.01792,
+    "HR@200": 0.09767,
+    "NDCG@200": 0.02219,
+    "fresh_target": {
+     "HR@50": 0.05734,
+     "HR@200": 0.11987
+    },
+    "old_target": {
+     "HR@50": 0.03152,
+     "HR@200": 0.07763
+    },
+    "fresh_share@50": 0.39411,
+    "fresh_share@K": 0.34828,
+    "ms_per_query": 0.698
+   },
+   "day": 8
+  }
+ ]
+}

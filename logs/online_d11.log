@@ -1,0 +1,49 @@
+/root/autodl-tmp/jobprep/recsys/code/genrec/multichannel_eval.py:29: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  m.load_state_dict(torch.load(path, map_location=DEV))
+13:10:34 历史：day7
+13:10:39 历史：day8
+13:10:44 历史：day9
+13:10:49 历史：day10
+13:11:07 池 4,785,719，当天新视频 744,428，池内点击 10,095,579；查询 tune 10,000 / test 30,000
+13:11:38 tune：主召回收集完（31s），新视频目标 0.147，长播目标 0.745
+13:11:50   m60：热门 + 新视频通道（12s） w0.5 0.1163 w1.0 0.1721 w2.0 0.1728 w4.0 0.1483 w8.0 0.1326 rt_only 0.1020
+13:12:11   m5：热门 + 新视频通道（22s） w0.5 0.1299 w1.0 0.1980 w2.0 0.1952 w4.0 0.1640 w8.0 0.1483 rt_only 0.1184
+13:12:33   m5_d30：热门 + 新视频通道（22s） w0.5 0.0993 w1.0 0.1891 w2.0 0.2231 w4.0 0.1939 w8.0 0.1741 rt_only 0.1401
+13:12:55   m5_d120：热门 + 新视频通道（22s） w0.5 0.1252 w1.0 0.2109 w2.0 0.2122 w4.0 0.1878 w8.0 0.1605 rt_only 0.1347
+13:12:55 选定新视频通道权重 {'m60': 2.0, 'm5': 1.0, 'm5_d30': 2.0, 'm5_d120': 2.0}
+13:14:31 test：主召回收集完（93s），新视频目标 0.153，长播目标 0.748
+13:14:57   m60：热门 + 新视频通道（26s） w2.0 0.1827 rt_only 0.1076
+13:15:29   m5：热门 + 新视频通道（32s） w1.0 0.2084 rt_only 0.1239
+13:16:00   m5_d30：热门 + 新视频通道（32s） w2.0 0.2396 rt_only 0.1485
+13:16:32   m5_d120：热门 + 新视频通道（32s） w2.0 0.2308 rt_only 0.1435
+13:16:42 gen K=50: 热度 m5_d30，gen|K50|m5_d30|hot0.6|fresh0.2，测试 HR 0.0523（m60 0.0408，单路 0.0265，m60 热门 0.0292），新内容占比 0.328
+13:16:45 gen K=200: 热度 m5_d30，gen|K200|m5_d30|hot0.5|fresh0.2，测试 HR 0.1087（m60 0.0864，单路 0.0538，m60 热门 0.0627），新内容占比 0.284
+13:16:47 dot K=50: 热度 m5_d30，dot|K50|m5_d30|hot0.6|fresh0.3，测试 HR 0.0532（m60 0.0417，单路 0.0257，m60 热门 0.0292），新内容占比 0.417
+13:16:50 dot K=200: 热度 m5_d30，dot|K200|m5_d30|hot0.5|fresh0.3，测试 HR 0.1092（m60 0.0849，单路 0.0572，m60 热门 0.0627），新内容占比 0.377
+13:16:51   个性化配额 gen K=50 占比 ge 0.0: 统一 0.0523（占比 0.328） 个性化 0.0530（占比 0.383） ['hot0.5|fresh0.1', 'hot0.5|fresh0.4', 'hot0.7|fresh0.3']
+13:16:51   个性化配额 gen K=50 占比 ge 0.4: 统一 0.0530（占比 0.486） 个性化 0.0536（占比 0.406） ['hot0.5|fresh0.1', 'hot0.5|fresh0.4', 'hot0.6|fresh0.4']
+13:16:52   个性化配额 gen K=50 占比 ge 0.5: 统一 0.0533（占比 0.506） 个性化 0.0535（占比 0.512） ['hot0.5|fresh0.3', 'hot0.6|fresh0.5', 'hot0.3|fresh0.5']
+13:16:53   个性化配额 gen K=50 占比 ge 0.6: 统一 0.0517（占比 0.603） 个性化 0.0517（占比 0.603） ['hot0.7|fresh0.5', 'hot0.7|fresh0.5', 'hot0.7|fresh0.5']
+13:16:53   个性化配额 gen K=50 占比 le 0.1: 统一 0.0410（占比 0.093） 个性化 0.0412（占比 0.100） ['hot0.1|fresh0.0', 'hot0.1|fresh0.1', 'hot0.2|fresh0.1']
+13:16:54   个性化配额 gen K=50 占比 le 0.2: 统一 0.0480（占比 0.195） 个性化 0.0477（占比 0.197） ['hot0.6|fresh0.0', 'hot0.2|fresh0.1', 'hot0.3|fresh0.2']
+13:16:55   个性化配额 gen K=50 占比 le 0.3: 统一 0.0509（占比 0.246） 个性化 0.0526（占比 0.300） ['hot0.5|fresh0.1', 'hot0.6|fresh0.1', 'hot0.7|fresh0.3']
+13:16:55   个性化配额 gen K=200 占比 ge 0.0: 统一 0.1087（占比 0.284） 个性化 0.1097（占比 0.351） ['hot0.7|fresh0.1', 'hot0.3|fresh0.3', 'hot0.5|fresh0.4']
+13:16:56   个性化配额 gen K=200 占比 ge 0.4: 统一 0.1079（占比 0.465） 个性化 0.1086（占比 0.403） ['hot0.7|fresh0.2', 'hot0.3|fresh0.3', 'hot0.4|fresh0.5']
+13:16:57   个性化配额 gen K=200 占比 ge 0.5: 统一 0.1057（占比 0.545） 个性化 0.1058（占比 0.511） ['hot0.5|fresh0.4', 'hot0.2|fresh0.5', 'hot0.4|fresh0.5']
+13:16:57   个性化配额 gen K=200 占比 le 0.1: 统一 0.0905（占比 0.085） 个性化 0.0926（占比 0.101） ['hot0.2|fresh0.0', 'hot0.4|fresh0.0', 'hot0.5|fresh0.0']
+13:16:58   个性化配额 gen K=200 占比 le 0.2: 统一 0.1047（占比 0.201） 个性化 0.1059（占比 0.201） ['hot0.5|fresh0.0', 'hot0.4|fresh0.1', 'hot0.5|fresh0.2']
+13:16:59   个性化配额 gen K=200 占比 le 0.3: 统一 0.1087（占比 0.284） 个性化 0.1100（占比 0.295） ['hot0.7|fresh0.1', 'hot0.4|fresh0.2', 'hot0.5|fresh0.3']
+13:16:59   个性化配额 dot K=50 占比 ge 0.0: 统一 0.0532（占比 0.417） 个性化 0.0536（占比 0.398） ['hot0.6|fresh0.1', 'hot0.5|fresh0.4', 'hot0.8|fresh0.3']
+13:17:00   个性化配额 dot K=50 占比 ge 0.4: 统一 0.0532（占比 0.417） 个性化 0.0540（占比 0.424） ['hot0.6|fresh0.1', 'hot0.5|fresh0.4', 'hot0.8|fresh0.4']
+13:17:01   个性化配额 dot K=50 占比 ge 0.5: 统一 0.0531（占比 0.507） 个性化 0.0524（占比 0.504） ['hot0.6|fresh0.3', 'hot0.4|fresh0.5', 'hot0.8|fresh0.4']
+13:17:01   个性化配额 dot K=50 占比 ge 0.6: 统一 0.0516（占比 0.603） 个性化 0.0516（占比 0.603） ['hot0.7|fresh0.5', 'hot0.7|fresh0.5', 'hot0.7|fresh0.5']
+13:17:02   个性化配额 dot K=50 占比 le 0.1: 统一 0.0372（占比 0.081） 个性化 0.0394（占比 0.099） ['hot0.2|fresh0.0', 'hot0.2|fresh0.0', 'hot0.1|fresh0.1']
+13:17:02   个性化配额 dot K=50 占比 le 0.2: 统一 0.0467（占比 0.181） 个性化 0.0488（占比 0.198） ['hot0.5|fresh0.0', 'hot0.6|fresh0.1', 'hot0.3|fresh0.1']
+13:17:03   个性化配额 dot K=50 占比 le 0.3: 统一 0.0509（占比 0.271） 个性化 0.0528（占比 0.302） ['hot0.5|fresh0.1', 'hot0.6|fresh0.2', 'hot0.7|fresh0.2']
+13:17:04   个性化配额 dot K=200 占比 ge 0.0: 统一 0.1092（占比 0.377） 个性化 0.1084（占比 0.311） ['hot0.5|fresh0.1', 'hot0.3|fresh0.2', 'hot0.5|fresh0.4']
+13:17:04   个性化配额 dot K=200 占比 ge 0.4: 统一 0.1079（占比 0.467） 个性化 0.1100（占比 0.404） ['hot0.5|fresh0.2', 'hot0.4|fresh0.4', 'hot0.5|fresh0.4']
+13:17:05   个性化配额 dot K=200 占比 ge 0.5: 统一 0.1060（占比 0.534） 个性化 0.1059（占比 0.506） ['hot0.3|fresh0.5', 'hot0.3|fresh0.4', 'hot0.4|fresh0.5']
+13:17:06   个性化配额 dot K=200 占比 le 0.1: 统一 0.0848（占比 0.090） 个性化 0.0866（占比 0.101） ['hot0.1|fresh0.0', 'hot0.3|fresh0.0', 'hot0.4|fresh0.0']
+13:17:06   个性化配额 dot K=200 占比 le 0.2: 统一 0.1034（占比 0.193） 个性化 0.1025（占比 0.200） ['hot0.5|fresh0.0', 'hot0.2|fresh0.1', 'hot0.5|fresh0.2']
+13:17:07   个性化配额 dot K=200 占比 le 0.3: 统一 0.1083（占比 0.290） 个性化 0.1073（占比 0.282） ['hot0.5|fresh0.1', 'hot0.3|fresh0.1', 'hot0.5|fresh0.4']
+13:17:07 完成 ../../results/online/online_d11.json 6.7 分钟

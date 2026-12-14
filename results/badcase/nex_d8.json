@@ -1,0 +1,346 @@
+{
+ "config": {
+  "proc": "/root/autodl-tmp/jobprep/recsys/data/proc",
+  "gen_ckpt": "/root/autodl-tmp/jobprep/recsys/ckpt/nex_gen_d512.pt",
+  "dot_ckpt": "/root/autodl-tmp/jobprep/recsys/ckpt/nex_dot_d512.pt",
+  "first_day": 7,
+  "day": 8,
+  "protocol": "nextday",
+  "sameday": false,
+  "d": 512,
+  "layers": 6,
+  "heads": 8,
+  "L": 64,
+  "n": 30000,
+  "bs": 128,
+  "out": "/root/autodl-tmp/jobprep/recsys/results/badcase/nex_d8"
+ },
+ "n_test_all": 114000,
+ "n": 30000,
+ "overall": {
+  "gen_con_HR@10": 0.0056,
+  "gen_con_HR@50": 0.0214,
+  "gen_free_HR@50": 0.019833333333333335,
+  "gen_free_beam50_HR@10": 0.004733333333333333,
+  "gen_free_beam50_HR@50": 0.0169,
+  "target_in_pool": 1.0,
+  "target_banned": 0.0031,
+  "dot_HR@10": 0.0074,
+  "dot_HR@50": 0.023033333333333333,
+  "dot_HR@200": 0.0509,
+  "gen_con_HR@200": 0.04786666666666667
+ },
+ "gen_miss_cause": {
+  "搜索错误（目标分数够进前 50，被 beam 剪掉）": 0.0022,
+  "模型错误（目标分数排不进前 50）": 0.9946,
+  "目标被已看屏蔽": 0.0032
+ },
+ "model_error_gap_quantiles": {
+  "p10": 2.358,
+  "p25": 7.066,
+  "p50": 35.812,
+  "p75": 45.389,
+  "p90": 52.961
+ },
+ "dot_rank_quantiles": {
+  "p10": 755,
+  "p25": 6453,
+  "p50": 42306,
+  "p75": 174966,
+  "p90": 460458
+ },
+ "l1_rank_share": {
+  "<1": 0.1215,
+  "<5": 0.3242,
+  "<20": 0.5759,
+  "<50": 0.7598,
+  "<200": 0.9642
+ },
+ "miss_l1_rank_share": {
+  "<1": 0.1177,
+  "<5": 0.3168,
+  "<20": 0.5685,
+  "<50": 0.7545
+ },
+ "buckets": [
+  {
+   "name": "物料发布了几天",
+   "rows": [
+    {
+     "bucket": "当天",
+     "share": 0.1727,
+     "gen_HR@50": 0.0,
+     "dot_HR@50": 0.0019,
+     "gen_miss_share": 0.1764
+    },
+    {
+     "bucket": "1 天",
+     "share": 0.5114,
+     "gen_HR@50": 0.0306,
+     "dot_HR@50": 0.0336,
+     "gen_miss_share": 0.5066
+    },
+    {
+     "bucket": "2-3 天",
+     "share": 0.2371,
+     "gen_HR@50": 0.0236,
+     "dot_HR@50": 0.0228,
+     "gen_miss_share": 0.2366
+    },
+    {
+     "bucket": "4 天以上",
+     "share": 0.0788,
+     "gen_HR@50": 0.0017,
+     "dot_HR@50": 0.0013,
+     "gen_miss_share": 0.0804
+    }
+   ]
+  },
+  {
+   "name": "目标当天总点击数",
+   "rows": [
+    {
+     "bucket": "1-10",
+     "share": 0.1911,
+     "gen_HR@50": 0.0,
+     "dot_HR@50": 0.0005,
+     "gen_miss_share": 0.1953
+    },
+    {
+     "bucket": "11-100",
+     "share": 0.3624,
+     "gen_HR@50": 0.0018,
+     "dot_HR@50": 0.0025,
+     "gen_miss_share": 0.3696
+    },
+    {
+     "bucket": "101-1k",
+     "share": 0.3623,
+     "gen_HR@50": 0.0264,
+     "dot_HR@50": 0.0274,
+     "gen_miss_share": 0.3604
+    },
+    {
+     "bucket": "1k-10k",
+     "share": 0.0833,
+     "gen_HR@50": 0.1341,
+     "dot_HR@50": 0.1453,
+     "gen_miss_share": 0.0737
+    },
+    {
+     "bucket": ">10k",
+     "share": 0.001,
+     "gen_HR@50": 0.0,
+     "dot_HR@50": 0.0,
+     "gen_miss_share": 0.001
+    }
+   ]
+  },
+  {
+   "name": "查询前实时点击数",
+   "rows": [
+    {
+     "bucket": "0",
+     "share": 0.2103,
+     "gen_HR@50": 0.003,
+     "dot_HR@50": 0.0029,
+     "gen_miss_share": 0.2142
+    },
+    {
+     "bucket": "1-10",
+     "share": 0.3078,
+     "gen_HR@50": 0.0112,
+     "dot_HR@50": 0.0113,
+     "gen_miss_share": 0.311
+    },
+    {
+     "bucket": "11-100",
+     "share": 0.3038,
+     "gen_HR@50": 0.0179,
+     "dot_HR@50": 0.0212,
+     "gen_miss_share": 0.3049
+    },
+    {
+     "bucket": "101-1k",
+     "share": 0.1591,
+     "gen_HR@50": 0.0559,
+     "dot_HR@50": 0.058,
+     "gen_miss_share": 0.1535
+    },
+    {
+     "bucket": ">1k",
+     "share": 0.019,
+     "gen_HR@50": 0.1579,
+     "dot_HR@50": 0.1737,
+     "gen_miss_share": 0.0163
+    }
+   ]
+  },
+  {
+   "name": "是否重复点击",
+   "rows": [
+    {
+     "bucket": "重复（之前点过）",
+     "share": 0.0009,
+     "gen_HR@50": 0.0,
+     "dot_HR@50": 0.0,
+     "gen_miss_share": 0.0009
+    },
+    {
+     "bucket": "第一次点",
+     "share": 0.9991,
+     "gen_HR@50": 0.0214,
+     "dot_HR@50": 0.0231,
+     "gen_miss_share": 0.9991
+    }
+   ]
+  },
+  {
+   "name": "SID 第 1 层是否在历史里",
+   "rows": [
+    {
+     "bucket": "在历史兴趣簇内",
+     "share": 0.5927,
+     "gen_HR@50": 0.0289,
+     "dot_HR@50": 0.0301,
+     "gen_miss_share": 0.5882
+    },
+    {
+     "bucket": "兴趣簇外（探索）",
+     "share": 0.4073,
+     "gen_HR@50": 0.0105,
+     "dot_HR@50": 0.0127,
+     "gen_miss_share": 0.4118
+    }
+   ]
+  },
+  {
+   "name": "SID 前 2 层是否在历史里",
+   "rows": [
+    {
+     "bucket": "前 2 层在历史里",
+     "share": 0.0579,
+     "gen_HR@50": 0.0219,
+     "dot_HR@50": 0.0248,
+     "gen_miss_share": 0.0578
+    },
+    {
+     "bucket": "不在",
+     "share": 0.9421,
+     "gen_HR@50": 0.0214,
+     "dot_HR@50": 0.0229,
+     "gen_miss_share": 0.9422
+    }
+   ]
+  },
+  {
+   "name": "与上一次点击同簇（第 1 层）",
+   "rows": [
+    {
+     "bucket": "同簇",
+     "share": 0.0601,
+     "gen_HR@50": 0.0405,
+     "dot_HR@50": 0.041,
+     "gen_miss_share": 0.059
+    },
+    {
+     "bucket": "不同簇",
+     "share": 0.9399,
+     "gen_HR@50": 0.0202,
+     "dot_HR@50": 0.0219,
+     "gen_miss_share": 0.941
+    }
+   ]
+  },
+  {
+   "name": "当天目标前已点击数",
+   "rows": [
+    {
+     "bucket": "0",
+     "share": 1.0,
+     "gen_HR@50": 0.0214,
+     "dot_HR@50": 0.023,
+     "gen_miss_share": 1.0
+    }
+   ]
+  },
+  {
+   "name": "前几天累计点击数",
+   "rows": [
+    {
+     "bucket": "1-49",
+     "share": 0.2776,
+     "gen_HR@50": 0.024,
+     "dot_HR@50": 0.0269,
+     "gen_miss_share": 0.2769
+    },
+    {
+     "bucket": "50-199",
+     "share": 0.5917,
+     "gen_HR@50": 0.0215,
+     "dot_HR@50": 0.0232,
+     "gen_miss_share": 0.5916
+    },
+    {
+     "bucket": "200+",
+     "share": 0.1307,
+     "gen_HR@50": 0.0153,
+     "dot_HR@50": 0.0143,
+     "gen_miss_share": 0.1315
+    }
+   ]
+  },
+  {
+   "name": "目标是否长播",
+   "rows": [
+    {
+     "bucket": "长播",
+     "share": 0.7542,
+     "gen_HR@50": 0.0235,
+     "dot_HR@50": 0.0248,
+     "gen_miss_share": 0.7526
+    },
+    {
+     "bucket": "非长播",
+     "share": 0.2458,
+     "gen_HR@50": 0.0151,
+     "dot_HR@50": 0.0175,
+     "gen_miss_share": 0.2474
+    }
+   ]
+  },
+  {
+   "name": "小时",
+   "rows": [
+    {
+     "bucket": "0-5",
+     "share": 0.3453,
+     "gen_HR@50": 0.0255,
+     "dot_HR@50": 0.0264,
+     "gen_miss_share": 0.3439
+    },
+    {
+     "bucket": "6-11",
+     "share": 0.3939,
+     "gen_HR@50": 0.0213,
+     "dot_HR@50": 0.0235,
+     "gen_miss_share": 0.394
+    },
+    {
+     "bucket": "12-17",
+     "share": 0.1859,
+     "gen_HR@50": 0.0183,
+     "dot_HR@50": 0.0197,
+     "gen_miss_share": 0.1865
+    },
+    {
+     "bucket": "18-23",
+     "share": 0.0665,
+     "gen_HR@50": 0.011,
+     "dot_HR@50": 0.013,
+     "gen_miss_share": 0.0672
+    }
+   ]
+  }
+ ]
+}

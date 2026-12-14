@@ -1,0 +1,61 @@
+/root/autodl-tmp/jobprep/recsys/code/genrec/multichannel_eval.py:29: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  m.load_state_dict(torch.load(path, map_location=DEV))
+15:49:08 day8 val：查询 114,753，用 114,753
+15:53:53   主召回（生成式 + 双塔）114,753 条（284s）
+15:54:40   实时热门 + 新视频通道（47s）
+15:55:00   并集与特征（14s），目标在并集里 0.1683
+15:55:33 配额（训练集选出）{'gen|K50': 'gen|K50|hot0.1|fresh0.5', 'gen|K200': 'gen|K200|hot0.1|fresh0.5', 'dot|K50': 'dot|K50|hot0.1|fresh0.5', 'dot|K200': 'dot|K200|hot0.1|fresh0.5'}；RRF 权重 (0.5, 0.5, 0.0, 1.0)
+15:55:42   粗排[personal] seed 0：验证 HR@50 逐轮 [0.3086, 0.3164, 0.3066, 0.3071, 0.3107, 0.3035, 0.3097, 0.304, 0.3081, 0.3055, 0.303, 0.3143]
+15:55:51   粗排[personal] seed 1：验证 HR@50 逐轮 [0.3009, 0.2962, 0.3055, 0.304, 0.2952, 0.303, 0.3009, 0.2993, 0.2988, 0.2962, 0.3014, 0.2957]
+15:56:00   粗排[personal] seed 2：验证 HR@50 逐轮 [0.2983, 0.3019, 0.3024, 0.3009, 0.3061, 0.2962, 0.3035, 0.3024, 0.3024, 0.2973, 0.303, 0.3035]
+15:56:09   粗排[popular] seed 0：验证 HR@50 逐轮 [0.4086, 0.4096, 0.4096, 0.4102, 0.4107, 0.4133, 0.4127, 0.4143, 0.4112, 0.4034, 0.4122, 0.4039]
+15:56:18   粗排[popular] seed 1：验证 HR@50 逐轮 [0.3982, 0.3967, 0.4039, 0.4008, 0.4112, 0.407, 0.4029, 0.4122, 0.392, 0.4117, 0.4112, 0.406]
+15:56:27   粗排[popular] seed 2：验证 HR@50 逐轮 [0.3884, 0.392, 0.3879, 0.4024, 0.4003, 0.3993, 0.4065, 0.3993, 0.4003, 0.3972, 0.3972, 0.4003]
+15:56:38   粗排[full] seed 0：验证 HR@50 逐轮 [0.4635, 0.4635, 0.4697, 0.4707, 0.4671, 0.4692, 0.4697, 0.477, 0.4764, 0.4702, 0.4806, 0.4707]
+15:56:49   粗排[full] seed 1：验证 HR@50 逐轮 [0.4573, 0.4599, 0.4619, 0.4645, 0.465, 0.4645, 0.4656, 0.4619, 0.4656, 0.4738, 0.4671, 0.4682]
+15:57:00   粗排[full] seed 2：验证 HR@50 逐轮 [0.4619, 0.4671, 0.4609, 0.4682, 0.4713, 0.4702, 0.4738, 0.4682, 0.4687, 0.4656, 0.4687, 0.4687]
+/root/autodl-tmp/jobprep/recsys/code/genrec/multichannel_eval.py:29: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  m.load_state_dict(torch.load(path, map_location=DEV))
+15:57:15 day8 test：查询 116,007，用 30,000
+15:58:32   主召回（生成式 + 双塔）30,000 条（77s）
+15:58:49   实时热门 + 新视频通道（17s）
+15:58:53   并集与特征（4s），目标在并集里 0.1652
+15:59:04 gen_only                     {'HR@10': 0.0141, 'HR@50': 0.0426, 'HR@200': 0.08727, 'NDCG@10': 0.00737}
+15:59:04 dot_only                     {'HR@10': 0.0148, 'HR@50': 0.04377, 'HR@200': 0.09767, 'NDCG@10': 0.00793}
+15:59:04 hot_only                     {'HR@10': 0.0126, 'HR@50': 0.02973, 'HR@200': 0.06617, 'NDCG@10': 0.00702}
+15:59:04 fresh_only                   {'HR@10': 0.0196, 'HR@50': 0.0526, 'HR@200': 0.0753, 'NDCG@10': 0.01055}
+15:59:04 union_oracle                 {'HR@10': 0.16517, 'HR@50': 0.16517, 'HR@200': 0.16517, 'NDCG@10': 0.16517}
+15:59:04 rrf_tuned                    {'HR@10': 0.02193, 'HR@50': 0.05833, 'HR@200': 0.1147, 'NDCG@10': 0.01151}
+15:59:04 rrf_equal_gen_dot            {'HR@10': 0.01657, 'HR@50': 0.0463, 'HR@200': 0.10197, 'NDCG@10': 0.00852}
+15:59:04 rerank_personal_s0           {'HR@10': 0.01687, 'HR@50': 0.0484, 'HR@200': 0.1138, 'NDCG@10': 0.00859}
+15:59:04 rerank_personal_s1           {'HR@10': 0.0165, 'HR@50': 0.04897, 'HR@200': 0.11423, 'NDCG@10': 0.00844}
+15:59:04 rerank_personal_s2           {'HR@10': 0.0169, 'HR@50': 0.04907, 'HR@200': 0.1143, 'NDCG@10': 0.00855}
+15:59:04 rerank_popular_s0            {'HR@10': 0.02713, 'HR@50': 0.06713, 'HR@200': 0.12857, 'NDCG@10': 0.01443}
+15:59:04 rerank_popular_s1            {'HR@10': 0.02633, 'HR@50': 0.06733, 'HR@200': 0.12847, 'NDCG@10': 0.01409}
+15:59:04 rerank_popular_s2            {'HR@10': 0.02633, 'HR@50': 0.06697, 'HR@200': 0.12823, 'NDCG@10': 0.01392}
+15:59:04 rerank_full_s0               {'HR@10': 0.03107, 'HR@50': 0.07727, 'HR@200': 0.1383, 'NDCG@10': 0.01718}
+15:59:04 rerank_full_s1               {'HR@10': 0.0316, 'HR@50': 0.0774, 'HR@200': 0.1383, 'NDCG@10': 0.01734}
+15:59:04 rerank_full_s2               {'HR@10': 0.03093, 'HR@50': 0.0771, 'HR@200': 0.13827, 'NDCG@10': 0.0169}
+15:59:04 quota_gen|K50                {'HR@50': 0.05103, 'config': 'gen|K50|hot0.1|fresh0.5'}
+15:59:04 quota_gen|K200               {'HR@200': 0.1113, 'config': 'gen|K200|hot0.1|fresh0.5'}
+15:59:04 quota_dot|K50                {'HR@50': 0.0525, 'config': 'dot|K50|hot0.1|fresh0.5'}
+15:59:04 quota_dot|K200               {'HR@200': 0.11277, 'config': 'dot|K200|hot0.1|fresh0.5'}
+15:59:04 rerank_personal_mean         {'HR@10': 0.01676, 'HR@50': 0.04881, 'HR@200': 0.11411, 'NDCG@10': 0.00853, 'seed_range_HR@50': [0.0484, 0.04907]}
+15:59:04 rerank_popular_mean          {'HR@10': 0.0266, 'HR@50': 0.06714, 'HR@200': 0.12842, 'NDCG@10': 0.01415, 'seed_range_HR@50': [0.06697, 0.06733]}
+15:59:04 rerank_full_mean             {'HR@10': 0.0312, 'HR@50': 0.07726, 'HR@200': 0.13829, 'NDCG@10': 0.01714, 'seed_range_HR@50': [0.0771, 0.0774]}
+15:59:04 full_vs_gen@10               rel +1.203 CI [1.0181, 1.4163]
+15:59:04 full_vs_dot@10               rel +1.099 CI [0.9211, 1.2957]
+15:59:04 full_vs_rrf@10               rel +0.416 CI [0.3302, 0.5065]
+15:59:04 full_vs_personal@10          rel +0.842 CI [0.6965, 1.0021]
+15:59:04 full_vs_gen@50               rel +0.814 CI [0.7295, 0.9012]
+15:59:04 full_vs_dot@50               rel +0.765 CI [0.6837, 0.8504]
+15:59:04 full_vs_rrf@50               rel +0.325 CI [0.2841, 0.3688]
+15:59:04 full_vs_personal@50          rel +0.596 CI [0.5288, 0.6688]
+15:59:04 full_vs_gen@200              rel +0.585 CI [0.5433, 0.6307]
+15:59:04 full_vs_dot@200              rel +0.416 CI [0.3814, 0.4508]
+15:59:04 full_vs_rrf@200              rel +0.206 CI [0.1844, 0.2262]
+15:59:04 full_vs_personal@200         rel +0.215 CI [0.1926, 0.2377]
+15:59:04 full_vs_quota_gen@50         rel +0.514 CI [0.4593, 0.5723]
+15:59:04 full_vs_quota_gen@200        rel +0.243 CI [0.2196, 0.2665]
+15:59:04 完成，用时 10.2 分钟
+ALLDONE

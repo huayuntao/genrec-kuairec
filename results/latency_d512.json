@@ -1,0 +1,213 @@
+{
+ "device": "NVIDIA TITAN Xp",
+ "trie": {
+  "items": 2724663,
+  "build_s": 3.79,
+  "MB": 698.6,
+  "nodes_per_level": [
+   510,
+   195453,
+   1992012,
+   2570671,
+   2669591,
+   2695678,
+   2706163,
+   2711384
+  ]
+ },
+ "latency": [
+  {
+   "p50_ms": 8.71,
+   "p99_ms": 9.65,
+   "method": "gen_free",
+   "beam_or_k": 50,
+   "batch": 1,
+   "qps": 114.8
+  },
+  {
+   "p50_ms": 8.73,
+   "p99_ms": 10.16,
+   "method": "gen_free",
+   "beam_or_k": 200,
+   "batch": 1,
+   "qps": 114.5
+  },
+  {
+   "p50_ms": 19.77,
+   "p99_ms": 23.72,
+   "method": "gen_pool+seen",
+   "beam_or_k": 50,
+   "batch": 1,
+   "qps": 50.6
+  },
+  {
+   "p50_ms": 19.94,
+   "p99_ms": 21.67,
+   "method": "gen_pool+seen",
+   "beam_or_k": 200,
+   "batch": 1,
+   "qps": 50.2
+  },
+  {
+   "p50_ms": 45.9,
+   "p99_ms": 49.28,
+   "method": "dot_bruteforce",
+   "beam_or_k": 50,
+   "batch": 1,
+   "qps": 21.8
+  },
+  {
+   "p50_ms": 46.11,
+   "p99_ms": 46.88,
+   "method": "dot_bruteforce",
+   "beam_or_k": 200,
+   "batch": 1,
+   "qps": 21.7
+  },
+  {
+   "p50_ms": 9.51,
+   "p99_ms": 9.83,
+   "method": "gen_free",
+   "beam_or_k": 50,
+   "batch": 8,
+   "qps": 841.2
+  },
+  {
+   "p50_ms": 12.02,
+   "p99_ms": 12.35,
+   "method": "gen_free",
+   "beam_or_k": 200,
+   "batch": 8,
+   "qps": 665.6
+  },
+  {
+   "p50_ms": 21.34,
+   "p99_ms": 21.88,
+   "method": "gen_pool+seen",
+   "beam_or_k": 50,
+   "batch": 8,
+   "qps": 374.9
+  },
+  {
+   "p50_ms": 23.87,
+   "p99_ms": 30.95,
+   "method": "gen_pool+seen",
+   "beam_or_k": 200,
+   "batch": 8,
+   "qps": 335.1
+  },
+  {
+   "p50_ms": 49.35,
+   "p99_ms": 49.79,
+   "method": "dot_bruteforce",
+   "beam_or_k": 50,
+   "batch": 8,
+   "qps": 162.1
+  },
+  {
+   "p50_ms": 49.53,
+   "p99_ms": 50.41,
+   "method": "dot_bruteforce",
+   "beam_or_k": 200,
+   "batch": 8,
+   "qps": 161.5
+  },
+  {
+   "p50_ms": 18.86,
+   "p99_ms": 19.19,
+   "method": "gen_free",
+   "beam_or_k": 50,
+   "batch": 32,
+   "qps": 1696.7
+  },
+  {
+   "p50_ms": 37.16,
+   "p99_ms": 37.56,
+   "method": "gen_free",
+   "beam_or_k": 200,
+   "batch": 32,
+   "qps": 861.1
+  },
+  {
+   "p50_ms": 30.75,
+   "p99_ms": 31.61,
+   "method": "gen_pool+seen",
+   "beam_or_k": 50,
+   "batch": 32,
+   "qps": 1040.7
+  },
+  {
+   "p50_ms": 50.37,
+   "p99_ms": 50.83,
+   "method": "gen_pool+seen",
+   "beam_or_k": 200,
+   "batch": 32,
+   "qps": 635.3
+  },
+  {
+   "p50_ms": 61.52,
+   "p99_ms": 62.96,
+   "method": "dot_bruteforce",
+   "beam_or_k": 50,
+   "batch": 32,
+   "qps": 520.2
+  },
+  {
+   "p50_ms": 61.83,
+   "p99_ms": 62.73,
+   "method": "dot_bruteforce",
+   "beam_or_k": 200,
+   "batch": 32,
+   "qps": 517.5
+  },
+  {
+   "p50_ms": 68.08,
+   "p99_ms": 68.94,
+   "method": "gen_free",
+   "beam_or_k": 50,
+   "batch": 128,
+   "qps": 1880.1
+  },
+  {
+   "p50_ms": 139.66,
+   "p99_ms": 140.77,
+   "method": "gen_free",
+   "beam_or_k": 200,
+   "batch": 128,
+   "qps": 916.5
+  },
+  {
+   "p50_ms": 83.3,
+   "p99_ms": 85.47,
+   "method": "gen_pool+seen",
+   "beam_or_k": 50,
+   "batch": 128,
+   "qps": 1536.6
+  },
+  {
+   "p50_ms": 172.21,
+   "p99_ms": 173.77,
+   "method": "gen_pool+seen",
+   "beam_or_k": 200,
+   "batch": 128,
+   "qps": 743.3
+  },
+  {
+   "p50_ms": 131.44,
+   "p99_ms": 133.2,
+   "method": "dot_bruteforce",
+   "beam_or_k": 50,
+   "batch": 128,
+   "qps": 973.8
+  },
+  {
+   "p50_ms": 132.21,
+   "p99_ms": 133.75,
+   "method": "dot_bruteforce",
+   "beam_or_k": 200,
+   "batch": 128,
+   "qps": 968.2
+  }
+ ],
+ "gpu_peak_MB": 7545
+}

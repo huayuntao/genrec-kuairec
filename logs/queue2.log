@@ -1,0 +1,11 @@
+18:55:36 start nex_dot_d512
+19:13:16 done nex_dot_d512 exit=0
+19:13:16 start fresh_eval_d8
+21:16:38 done fresh_eval_d8 exit=0
+21:16:38 start inc_warm_d256
+21:38:10 done inc_warm_d256 exit=0
+21:38:10 start inc_cold_d256
+21:59:33 done inc_cold_d256 exit=0
+21:59:33 start off_dot_d512
+22:37:36 done off_dot_d512 exit=0
+22:37:36 QUEUE2_DONE

@@ -1,0 +1,6 @@
+day8: 曝光 17,901,162，用户 118,113（7s）
+  点击流 22,057,286（11s）
+  写出 /root/autodl-tmp/jobprep/recsys/data/rank/day8.npz；标签均值 [0.6096, 0.4637, 0.0318, 0.0008]（76s）
+day9: 曝光 17,633,564，用户 116,774（17s）
+  点击流 26,912,309（21s）
+  写出 /root/autodl-tmp/jobprep/recsys/data/rank/day9.npz；标签均值 [0.611, 0.4654, 0.0317, 0.0008]（84s）

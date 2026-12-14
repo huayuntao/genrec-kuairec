@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+# 数据（KuaiRecV2 没有写明许可证，只做研究用途、不转发）和模型权重不放进仓库
+data/
+ckpt/
+*.npz
+*.pt
+*.parquet
+# 个人的面试准备笔记
+面试问答.md

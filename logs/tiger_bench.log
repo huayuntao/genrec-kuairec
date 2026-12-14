@@ -1,0 +1,88 @@
+15:38:51 TIGER-small：参数 33.6M
+15:39:10 day7: 训练样本 10,196,403，用 10,196,403；测试 120,198
+15:48:11   day7 step 200/39830 loss 8.474  95 样本/秒
+Traceback (most recent call last):
+  File "/root/autodl-tmp/jobprep/recsys/code/genrec/tiger_baseline.py", line 220, in <module>
+    main()
+  File "/root/autodl-tmp/jobprep/recsys/code/genrec/tiger_baseline.py", line 198, in main
+    r = evaluate(model, tok, test.subset(512), a.beam)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/jobprep/recsys/code/genrec/tiger_baseline.py", line 105, in evaluate
+    out = model.generate(input_ids=ids, attention_mask=mask, num_beams=beam, num_return_sequences=beam,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 2551, in generate
+    result = self._beam_search(
+             ^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 3350, in _beam_search
+    model_outputs = self(**model_inputs, return_dict=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/transformers/models/t5/modeling_t5.py", line 1763, in forward
+    decoder_outputs = self.decoder(
+                      ^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/transformers/models/t5/modeling_t5.py", line 1099, in forward
+    layer_outputs = layer_module(
+                    ^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/transformers/models/t5/modeling_t5.py", line 710, in forward
+    cross_attention_outputs = self.layer[1](
+                              ^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/transformers/models/t5/modeling_t5.py", line 639, in forward
+    attention_output = self.EncDecAttention(
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/transformers/models/t5/modeling_t5.py", line 520, in forward
+    key_states, value_states = curr_past_key_value.update(
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/transformers/cache_utils.py", line 828, in update
+    keys, values = self.layers[layer_idx].update(key_states, value_states, cache_kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/transformers/cache_utils.py", line 116, in update
+    self.keys = torch.cat([self.keys, key_states], dim=-2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.38 GiB. GPU 0 has a total capacity of 11.90 GiB of which 838.88 MiB is free. Process 269063 has 11.08 GiB memory in use. Of the allocated memory 10.76 GiB is allocated by PyTorch, and 137.04 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

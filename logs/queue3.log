@@ -1,0 +1,7 @@
+22:37:49 start re-eval off_gen_d512
+22:40:39 done re-eval off_gen_d512 exit=0
+22:40:39 start re-eval nex_gen_d512
+22:43:08 done re-eval nex_gen_d512 exit=0
+22:43:08 start off_gen_xattn_d512
+23:43:13 done off_gen_xattn_d512 exit=0
+23:43:13 QUEUE3_DONE

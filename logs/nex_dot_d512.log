@@ -1,0 +1,17 @@
+18:55:42 物料 7,561,140；模型参数 21.87M；配置 {'proc': '/root/autodl-tmp/jobprep/recsys/data/proc', 'protocol': 'nextday', 'days': '7,8', 'head': 'dot', 'feat': 'sid,emb', 'no_lv': False, 'xattn': False, 'd': 512, 'layers': 6, 'heads': 8, 'L': 64, 'S': 32, 'H': 50, 'min_len': 20, 'epochs': 2, 'bs': 256, 'lr': 0.0005, 'warmup': 500, 'beam': 200, 'quota': [0.1, 0.2, 0.3], 'quota_beam': 100, 'eval_bs': 256, 'eval_max': 30000, 'dot_pos': 4096, 'dot_neg': 4096, 'temp': 0.05, 'log_every': 400, 'seed': 0, 'save': '/root/autodl-tmp/jobprep/recsys/ckpt/nex_dot_d512.pt', 'load': '', 'eval_only': False, 'cold': False, 'out': '/root/autodl-tmp/jobprep/recsys/results/nex_dot_d512.json'}
+18:55:49 day7: 窗口 354,227，训练目标 12,770,826
+18:55:50  day7 epoch 1/2
+18:58:11   step 400/1384 loss 10.2204 (0.353s/step)
+19:00:32   step 800/1384 loss 9.1099 (0.354s/step)
+19:02:54   step 1200/1384 loss 8.7265 (0.354s/step)
+19:03:59   step 1384/1384 loss 8.5843 (0.354s/step)
+19:03:59  day7 epoch 2/2
+19:06:20   step 400/1384 loss 8.4799 (0.353s/step)
+19:08:42   step 800/1384 loss 8.3667 (0.353s/step)
+19:11:03   step 1200/1384 loss 8.2803 (0.353s/step)
+19:12:08   step 1384/1384 loss 8.2292 (0.353s/step)
+19:12:15   评测 day8: 查询 30,000，池 2,724,663，新物料 871,187，目标为新物料 0.173，目标曾曝光 0.0036
+19:13:15    pop              HR@10 0.0024 HR@50 0.0099 HR@200 0.0216 NDCG@10 0.0010 新物料目标 HR@50 0.0000 fresh_share@50 0.0
+19:13:15    pool             HR@10 0.0067 HR@50 0.0217 HR@200 0.0494 NDCG@10 0.0032 新物料目标 HR@50 0.0019 fresh_share@50 0.0187 fresh_share@K 0.04175 ms_per_query 0.726
+19:13:15    pool+seen        HR@10 0.0077 HR@50 0.0233 HR@200 0.0510 NDCG@10 0.0037 新物料目标 HR@50 0.0019 fresh_share@50 0.02102 fresh_share@K 0.04518 ms_per_query 0.706
+19:13:15 完成 /root/autodl-tmp/jobprep/recsys/results/nex_dot_d512.json

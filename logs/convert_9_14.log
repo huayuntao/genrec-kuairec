@@ -1,0 +1,12 @@
+items day9: 863,700 rows, sid max 511, 14s
+items day10: 802,266 rows, sid max 511, 9s
+items day11: 744,428 rows, sid max 511, 9s
+items day12: 768,541 rows, sid max 511, 9s
+items day13: 795,291 rows, sid max 511, 12s
+items day14: 803,276 rows, sid max 511, 9s
+inter day9: 17,633,564 rows, 12s
+inter day10: 16,823,604 rows, 11s
+inter day11: 16,511,754 rows, 11s
+inter day12: 16,253,934 rows, 11s
+inter day13: 15,983,153 rows, 11s
+inter day14: 16,500,978 rows, 11s

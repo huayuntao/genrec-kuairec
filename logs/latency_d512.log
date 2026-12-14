@@ -1,0 +1,28 @@
+23:43:26 前缀树：{'items': 2724663, 'build_s': 3.79, 'MB': 698.6, 'nodes_per_level': [510, 195453, 1992012, 2570671, 2669591, 2695678, 2706163, 2711384]}
+/root/autodl-tmp/jobprep/recsys/code/genrec/latency.py:75: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  m.load_state_dict(torch.load(path, map_location=DEV))
+23:43:37   bs   1 gen_free        K= 50  p50    8.71 ms  p99    9.65 ms     114.8 请求/秒
+23:43:41   bs   1 gen_free        K=200  p50    8.73 ms  p99   10.16 ms     114.5 请求/秒
+23:43:49   bs   1 gen_pool+seen   K= 50  p50   19.77 ms  p99   23.72 ms      50.6 请求/秒
+23:43:57   bs   1 gen_pool+seen   K=200  p50   19.94 ms  p99   21.67 ms      50.2 请求/秒
+23:44:15   bs   1 dot_bruteforce  K= 50  p50   45.90 ms  p99   49.28 ms      21.8 请求/秒
+23:44:34   bs   1 dot_bruteforce  K=200  p50   46.11 ms  p99   46.88 ms      21.7 请求/秒
+23:44:35   bs   8 gen_free        K= 50  p50    9.51 ms  p99    9.83 ms     841.2 请求/秒
+23:44:35   bs   8 gen_free        K=200  p50   12.02 ms  p99   12.35 ms     665.6 请求/秒
+23:44:36   bs   8 gen_pool+seen   K= 50  p50   21.34 ms  p99   21.88 ms     374.9 请求/秒
+23:44:38   bs   8 gen_pool+seen   K=200  p50   23.87 ms  p99   30.95 ms     335.1 请求/秒
+23:44:40   bs   8 dot_bruteforce  K= 50  p50   49.35 ms  p99   49.79 ms     162.1 请求/秒
+23:44:43   bs   8 dot_bruteforce  K=200  p50   49.53 ms  p99   50.41 ms     161.5 请求/秒
+23:44:43   bs  32 gen_free        K= 50  p50   18.86 ms  p99   19.19 ms    1696.7 请求/秒
+23:44:44   bs  32 gen_free        K=200  p50   37.16 ms  p99   37.56 ms     861.1 请求/秒
+23:44:45   bs  32 gen_pool+seen   K= 50  p50   30.75 ms  p99   31.61 ms    1040.7 请求/秒
+23:44:46   bs  32 gen_pool+seen   K=200  p50   50.37 ms  p99   50.83 ms     635.3 请求/秒
+23:44:47   bs  32 dot_bruteforce  K= 50  p50   61.52 ms  p99   62.96 ms     520.2 请求/秒
+23:44:49   bs  32 dot_bruteforce  K=200  p50   61.83 ms  p99   62.73 ms     517.5 请求/秒
+23:44:50   bs 128 gen_free        K= 50  p50   68.08 ms  p99   68.94 ms    1880.1 请求/秒
+23:44:54   bs 128 gen_free        K=200  p50  139.66 ms  p99  140.77 ms     916.5 请求/秒
+23:44:56   bs 128 gen_pool+seen   K= 50  p50   83.30 ms  p99   85.47 ms    1536.6 请求/秒
+23:45:00   bs 128 gen_pool+seen   K=200  p50  172.21 ms  p99  173.77 ms     743.3 请求/秒
+23:45:03   bs 128 dot_bruteforce  K= 50  p50  131.44 ms  p99  133.20 ms     973.8 请求/秒
+23:45:06   bs 128 dot_bruteforce  K=200  p50  132.21 ms  p99  133.75 ms     968.2 请求/秒
+23:45:06 完成 /root/autodl-tmp/jobprep/recsys/results/latency_d512.json

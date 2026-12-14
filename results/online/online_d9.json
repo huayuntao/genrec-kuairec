@@ -1,0 +1,1811 @@
+{
+ "config": {
+  "proc": "/root/autodl-tmp/jobprep/recsys/data/proc",
+  "gen_ckpt": "../../ckpt/inc_gen_d512_t8.pt",
+  "dot_ckpt": "../../ckpt/inc_dot_d512_t8.pt",
+  "first_day": 7,
+  "train_day": 8,
+  "day": 9,
+  "d": 512,
+  "layers": 6,
+  "heads": 8,
+  "L": 64,
+  "tune_n": 10000,
+  "test_n": 30000,
+  "variants": "m60,m5,m5_d30,m5_d120",
+  "ws": "0.5,1,2,4,8",
+  "share_ge": "0.4,0.5,0.6",
+  "share_le": "0.1,0.2,0.3",
+  "bs": 128,
+  "out": "../../results/online/online_d9.json"
+ },
+ "w": {
+  "m60": 2.0,
+  "m5": 1.0,
+  "m5_d30": 2.0,
+  "m5_d120": 2.0
+ },
+ "tune": {
+  "n": 10000,
+  "fresh_target_rate": 0.1469,
+  "lv_target_rate": 0.7413,
+  "fresh_ratio_mean": 0.3072,
+  "fresh_channel|m60": {
+   "w0.5": {
+    "HR@10": 0.05378,
+    "HR@50": 0.12662,
+    "HR@100": 0.17359
+   },
+   "w1.0": {
+    "HR@10": 0.07556,
+    "HR@50": 0.1838,
+    "HR@100": 0.2403
+   },
+   "w2.0": {
+    "HR@10": 0.07624,
+    "HR@50": 0.18448,
+    "HR@100": 0.23758
+   },
+   "w4.0": {
+    "HR@10": 0.07352,
+    "HR@50": 0.15793,
+    "HR@100": 0.20422
+   },
+   "w8.0": {
+    "HR@10": 0.06263,
+    "HR@50": 0.13683,
+    "HR@100": 0.18993
+   },
+   "rt_only": {
+    "HR@10": 0.04357,
+    "HR@50": 0.11164,
+    "HR@100": 0.15861
+   }
+  },
+  "fresh_channel|m5": {
+   "w0.5": {
+    "HR@10": 0.05718,
+    "HR@50": 0.13683,
+    "HR@100": 0.19605
+   },
+   "w1.0": {
+    "HR@10": 0.08237,
+    "HR@50": 0.20354,
+    "HR@100": 0.26072
+   },
+   "w2.0": {
+    "HR@10": 0.08237,
+    "HR@50": 0.20082,
+    "HR@100": 0.26344
+   },
+   "w4.0": {
+    "HR@10": 0.07828,
+    "HR@50": 0.18039,
+    "HR@100": 0.23077
+   },
+   "w8.0": {
+    "HR@10": 0.07012,
+    "HR@50": 0.15521,
+    "HR@100": 0.21511
+   },
+   "rt_only": {
+    "HR@10": 0.05106,
+    "HR@50": 0.12389,
+    "HR@100": 0.17631
+   }
+  },
+  "fresh_channel|m5_d30": {
+   "w0.5": {
+    "HR@10": 0.04833,
+    "HR@50": 0.10824,
+    "HR@100": 0.14159
+   },
+   "w1.0": {
+    "HR@10": 0.09258,
+    "HR@50": 0.19197,
+    "HR@100": 0.24779
+   },
+   "w2.0": {
+    "HR@10": 0.10007,
+    "HR@50": 0.22192,
+    "HR@100": 0.28795
+   },
+   "w4.0": {
+    "HR@10": 0.09258,
+    "HR@50": 0.18652,
+    "HR@100": 0.26208
+   },
+   "w8.0": {
+    "HR@10": 0.07556,
+    "HR@50": 0.17018,
+    "HR@100": 0.23758
+   },
+   "rt_only": {
+    "HR@10": 0.06195,
+    "HR@50": 0.14091,
+    "HR@100": 0.19197
+   }
+  },
+  "fresh_channel|m5_d120": {
+   "w0.5": {
+    "HR@10": 0.05718,
+    "HR@50": 0.12662,
+    "HR@100": 0.17767
+   },
+   "w1.0": {
+    "HR@10": 0.09326,
+    "HR@50": 0.20899,
+    "HR@100": 0.26276
+   },
+   "w2.0": {
+    "HR@10": 0.09871,
+    "HR@50": 0.21579,
+    "HR@100": 0.28659
+   },
+   "w4.0": {
+    "HR@10": 0.09122,
+    "HR@50": 0.19333,
+    "HR@100": 0.25596
+   },
+   "w8.0": {
+    "HR@10": 0.0776,
+    "HR@50": 0.16814,
+    "HR@100": 0.23417
+   },
+   "rt_only": {
+    "HR@10": 0.06195,
+    "HR@50": 0.13615,
+    "HR@100": 0.19809
+   }
+  }
+ },
+ "test": {
+  "n": 30000,
+  "fresh_target_rate": 0.1534,
+  "lv_target_rate": 0.7471,
+  "fresh_ratio_mean": 0.3099,
+  "fresh_channel|m60": {
+   "w2.0": {
+    "HR@10": 0.08498,
+    "HR@50": 0.18996,
+    "HR@100": 0.24603
+   },
+   "rt_only": {
+    "HR@10": 0.04238,
+    "HR@50": 0.1065,
+    "HR@100": 0.15453
+   }
+  },
+  "fresh_channel|m5": {
+   "w1.0": {
+    "HR@10": 0.09824,
+    "HR@50": 0.21626,
+    "HR@100": 0.28081
+   },
+   "rt_only": {
+    "HR@10": 0.05086,
+    "HR@50": 0.12802,
+    "HR@100": 0.1767
+   }
+  },
+  "fresh_channel|m5_d30": {
+   "w2.0": {
+    "HR@10": 0.11106,
+    "HR@50": 0.23712,
+    "HR@100": 0.30667
+   },
+   "rt_only": {
+    "HR@10": 0.0626,
+    "HR@50": 0.15018,
+    "HR@100": 0.1993
+   }
+  },
+  "fresh_channel|m5_d120": {
+   "w2.0": {
+    "HR@10": 0.11085,
+    "HR@50": 0.23299,
+    "HR@100": 0.30233
+   },
+   "rt_only": {
+    "HR@10": 0.06173,
+    "HR@50": 0.14497,
+    "HR@100": 0.19865
+   }
+  }
+ },
+ "chosen": {
+  "gen|K50": {
+   "per_variant": {
+    "m60": {
+     "config": "gen|K50|m60|hot0.3|fresh0.4",
+     "tune": {
+      "HR": 0.042,
+      "fresh_target_HR": 0.11709,
+      "old_target_HR": 0.02907,
+      "lv_target_HR": 0.04411,
+      "nonlv_target_HR": 0.03595,
+      "fresh_share": 0.406
+     },
+     "test": {
+      "HR": 0.04373,
+      "fresh_target_HR": 0.12302,
+      "old_target_HR": 0.02937,
+      "lv_target_HR": 0.04609,
+      "nonlv_target_HR": 0.03678,
+      "fresh_share": 0.4061
+     },
+     "hot_only_test": {
+      "HR": 0.03373,
+      "fresh_target_HR": 0.03782,
+      "old_target_HR": 0.03299,
+      "lv_target_HR": 0.03551,
+      "nonlv_target_HR": 0.02847
+     }
+    },
+    "m5": {
+     "config": "gen|K50|m5|hot0.5|fresh0.3",
+     "tune": {
+      "HR": 0.046,
+      "fresh_target_HR": 0.11028,
+      "old_target_HR": 0.03493,
+      "lv_target_HR": 0.04708,
+      "nonlv_target_HR": 0.04291,
+      "fresh_share": 0.3421
+     },
+     "test": {
+      "HR": 0.05,
+      "fresh_target_HR": 0.12975,
+      "old_target_HR": 0.03555,
+      "lv_target_HR": 0.05265,
+      "nonlv_target_HR": 0.04218,
+      "fresh_share": 0.342
+     },
+     "hot_only_test": {
+      "HR": 0.0401,
+      "fresh_target_HR": 0.04173,
+      "old_target_HR": 0.0398,
+      "lv_target_HR": 0.04207,
+      "nonlv_target_HR": 0.03427
+     }
+    },
+    "m5_d30": {
+     "config": "gen|K50|m5_d30|hot0.6|fresh0.4",
+     "tune": {
+      "HR": 0.0512,
+      "fresh_target_HR": 0.14704,
+      "old_target_HR": 0.0347,
+      "lv_target_HR": 0.05477,
+      "nonlv_target_HR": 0.04097,
+      "fresh_share": 0.4744
+     },
+     "test": {
+      "HR": 0.0547,
+      "fresh_target_HR": 0.16149,
+      "old_target_HR": 0.03536,
+      "lv_target_HR": 0.05671,
+      "nonlv_target_HR": 0.04877,
+      "fresh_share": 0.4745
+     },
+     "hot_only_test": {
+      "HR": 0.04823,
+      "fresh_target_HR": 0.07737,
+      "old_target_HR": 0.04295,
+      "lv_target_HR": 0.05001,
+      "nonlv_target_HR": 0.04297
+     }
+    },
+    "m5_d120": {
+     "config": "gen|K50|m5_d120|hot0.7|fresh0.3",
+     "tune": {
+      "HR": 0.0503,
+      "fresh_target_HR": 0.13342,
+      "old_target_HR": 0.03599,
+      "lv_target_HR": 0.05409,
+      "nonlv_target_HR": 0.03943,
+      "fresh_share": 0.3842
+     },
+     "test": {
+      "HR": 0.05303,
+      "fresh_target_HR": 0.14149,
+      "old_target_HR": 0.03701,
+      "lv_target_HR": 0.05505,
+      "nonlv_target_HR": 0.04706,
+      "fresh_share": 0.3843
+     },
+     "hot_only_test": {
+      "HR": 0.04683,
+      "fresh_target_HR": 0.07477,
+      "old_target_HR": 0.04177,
+      "lv_target_HR": 0.0489,
+      "nonlv_target_HR": 0.04073
+     }
+    }
+   },
+   "best_variant": "m5_d30",
+   "single_channel_test": {
+    "HR": 0.02403,
+    "fresh_target_HR": 0.00043,
+    "old_target_HR": 0.02831,
+    "lv_target_HR": 0.0265,
+    "nonlv_target_HR": 0.01674,
+    "fresh_share": 0.0035
+   }
+  },
+  "gen|K200": {
+   "per_variant": {
+    "m60": {
+     "config": "gen|K200|m60|hot0.3|fresh0.3",
+     "tune": {
+      "HR": 0.0864,
+      "fresh_target_HR": 0.19809,
+      "old_target_HR": 0.06717,
+      "lv_target_HR": 0.09065,
+      "nonlv_target_HR": 0.07422,
+      "fresh_share": 0.3135
+     },
+     "test": {
+      "HR": 0.08767,
+      "fresh_target_HR": 0.20496,
+      "old_target_HR": 0.06642,
+      "lv_target_HR": 0.09231,
+      "nonlv_target_HR": 0.07395,
+      "fresh_share": 0.3135
+     },
+     "hot_only_test": {
+      "HR": 0.0679,
+      "fresh_target_HR": 0.08172,
+      "old_target_HR": 0.0654,
+      "lv_target_HR": 0.07116,
+      "nonlv_target_HR": 0.05827
+     }
+    },
+    "m5": {
+     "config": "gen|K200|m5|hot0.5|fresh0.2",
+     "tune": {
+      "HR": 0.0974,
+      "fresh_target_HR": 0.20082,
+      "old_target_HR": 0.07959,
+      "lv_target_HR": 0.10252,
+      "nonlv_target_HR": 0.08272,
+      "fresh_share": 0.2552
+     },
+     "test": {
+      "HR": 0.09983,
+      "fresh_target_HR": 0.21343,
+      "old_target_HR": 0.07926,
+      "lv_target_HR": 0.10471,
+      "nonlv_target_HR": 0.08542,
+      "fresh_share": 0.255
+     },
+     "hot_only_test": {
+      "HR": 0.08223,
+      "fresh_target_HR": 0.09846,
+      "old_target_HR": 0.07929,
+      "lv_target_HR": 0.08584,
+      "nonlv_target_HR": 0.07158
+     }
+    },
+    "m5_d30": {
+     "config": "gen|K200|m5_d30|hot0.7|fresh0.2",
+     "tune": {
+      "HR": 0.1058,
+      "fresh_target_HR": 0.21988,
+      "old_target_HR": 0.08616,
+      "lv_target_HR": 0.11318,
+      "nonlv_target_HR": 0.08465,
+      "fresh_share": 0.3086
+     },
+     "test": {
+      "HR": 0.11137,
+      "fresh_target_HR": 0.23538,
+      "old_target_HR": 0.0889,
+      "lv_target_HR": 0.11587,
+      "nonlv_target_HR": 0.09808,
+      "fresh_share": 0.3085
+     },
+     "hot_only_test": {
+      "HR": 0.09877,
+      "fresh_target_HR": 0.15975,
+      "old_target_HR": 0.08772,
+      "lv_target_HR": 0.10244,
+      "nonlv_target_HR": 0.08793
+     }
+    },
+    "m5_d120": {
+     "config": "gen|K200|m5_d120|hot0.4|fresh0.3",
+     "tune": {
+      "HR": 0.103,
+      "fresh_target_HR": 0.2437,
+      "old_target_HR": 0.07877,
+      "lv_target_HR": 0.109,
+      "nonlv_target_HR": 0.08581,
+      "fresh_share": 0.3408
+     },
+     "test": {
+      "HR": 0.1047,
+      "fresh_target_HR": 0.25451,
+      "old_target_HR": 0.07756,
+      "lv_target_HR": 0.11024,
+      "nonlv_target_HR": 0.08832,
+      "fresh_share": 0.3407
+     },
+     "hot_only_test": {
+      "HR": 0.095,
+      "fresh_target_HR": 0.14497,
+      "old_target_HR": 0.08595,
+      "lv_target_HR": 0.09896,
+      "nonlv_target_HR": 0.08331
+     }
+    }
+   },
+   "best_variant": "m5_d30",
+   "single_channel_test": {
+    "HR": 0.04893,
+    "fresh_target_HR": 0.00109,
+    "old_target_HR": 0.0576,
+    "lv_target_HR": 0.05296,
+    "nonlv_target_HR": 0.03704,
+    "fresh_share": 0.0104
+   }
+  },
+  "dot|K50": {
+   "per_variant": {
+    "m60": {
+     "config": "dot|K50|m60|hot0.5|fresh0.4",
+     "tune": {
+      "HR": 0.0407,
+      "fresh_target_HR": 0.11777,
+      "old_target_HR": 0.02743,
+      "lv_target_HR": 0.04344,
+      "nonlv_target_HR": 0.03286,
+      "fresh_share": 0.4209
+     },
+     "test": {
+      "HR": 0.0439,
+      "fresh_target_HR": 0.12345,
+      "old_target_HR": 0.02949,
+      "lv_target_HR": 0.04586,
+      "nonlv_target_HR": 0.0381,
+      "fresh_share": 0.4206
+     },
+     "hot_only_test": {
+      "HR": 0.03373,
+      "fresh_target_HR": 0.03782,
+      "old_target_HR": 0.03299,
+      "lv_target_HR": 0.03551,
+      "nonlv_target_HR": 0.02847
+     }
+    },
+    "m5": {
+     "config": "dot|K50|m5|hot0.5|fresh0.3",
+     "tune": {
+      "HR": 0.0455,
+      "fresh_target_HR": 0.11028,
+      "old_target_HR": 0.03435,
+      "lv_target_HR": 0.04681,
+      "nonlv_target_HR": 0.04175,
+      "fresh_share": 0.3437
+     },
+     "test": {
+      "HR": 0.05013,
+      "fresh_target_HR": 0.12954,
+      "old_target_HR": 0.03575,
+      "lv_target_HR": 0.05265,
+      "nonlv_target_HR": 0.04271,
+      "fresh_share": 0.3435
+     },
+     "hot_only_test": {
+      "HR": 0.0401,
+      "fresh_target_HR": 0.04173,
+      "old_target_HR": 0.0398,
+      "lv_target_HR": 0.04207,
+      "nonlv_target_HR": 0.03427
+     }
+    },
+    "m5_d30": {
+     "config": "dot|K50|m5_d30|hot0.6|fresh0.4",
+     "tune": {
+      "HR": 0.0506,
+      "fresh_target_HR": 0.14704,
+      "old_target_HR": 0.03399,
+      "lv_target_HR": 0.05369,
+      "nonlv_target_HR": 0.04175,
+      "fresh_share": 0.475
+     },
+     "test": {
+      "HR": 0.05507,
+      "fresh_target_HR": 0.16149,
+      "old_target_HR": 0.03579,
+      "lv_target_HR": 0.05675,
+      "nonlv_target_HR": 0.05009,
+      "fresh_share": 0.475
+     },
+     "hot_only_test": {
+      "HR": 0.04823,
+      "fresh_target_HR": 0.07737,
+      "old_target_HR": 0.04295,
+      "lv_target_HR": 0.05001,
+      "nonlv_target_HR": 0.04297
+     }
+    },
+    "m5_d120": {
+     "config": "dot|K50|m5_d120|hot0.6|fresh0.3",
+     "tune": {
+      "HR": 0.0504,
+      "fresh_target_HR": 0.13138,
+      "old_target_HR": 0.03646,
+      "lv_target_HR": 0.05382,
+      "nonlv_target_HR": 0.04059,
+      "fresh_share": 0.3695
+     },
+     "test": {
+      "HR": 0.0538,
+      "fresh_target_HR": 0.1404,
+      "old_target_HR": 0.03811,
+      "lv_target_HR": 0.05568,
+      "nonlv_target_HR": 0.04825,
+      "fresh_share": 0.3696
+     },
+     "hot_only_test": {
+      "HR": 0.04683,
+      "fresh_target_HR": 0.07477,
+      "old_target_HR": 0.04177,
+      "lv_target_HR": 0.0489,
+      "nonlv_target_HR": 0.04073
+     }
+    }
+   },
+   "best_variant": "m5_d30",
+   "single_channel_test": {
+    "HR": 0.02173,
+    "fresh_target_HR": 0.00196,
+    "old_target_HR": 0.02532,
+    "lv_target_HR": 0.0236,
+    "nonlv_target_HR": 0.01621,
+    "fresh_share": 0.0283
+   }
+  },
+  "dot|K200": {
+   "per_variant": {
+    "m60": {
+     "config": "dot|K200|m60|hot0.5|fresh0.3",
+     "tune": {
+      "HR": 0.0831,
+      "fresh_target_HR": 0.20082,
+      "old_target_HR": 0.06283,
+      "lv_target_HR": 0.08633,
+      "nonlv_target_HR": 0.07383,
+      "fresh_share": 0.3311
+     },
+     "test": {
+      "HR": 0.08747,
+      "fresh_target_HR": 0.20648,
+      "old_target_HR": 0.06591,
+      "lv_target_HR": 0.09159,
+      "nonlv_target_HR": 0.07527,
+      "fresh_share": 0.3309
+     },
+     "hot_only_test": {
+      "HR": 0.0679,
+      "fresh_target_HR": 0.08172,
+      "old_target_HR": 0.0654,
+      "lv_target_HR": 0.07116,
+      "nonlv_target_HR": 0.05827
+     }
+    },
+    "m5": {
+     "config": "dot|K200|m5|hot0.5|fresh0.3",
+     "tune": {
+      "HR": 0.0949,
+      "fresh_target_HR": 0.23349,
+      "old_target_HR": 0.07104,
+      "lv_target_HR": 0.09902,
+      "nonlv_target_HR": 0.08311,
+      "fresh_share": 0.3529
+     },
+     "test": {
+      "HR": 0.09983,
+      "fresh_target_HR": 0.24125,
+      "old_target_HR": 0.07422,
+      "lv_target_HR": 0.10395,
+      "nonlv_target_HR": 0.08766,
+      "fresh_share": 0.3527
+     },
+     "hot_only_test": {
+      "HR": 0.08223,
+      "fresh_target_HR": 0.09846,
+      "old_target_HR": 0.07929,
+      "lv_target_HR": 0.08584,
+      "nonlv_target_HR": 0.07158
+     }
+    },
+    "m5_d30": {
+     "config": "dot|K200|m5_d30|hot0.7|fresh0.3",
+     "tune": {
+      "HR": 0.104,
+      "fresh_target_HR": 0.24643,
+      "old_target_HR": 0.07947,
+      "lv_target_HR": 0.11089,
+      "nonlv_target_HR": 0.08427,
+      "fresh_share": 0.3945
+     },
+     "test": {
+      "HR": 0.11037,
+      "fresh_target_HR": 0.26494,
+      "old_target_HR": 0.08237,
+      "lv_target_HR": 0.11421,
+      "nonlv_target_HR": 0.099,
+      "fresh_share": 0.3944
+     },
+     "hot_only_test": {
+      "HR": 0.09877,
+      "fresh_target_HR": 0.15975,
+      "old_target_HR": 0.08772,
+      "lv_target_HR": 0.10244,
+      "nonlv_target_HR": 0.08793
+     }
+    },
+    "m5_d120": {
+     "config": "dot|K200|m5_d120|hot0.6|fresh0.3",
+     "tune": {
+      "HR": 0.1006,
+      "fresh_target_HR": 0.24915,
+      "old_target_HR": 0.07502,
+      "lv_target_HR": 0.1063,
+      "nonlv_target_HR": 0.08427,
+      "fresh_share": 0.368
+     },
+     "test": {
+      "HR": 0.108,
+      "fresh_target_HR": 0.25755,
+      "old_target_HR": 0.08091,
+      "lv_target_HR": 0.11203,
+      "nonlv_target_HR": 0.0961,
+      "fresh_share": 0.368
+     },
+     "hot_only_test": {
+      "HR": 0.095,
+      "fresh_target_HR": 0.14497,
+      "old_target_HR": 0.08595,
+      "lv_target_HR": 0.09896,
+      "nonlv_target_HR": 0.08331
+     }
+    }
+   },
+   "best_variant": "m5_d30",
+   "single_channel_test": {
+    "HR": 0.05007,
+    "fresh_target_HR": 0.00848,
+    "old_target_HR": 0.0576,
+    "lv_target_HR": 0.05412,
+    "nonlv_target_HR": 0.0381,
+    "fresh_share": 0.0539
+   }
+  }
+ },
+ "bootstrap": {
+  "gen|K50": {
+   "merged_vs_hot_only(m60)": {
+    "a": 0.03373,
+    "b": 0.0547,
+    "diff": 0.02097,
+    "diff_ci": [
+     0.01873,
+     0.02323
+    ],
+    "rel": 0.6215,
+    "rel_ci": [
+     0.54,
+     0.7144
+    ]
+   },
+   "merged_vs_main_only": {
+    "a": 0.02403,
+    "b": 0.0547,
+    "diff": 0.03067,
+    "diff_ci": [
+     0.02793,
+     0.03363
+    ],
+    "rel": 1.276,
+    "rel_ci": [
+     1.103,
+     1.4763
+    ]
+   },
+   "merged(m60)_vs_hot_only(m60)": {
+    "a": 0.03373,
+    "b": 0.04373,
+    "diff": 0.01,
+    "diff_ci": [
+     0.00793,
+     0.01203
+    ],
+    "rel": 0.2964,
+    "rel_ci": [
+     0.2288,
+     0.3671
+    ]
+   },
+   "merged(m5_d30)_vs_merged(m60)": {
+    "a": 0.04373,
+    "b": 0.0547,
+    "diff": 0.01097,
+    "diff_ci": [
+     0.00887,
+     0.0131
+    ],
+    "rel": 0.2508,
+    "rel_ci": [
+     0.1996,
+     0.3064
+    ]
+   }
+  },
+  "gen|K200": {
+   "merged_vs_hot_only(m60)": {
+    "a": 0.0679,
+    "b": 0.11137,
+    "diff": 0.04347,
+    "diff_ci": [
+     0.0404,
+     0.04657
+    ],
+    "rel": 0.6402,
+    "rel_ci": [
+     0.5815,
+     0.7006
+    ]
+   },
+   "merged_vs_main_only": {
+    "a": 0.04893,
+    "b": 0.11137,
+    "diff": 0.06243,
+    "diff_ci": [
+     0.05877,
+     0.06613
+    ],
+    "rel": 1.2759,
+    "rel_ci": [
+     1.1661,
+     1.3958
+    ]
+   },
+   "merged(m60)_vs_hot_only(m60)": {
+    "a": 0.0679,
+    "b": 0.08767,
+    "diff": 0.01977,
+    "diff_ci": [
+     0.0171,
+     0.02243
+    ],
+    "rel": 0.2911,
+    "rel_ci": [
+     0.2458,
+     0.3369
+    ]
+   },
+   "merged(m5_d30)_vs_merged(m60)": {
+    "a": 0.08767,
+    "b": 0.11137,
+    "diff": 0.0237,
+    "diff_ci": [
+     0.02097,
+     0.0263
+    ],
+    "rel": 0.2703,
+    "rel_ci": [
+     0.2351,
+     0.3048
+    ]
+   }
+  },
+  "dot|K50": {
+   "merged_vs_hot_only(m60)": {
+    "a": 0.03373,
+    "b": 0.05507,
+    "diff": 0.02133,
+    "diff_ci": [
+     0.01907,
+     0.02367
+    ],
+    "rel": 0.6324,
+    "rel_ci": [
+     0.5491,
+     0.7269
+    ]
+   },
+   "merged_vs_main_only": {
+    "a": 0.02173,
+    "b": 0.05507,
+    "diff": 0.03333,
+    "diff_ci": [
+     0.0304,
+     0.03623
+    ],
+    "rel": 1.5337,
+    "rel_ci": [
+     1.3314,
+     1.7516
+    ]
+   },
+   "merged(m60)_vs_hot_only(m60)": {
+    "a": 0.03373,
+    "b": 0.0439,
+    "diff": 0.01017,
+    "diff_ci": [
+     0.0083,
+     0.0119
+    ],
+    "rel": 0.3014,
+    "rel_ci": [
+     0.2406,
+     0.3615
+    ]
+   },
+   "merged(m5_d30)_vs_merged(m60)": {
+    "a": 0.0439,
+    "b": 0.05507,
+    "diff": 0.01117,
+    "diff_ci": [
+     0.0092,
+     0.01307
+    ],
+    "rel": 0.2544,
+    "rel_ci": [
+     0.2061,
+     0.3056
+    ]
+   }
+  },
+  "dot|K200": {
+   "merged_vs_hot_only(m60)": {
+    "a": 0.0679,
+    "b": 0.11037,
+    "diff": 0.04247,
+    "diff_ci": [
+     0.0394,
+     0.04557
+    ],
+    "rel": 0.6254,
+    "rel_ci": [
+     0.567,
+     0.6838
+    ]
+   },
+   "merged_vs_main_only": {
+    "a": 0.05007,
+    "b": 0.11037,
+    "diff": 0.0603,
+    "diff_ci": [
+     0.0565,
+     0.0643
+    ],
+    "rel": 1.2044,
+    "rel_ci": [
+     1.0913,
+     1.3284
+    ]
+   },
+   "merged(m60)_vs_hot_only(m60)": {
+    "a": 0.0679,
+    "b": 0.08747,
+    "diff": 0.01957,
+    "diff_ci": [
+     0.01717,
+     0.02183
+    ],
+    "rel": 0.2882,
+    "rel_ci": [
+     0.2474,
+     0.328
+    ]
+   },
+   "merged(m5_d30)_vs_merged(m60)": {
+    "a": 0.08747,
+    "b": 0.11037,
+    "diff": 0.0229,
+    "diff_ci": [
+     0.0201,
+     0.02557
+    ],
+    "rel": 0.2618,
+    "rel_ci": [
+     0.2272,
+     0.2971
+    ]
+   }
+  }
+ },
+ "personalized_quota": {
+  "thresholds": [
+   0.2568,
+   0.3538
+  ],
+  "gen|K50": {
+   "bucket_sizes_tune": [
+    3336,
+    3333,
+    3331
+   ],
+   "bucket_sizes_test": [
+    9828,
+    9920,
+    10252
+   ],
+   "bucket_fresh_target_rate_test": [
+    0.117,
+    0.1452,
+    0.1962
+   ],
+   "share_ge0.0": {
+    "global": {
+     "config": "hot0.6|fresh0.4",
+     "test": {
+      "HR": 0.0547,
+      "fresh_share": 0.4745
+     }
+    },
+    "personal": {
+     "config": [
+      "hot0.3|fresh0.3",
+      "hot0.6|fresh0.2",
+      "hot0.6|fresh0.5"
+     ],
+     "test": {
+      "HR": 0.0552,
+      "fresh_share": 0.3984
+     }
+    },
+    "boot": {
+     "a": 0.0547,
+     "b": 0.0552,
+     "diff": 0.0005,
+     "diff_ci": [
+      -0.0008,
+      0.00177
+     ],
+     "rel": 0.0091,
+     "rel_ci": [
+      -0.0142,
+      0.0325
+     ]
+    }
+   },
+   "share_ge0.4": {
+    "global": {
+     "config": "hot0.6|fresh0.4",
+     "test": {
+      "HR": 0.0547,
+      "fresh_share": 0.4745
+     }
+    },
+    "personal": {
+     "config": [
+      "hot0.4|fresh0.3",
+      "hot0.6|fresh0.2",
+      "hot0.6|fresh0.5"
+     ],
+     "test": {
+      "HR": 0.0555,
+      "fresh_share": 0.4046
+     }
+    },
+    "boot": {
+     "a": 0.0547,
+     "b": 0.0555,
+     "diff": 0.0008,
+     "diff_ci": [
+      -0.00037,
+      0.002
+     ],
+     "rel": 0.0146,
+     "rel_ci": [
+      -0.0067,
+      0.0369
+     ]
+    }
+   },
+   "share_ge0.5": {
+    "global": {
+     "config": "hot0.5|fresh0.5",
+     "test": {
+      "HR": 0.05437,
+      "fresh_share": 0.553
+     }
+    },
+    "personal": {
+     "config": [
+      "hot0.7|fresh0.3",
+      "hot0.5|fresh0.5",
+      "hot0.6|fresh0.5"
+     ],
+     "test": {
+      "HR": 0.05567,
+      "fresh_share": 0.5091
+     }
+    },
+    "boot": {
+     "a": 0.05437,
+     "b": 0.05567,
+     "diff": 0.0013,
+     "diff_ci": [
+      0.00057,
+      0.00207
+     ],
+     "rel": 0.0239,
+     "rel_ci": [
+      0.0104,
+      0.0382
+     ]
+    }
+   },
+   "share_le0.1": {
+    "global": {
+     "config": "hot0.3|fresh0.0",
+     "test": {
+      "HR": 0.04073,
+      "fresh_share": 0.0788
+     }
+    },
+    "personal": {
+     "config": [
+      "hot0.2|fresh0.0",
+      "hot0.4|fresh0.0",
+      "hot0.5|fresh0.0"
+     ],
+     "test": {
+      "HR": 0.04183,
+      "fresh_share": 0.0954
+     }
+    },
+    "boot": {
+     "a": 0.04073,
+     "b": 0.04183,
+     "diff": 0.0011,
+     "diff_ci": [
+      0.00023,
+      0.00203
+     ],
+     "rel": 0.027,
+     "rel_ci": [
+      0.0059,
+      0.0503
+     ]
+    }
+   },
+   "share_le0.2": {
+    "global": {
+     "config": "hot0.5|fresh0.1",
+     "test": {
+      "HR": 0.04917,
+      "fresh_share": 0.1923
+     }
+    },
+    "personal": {
+     "config": [
+      "hot0.3|fresh0.0",
+      "hot0.6|fresh0.1",
+      "hot0.6|fresh0.2"
+     ],
+     "test": {
+      "HR": 0.04983,
+      "fresh_share": 0.1965
+     }
+    },
+    "boot": {
+     "a": 0.04917,
+     "b": 0.04983,
+     "diff": 0.00067,
+     "diff_ci": [
+      -0.00053,
+      0.00183
+     ],
+     "rel": 0.0136,
+     "rel_ci": [
+      -0.0105,
+      0.0376
+     ]
+    }
+   },
+   "share_le0.3": {
+    "global": {
+     "config": "hot0.6|fresh0.2",
+     "test": {
+      "HR": 0.05373,
+      "fresh_share": 0.2951
+     }
+    },
+    "personal": {
+     "config": [
+      "hot0.5|fresh0.0",
+      "hot0.6|fresh0.2",
+      "hot0.5|fresh0.4"
+     ],
+     "test": {
+      "HR": 0.05353,
+      "fresh_share": 0.2988
+     }
+    },
+    "boot": {
+     "a": 0.05373,
+     "b": 0.05353,
+     "diff": -0.0002,
+     "diff_ci": [
+      -0.00133,
+      0.00103
+     ],
+     "rel": -0.0037,
+     "rel_ci": [
+      -0.0246,
+      0.0193
+     ]
+    }
+   }
+  },
+  "gen|K200": {
+   "bucket_sizes_tune": [
+    3336,
+    3333,
+    3331
+   ],
+   "bucket_sizes_test": [
+    9828,
+    9920,
+    10252
+   ],
+   "bucket_fresh_target_rate_test": [
+    0.117,
+    0.1452,
+    0.1962
+   ],
+   "share_ge0.0": {
+    "global": {
+     "config": "hot0.7|fresh0.2",
+     "test": {
+      "HR": 0.11137,
+      "fresh_share": 0.3085
+     }
+    },
+    "personal": {
+     "config": [
+      "hot0.8|fresh0.1",
+      "hot0.6|fresh0.2",
+      "hot0.6|fresh0.4"
+     ],
+     "test": {
+      "HR": 0.11257,
+      "fresh_share": 0.3409
+     }
+    },
+    "boot": {
+     "a": 0.11137,
+     "b": 0.11257,
+     "diff": 0.0012,
+     "diff_ci": [
+      -0.00013,
+      0.00253
+     ],
+     "rel": 0.0108,
+     "rel_ci": [
+      -0.0012,
+      0.0227
+     ]
+    }
+   },
+   "share_ge0.4": {
+    "global": {
+     "config": "hot0.5|fresh0.4",
+     "test": {
+      "HR": 0.11007,
+      "fresh_share": 0.4534
+     }
+    },
+    "personal": {
+     "config": [
+      "hot0.7|fresh0.2",
+      "hot0.6|fresh0.3",
+      "hot0.5|fresh0.5"
+     ],
+     "test": {
+      "HR": 0.1122,
+      "fresh_share": 0.4144
+     }
+    },
+    "boot": {
+     "a": 0.11007,
+     "b": 0.1122,
+     "diff": 0.00213,
+     "diff_ci": [
+      0.00093,
+      0.00337
+     ],
+     "rel": 0.0194,
+     "rel_ci": [
+      0.0084,
+      0.0307
+     ]
+    }
+   },
+   "share_ge0.5": {
+    "global": {
+     "config": "hot0.4|fresh0.5",
+     "test": {
+      "HR": 0.10733,
+      "fresh_share": 0.5346
+     }
+    },
+    "personal": {
+     "config": [
+      "hot0.5|fresh0.4",
+      "hot0.4|fresh0.5",
+      "hot0.5|fresh0.5"
+     ],
+     "test": {
+      "HR": 0.109,
+      "fresh_share": 0.5128
+     }
+    },
+    "boot": {
+     "a": 0.10733,
+     "b": 0.109,
+     "diff": 0.00167,
+     "diff_ci": [
+      0.0008,
+      0.00257
+     ],
+     "rel": 0.0155,
+     "rel_ci": [
+      0.0075,
+      0.0243
+     ]
+    }
+   },
+   "share_le0.1": {
+    "global": {
+     "config": "hot0.3|fresh0.0",
+     "test": {
+      "HR": 0.08627,
+      "fresh_share": 0.0822
+     }
+    },
+    "personal": {
+     "config": [
+      "hot0.4|fresh0.0",
+      "hot0.4|fresh0.0",
+      "hot0.3|fresh0.0"
+     ],
+     "test": {
+      "HR": 0.0894,
+      "fresh_share": 0.0987
+     }
+    },
+    "boot": {
+     "a": 0.08627,
+     "b": 0.0894,
+     "diff": 0.00313,
+     "diff_ci": [
+      0.00217,
+      0.00417
+     ],
+     "rel": 0.0363,
+     "rel_ci": [
+      0.0248,
+      0.049
+     ]
+    }
+   },
+   "share_le0.2": {
+    "global": {
+     "config": "hot0.5|fresh0.1",
+     "test": {
+      "HR": 0.10327,
+      "fresh_share": 0.1901
+     }
+    },
+    "personal": {
+     "config": [
+      "hot0.6|fresh0.1",
+      "hot0.5|fresh0.0",
+      "hot0.4|fresh0.2"
+     ],
+     "test": {
+      "HR": 0.10347,
+      "fresh_share": 0.2006
+     }
+    },
+    "boot": {
+     "a": 0.10327,
+     "b": 0.10347,
+     "diff": 0.0002,
+     "diff_ci": [
+      -0.001,
+      0.00143
+     ],
+     "rel": 0.0019,
+     "rel_ci": [
+      -0.0097,
+      0.0139
+     ]
+    }
+   },
+   "share_le0.3": {
+    "global": {
+     "config": "hot0.5|fresh0.2",
+     "test": {
+      "HR": 0.10877,
+      "fresh_share": 0.2725
+     }
+    },
+    "personal": {
+     "config": [
+      "hot0.8|fresh0.1",
+      "hot0.6|fresh0.2",
+      "hot0.4|fresh0.3"
+     ],
+     "test": {
+      "HR": 0.11017,
+      "fresh_share": 0.2993
+     }
+    },
+    "boot": {
+     "a": 0.10877,
+     "b": 0.11017,
+     "diff": 0.0014,
+     "diff_ci": [
+      -0.00013,
+      0.0029
+     ],
+     "rel": 0.0129,
+     "rel_ci": [
+      -0.0012,
+      0.027
+     ]
+    }
+   }
+  },
+  "dot|K50": {
+   "bucket_sizes_tune": [
+    3336,
+    3333,
+    3331
+   ],
+   "bucket_sizes_test": [
+    9828,
+    9920,
+    10252
+   ],
+   "bucket_fresh_target_rate_test": [
+    0.117,
+    0.1452,
+    0.1962
+   ],
+   "share_ge0.0": {
+    "global": {
+     "config": "hot0.6|fresh0.4",
+     "test": {
+      "HR": 0.05507,
+      "fresh_share": 0.475
+     }
+    },
+    "personal": {
+     "config": [
+      "hot0.7|fresh0.2",
+      "hot0.6|fresh0.5",
+      "hot0.7|fresh0.5"
+     ],
+     "test": {
+      "HR": 0.0568,
+      "fresh_share": 0.4877
+     }
+    },
+    "boot": {
+     "a": 0.05507,
+     "b": 0.0568,
+     "diff": 0.00173,
+     "diff_ci": [
+      0.00073,
+      0.00277
+     ],
+     "rel": 0.0315,
+     "rel_ci": [
+      0.0134,
+      0.0507
+     ]
+    }
+   },
+   "share_ge0.4": {
+    "global": {
+     "config": "hot0.6|fresh0.4",
+     "test": {
+      "HR": 0.05507,
+      "fresh_share": 0.475
+     }
+    },
+    "personal": {
+     "config": [
+      "hot0.7|fresh0.2",
+      "hot0.6|fresh0.5",
+      "hot0.7|fresh0.5"
+     ],
+     "test": {
+      "HR": 0.0568,
+      "fresh_share": 0.4877
+     }
+    },
+    "boot": {
+     "a": 0.05507,
+     "b": 0.0568,
+     "diff": 0.00173,
+     "diff_ci": [
+      0.00073,
+      0.00277
+     ],
+     "rel": 0.0315,
+     "rel_ci": [
+      0.0134,
+      0.0507
+     ]
+    }
+   },
+   "share_ge0.5": {
+    "global": {
+     "config": "hot0.6|fresh0.5",
+     "test": {
+      "HR": 0.0549,
+      "fresh_share": 0.5656
+     }
+    },
+    "personal": {
+     "config": [
+      "hot0.7|fresh0.3",
+      "hot0.6|fresh0.5",
+      "hot0.7|fresh0.5"
+     ],
+     "test": {
+      "HR": 0.0562,
+      "fresh_share": 0.5153
+     }
+    },
+    "boot": {
+     "a": 0.0549,
+     "b": 0.0562,
+     "diff": 0.0013,
+     "diff_ci": [
+      0.0006,
+      0.002
+     ],
+     "rel": 0.0237,
+     "rel_ci": [
+      0.0111,
+      0.0367
+     ]
+    }
+   },
+   "share_le0.1": {
+    "global": {
+     "config": "hot0.3|fresh0.0",
+     "test": {
+      "HR": 0.04,
+      "fresh_share": 0.0935
+     }
+    },
+    "personal": {
+     "config": [
+      "hot0.2|fresh0.0",
+      "hot0.3|fresh0.0",
+      "hot0.5|fresh0.0"
+     ],
+     "test": {
+      "HR": 0.04003,
+      "fresh_share": 0.099
+     }
+    },
+    "boot": {
+     "a": 0.04,
+     "b": 0.04003,
+     "diff": 3e-05,
+     "diff_ci": [
+      -0.00083,
+      0.00083
+     ],
+     "rel": 0.0008,
+     "rel_ci": [
+      -0.0209,
+      0.0211
+     ]
+    }
+   },
+   "share_le0.2": {
+    "global": {
+     "config": "hot0.5|fresh0.1",
+     "test": {
+      "HR": 0.0488,
+      "fresh_share": 0.1988
+     }
+    },
+    "personal": {
+     "config": [
+      "hot0.5|fresh0.0",
+      "hot0.6|fresh0.1",
+      "hot0.7|fresh0.1"
+     ],
+     "test": {
+      "HR": 0.0493,
+      "fresh_share": 0.1993
+     }
+    },
+    "boot": {
+     "a": 0.0488,
+     "b": 0.0493,
+     "diff": 0.0005,
+     "diff_ci": [
+      -0.00047,
+      0.0014
+     ],
+     "rel": 0.0102,
+     "rel_ci": [
+      -0.0092,
+      0.0293
+     ]
+    }
+   },
+   "share_le0.3": {
+    "global": {
+     "config": "hot0.6|fresh0.2",
+     "test": {
+      "HR": 0.05327,
+      "fresh_share": 0.2978
+     }
+    },
+    "personal": {
+     "config": [
+      "hot0.5|fresh0.0",
+      "hot0.6|fresh0.2",
+      "hot0.5|fresh0.4"
+     ],
+     "test": {
+      "HR": 0.053,
+      "fresh_share": 0.3023
+     }
+    },
+    "boot": {
+     "a": 0.05327,
+     "b": 0.053,
+     "diff": -0.00027,
+     "diff_ci": [
+      -0.0014,
+      0.00083
+     ],
+     "rel": -0.005,
+     "rel_ci": [
+      -0.0263,
+      0.0161
+     ]
+    }
+   }
+  },
+  "dot|K200": {
+   "bucket_sizes_tune": [
+    3336,
+    3333,
+    3331
+   ],
+   "bucket_sizes_test": [
+    9828,
+    9920,
+    10252
+   ],
+   "bucket_fresh_target_rate_test": [
+    0.117,
+    0.1452,
+    0.1962
+   ],
+   "share_ge0.0": {
+    "global": {
+     "config": "hot0.7|fresh0.3",
+     "test": {
+      "HR": 0.11037,
+      "fresh_share": 0.3944
+     }
+    },
+    "personal": {
+     "config": [
+      "hot0.8|fresh0.1",
+      "hot0.6|fresh0.3",
+      "hot0.6|fresh0.4"
+     ],
+     "test": {
+      "HR": 0.11217,
+      "fresh_share": 0.3714
+     }
+    },
+    "boot": {
+     "a": 0.11037,
+     "b": 0.11217,
+     "diff": 0.0018,
+     "diff_ci": [
+      0.00057,
+      0.00313
+     ],
+     "rel": 0.0163,
+     "rel_ci": [
+      0.005,
+      0.0285
+     ]
+    }
+   },
+   "share_ge0.4": {
+    "global": {
+     "config": "hot0.6|fresh0.4",
+     "test": {
+      "HR": 0.1099,
+      "fresh_share": 0.4687
+     }
+    },
+    "personal": {
+     "config": [
+      "hot0.8|fresh0.2",
+      "hot0.6|fresh0.3",
+      "hot0.6|fresh0.5"
+     ],
+     "test": {
+      "HR": 0.11177,
+      "fresh_share": 0.4259
+     }
+    },
+    "boot": {
+     "a": 0.1099,
+     "b": 0.11177,
+     "diff": 0.00187,
+     "diff_ci": [
+      0.00067,
+      0.0031
+     ],
+     "rel": 0.017,
+     "rel_ci": [
+      0.006,
+      0.0287
+     ]
+    }
+   },
+   "share_ge0.5": {
+    "global": {
+     "config": "hot0.5|fresh0.5",
+     "test": {
+      "HR": 0.10707,
+      "fresh_share": 0.5481
+     }
+    },
+    "personal": {
+     "config": [
+      "hot0.7|fresh0.3",
+      "hot0.4|fresh0.5",
+      "hot0.8|fresh0.5"
+     ],
+     "test": {
+      "HR": 0.10973,
+      "fresh_share": 0.5018
+     }
+    },
+    "boot": {
+     "a": 0.10707,
+     "b": 0.10973,
+     "diff": 0.00267,
+     "diff_ci": [
+      0.00143,
+      0.00393
+     ],
+     "rel": 0.0249,
+     "rel_ci": [
+      0.0133,
+      0.0371
+     ]
+    }
+   },
+   "share_le0.1": {
+    "global": {
+     "config": "hot0.2|fresh0.0",
+     "test": {
+      "HR": 0.07893,
+      "fresh_share": 0.0912
+     }
+    },
+    "personal": {
+     "config": [
+      "hot0.2|fresh0.0",
+      "hot0.3|fresh0.0",
+      "hot0.2|fresh0.0"
+     ],
+     "test": {
+      "HR": 0.08143,
+      "fresh_share": 0.0975
+     }
+    },
+    "boot": {
+     "a": 0.07893,
+     "b": 0.08143,
+     "diff": 0.0025,
+     "diff_ci": [
+      0.0018,
+      0.00323
+     ],
+     "rel": 0.0317,
+     "rel_ci": [
+      0.0227,
+      0.0408
+     ]
+    }
+   },
+   "share_le0.2": {
+    "global": {
+     "config": "hot0.7|fresh0.0",
+     "test": {
+      "HR": 0.10173,
+      "fresh_share": 0.1873
+     }
+    },
+    "personal": {
+     "config": [
+      "hot0.5|fresh0.0",
+      "hot0.6|fresh0.0",
+      "hot0.5|fresh0.2"
+     ],
+     "test": {
+      "HR": 0.1029,
+      "fresh_share": 0.1999
+     }
+    },
+    "boot": {
+     "a": 0.10173,
+     "b": 0.1029,
+     "diff": 0.00117,
+     "diff_ci": [
+      -0.0004,
+      0.0028
+     ],
+     "rel": 0.0115,
+     "rel_ci": [
+      -0.0039,
+      0.0275
+     ]
+    }
+   },
+   "share_le0.3": {
+    "global": {
+     "config": "hot0.6|fresh0.2",
+     "test": {
+      "HR": 0.11037,
+      "fresh_share": 0.2949
+     }
+    },
+    "personal": {
+     "config": [
+      "hot0.8|fresh0.0",
+      "hot0.6|fresh0.2",
+      "hot0.6|fresh0.3"
+     ],
+     "test": {
+      "HR": 0.11023,
+      "fresh_share": 0.2979
+     }
+    },
+    "boot": {
+     "a": 0.11037,
+     "b": 0.11023,
+     "diff": -0.00013,
+     "diff_ci": [
+      -0.0014,
+      0.00113
+     ],
+     "rel": -0.0012,
+     "rel_ci": [
+      -0.0126,
+      0.0102
+     ]
+    }
+   }
+  }
+ },
+ "minutes": 6.1
+}

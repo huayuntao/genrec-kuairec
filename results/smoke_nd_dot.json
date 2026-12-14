@@ -1,0 +1,115 @@
+{
+ "config": {
+  "proc": "/root/autodl-tmp/jobprep/recsys/data/proc",
+  "protocol": "nextday",
+  "days": "7,8",
+  "head": "dot",
+  "feat": "sid,emb",
+  "no_lv": false,
+  "d": 256,
+  "layers": 4,
+  "heads": 4,
+  "L": 64,
+  "S": 32,
+  "H": 50,
+  "min_len": 20,
+  "epochs": 1,
+  "bs": 256,
+  "lr": 0.001,
+  "warmup": 500,
+  "beam": 200,
+  "quota": [
+   0.1,
+   0.2,
+   0.3
+  ],
+  "quota_beam": 100,
+  "eval_bs": 256,
+  "eval_max": 3000,
+  "dot_pos": 4096,
+  "dot_neg": 4096,
+  "temp": 0.05,
+  "log_every": 700,
+  "seed": 0,
+  "save": "",
+  "out": "../../results/smoke_nd_dot.json"
+ },
+ "n_params": 4439040,
+ "rounds": [
+  {
+   "n_query": 3000,
+   "pool": {
+    "HR@10": 0.00667,
+    "NDCG@10": 0.00348,
+    "HR@20": 0.01,
+    "NDCG@20": 0.00429,
+    "HR@50": 0.019,
+    "NDCG@50": 0.00609,
+    "HR@100": 0.028,
+    "NDCG@100": 0.00754,
+    "HR@200": 0.044,
+    "NDCG@200": 0.00978,
+    "fresh_target": {
+     "HR@50": 0.0,
+     "HR@200": 0.00748
+    },
+    "old_target": {
+     "HR@50": 0.02312,
+     "HR@200": 0.05193
+    },
+    "fresh_share@50": 0.03658,
+    "fresh_share@K": 0.07193,
+    "ms_per_query": 2.21
+   },
+   "fresh_pool": 871187,
+   "target_fresh_rate": 0.17833333333333334,
+   "target_in_seen_rate_sample": 0.004666666666666667,
+   "pop": {
+    "HR@10": 0.002,
+    "NDCG@10": 0.00103,
+    "HR@20": 0.004,
+    "NDCG@20": 0.00157,
+    "HR@50": 0.00767,
+    "NDCG@50": 0.0023,
+    "HR@100": 0.01033,
+    "NDCG@100": 0.00272,
+    "HR@200": 0.017,
+    "NDCG@200": 0.00366,
+    "fresh_target": {
+     "HR@50": 0.0,
+     "HR@200": 0.0
+    },
+    "old_target": {
+     "HR@50": 0.00933,
+     "HR@200": 0.02069
+    },
+    "fresh_share@50": 0.0
+   },
+   "pool+seen": {
+    "HR@10": 0.007,
+    "NDCG@10": 0.00393,
+    "HR@20": 0.01167,
+    "NDCG@20": 0.00506,
+    "HR@50": 0.021,
+    "NDCG@50": 0.00692,
+    "HR@100": 0.03167,
+    "NDCG@100": 0.0086,
+    "HR@200": 0.046,
+    "NDCG@200": 0.01058,
+    "fresh_target": {
+     "HR@50": 0.0,
+     "HR@200": 0.00748
+    },
+    "old_target": {
+     "HR@50": 0.02556,
+     "HR@200": 0.05436
+    },
+    "fresh_share@50": 0.03951,
+    "fresh_share@K": 0.07655,
+    "ms_per_query": 2.21
+   },
+   "train_day": 7,
+   "day": 8
+  }
+ ]
+}

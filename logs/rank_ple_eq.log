@@ -1,0 +1,16 @@
+13:30:02 训练 day8 17,901,162 条，评测 day9；参数 0.58M；{'proc': '/root/autodl-tmp/jobprep/recsys/data/proc', 'rank_dir': '/root/autodl-tmp/jobprep/recsys/data/rank', 'train_day': 8, 'eval_day': 9, 'arch': 'ple', 'weighting': 'equal', 'gn_alpha': 1.5, 'esmm': False, 'no_din': False, 'no_rt': False, 'd': 64, 'H': 50, 'bs': 4096, 'lr': 0.001, 'epochs': 1, 'train_max': 0, 'eval_users': 30000, 'seed': 0, 'save_scores': '', 'out': '../../results/rank/ple_eq.json'}
+13:30:21   ep1 step 500/4371 损失 click 0.5965 lv 0.6123 like 0.1675 hate 0.0666 权重 1.000 1.000 1.000 1.000（28s）
+13:30:39   ep1 step 1000/4371 损失 click 0.5716 lv 0.5855 like 0.1162 hate 0.0067 权重 1.000 1.000 1.000 1.000（45s）
+13:30:56   ep1 step 1500/4371 损失 click 0.5695 lv 0.5835 like 0.1149 hate 0.0064 权重 1.000 1.000 1.000 1.000（63s）
+13:31:13   ep1 step 2000/4371 损失 click 0.5686 lv 0.5822 like 0.1147 hate 0.0063 权重 1.000 1.000 1.000 1.000（80s）
+13:31:31   ep1 step 2500/4371 损失 click 0.5673 lv 0.5813 like 0.1132 hate 0.0067 权重 1.000 1.000 1.000 1.000（97s）
+13:31:48   ep1 step 3000/4371 损失 click 0.5662 lv 0.5802 like 0.1131 hate 0.0065 权重 1.000 1.000 1.000 1.000（115s）
+13:32:06   ep1 step 3500/4371 损失 click 0.5666 lv 0.5807 like 0.1127 hate 0.0065 权重 1.000 1.000 1.000 1.000（132s）
+13:32:23   ep1 step 4000/4371 损失 click 0.5652 lv 0.5794 like 0.1121 hate 0.0062 权重 1.000 1.000 1.000 1.000（150s）
+13:32:36   ep1 step 4371/4371 损失 click 0.5660 lv 0.5798 like 0.1116 hate 0.0063 权重 1.000 1.000 1.000 1.000（162s）
+13:32:52   click  AUC 0.7540 GAUC 0.6510（19,598 用户）
+13:32:54   lv     AUC 0.7577 GAUC 0.6679（19,562 用户）
+13:32:55   like   AUC 0.8305 GAUC 0.7009（8,539 用户）
+13:32:57   hate   AUC 0.6880 GAUC 0.5179（510 用户）
+13:35:26   融合@10（点击/长播/点赞/不感兴趣）随机 [0.60921, 0.46437, 0.03073, 0.00105]，只按 pCTR [0.74763, 0.60771, 0.02465, 0.00076]，长播优先 lv4|like0|hate-0.5 [0.73945, 0.64862, 0.02275, 0.00073]，点赞优先 lv0|like0|hate0 [0.74763, 0.60771, 0.02465, 0.00076]
+13:35:26 完成 ../../results/rank/ple_eq.json 5.5 分钟

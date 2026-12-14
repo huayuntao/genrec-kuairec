@@ -1,0 +1,10 @@
+17:23:19 物料 2,783,638；模型参数 4.44M；配置 {'proc': '/root/autodl-tmp/jobprep/recsys/data/proc', 'protocol': 'nextday', 'days': '7,8', 'head': 'dot', 'feat': 'sid,emb', 'no_lv': False, 'd': 256, 'layers': 4, 'heads': 4, 'L': 64, 'S': 32, 'H': 50, 'min_len': 20, 'epochs': 1, 'bs': 256, 'lr': 0.001, 'warmup': 500, 'beam': 200, 'quota': [0.1, 0.2, 0.3], 'quota_beam': 100, 'eval_bs': 256, 'eval_max': 3000, 'dot_pos': 4096, 'dot_neg': 4096, 'temp': 0.05, 'log_every': 700, 'seed': 0, 'save': '', 'out': '../../results/smoke_nd_dot.json'}
+17:23:25 day7: 窗口 354,227，训练目标 12,770,826
+17:23:26  day7 epoch 1/1
+17:24:36   step 700/1384 loss 9.9543 (0.101s/step)
+17:25:45   step 1384/1384 loss 8.8240 (0.101s/step)
+17:25:52   评测 day8: 查询 3,000，池 2,724,663，新物料 871,187，目标为新物料 0.178，目标曾曝光 0.0047
+17:26:06    pop              HR@10 0.0020 HR@50 0.0077 HR@200 0.0170 NDCG@10 0.0010 新物料目标 HR@50 0.0000 fresh_share@50 0.0
+17:26:06    pool             HR@10 0.0067 HR@50 0.0190 HR@200 0.0440 NDCG@10 0.0035 新物料目标 HR@50 0.0000 fresh_share@50 0.03658 fresh_share@K 0.07193 ms_per_query 2.21
+17:26:06    pool+seen        HR@10 0.0070 HR@50 0.0210 HR@200 0.0460 NDCG@10 0.0039 新物料目标 HR@50 0.0000 fresh_share@50 0.03951 fresh_share@K 0.07655 ms_per_query 2.21
+17:26:06 完成 ../../results/smoke_nd_dot.json

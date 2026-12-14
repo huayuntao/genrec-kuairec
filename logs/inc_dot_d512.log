@@ -1,0 +1,74 @@
+/root/autodl-tmp/jobprep/recsys/code/genrec/train.py:340: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  model.load_state_dict(torch.load(a.load, map_location=DEV))
+12:11:15 物料 7,561,140；模型参数 21.87M；配置 {'proc': '/root/autodl-tmp/jobprep/recsys/data/proc', 'protocol': 'nextday', 'days': '8,9,10,11,12', 'head': 'dot', 'feat': 'sid,emb', 'no_lv': False, 'xattn': False, 'd': 512, 'layers': 6, 'heads': 8, 'L': 64, 'S': 32, 'H': 50, 'min_len': 20, 'epochs': 1, 'bs': 256, 'lr': 0.0005, 'warmup': 500, 'beam': 200, 'quota': [], 'quota_beam': 100, 'eval_bs': 256, 'eval_max': 30000, 'dot_pos': 4096, 'dot_neg': 4096, 'temp': 0.05, 'log_every': 200, 'seed': 0, 'save': '', 'load': '../../ckpt/nex_dot_d512.pt', 'eval_only': False, 'cold': False, 'hist_days': '7', 'save_each': '../../ckpt/inc_dot_d512_t{d}.pt', 'dump_ranks': '../../results/ranks/inc_dot_d512', 'out': '../../results/inc_dot_d512.json'}
+12:11:21 历史预热：day7
+12:11:28 day8: 窗口 449,280，训练目标 10,911,753
+12:11:29  day8 epoch 1/1
+12:12:39   step 200/1755 loss 8.9290 (0.354s/step)
+12:13:50   step 400/1755 loss 8.7792 (0.353s/step)
+12:15:00   step 600/1755 loss 8.6624 (0.353s/step)
+12:16:11   step 800/1755 loss 8.5669 (0.352s/step)
+12:17:21   step 1000/1755 loss 8.4892 (0.352s/step)
+12:18:32   step 1200/1755 loss 8.4298 (0.352s/step)
+12:19:42   step 1400/1755 loss 8.3873 (0.352s/step)
+12:20:53   step 1600/1755 loss 8.3399 (0.352s/step)
+12:21:47   step 1755/1755 loss 8.3080 (0.352s/step)
+12:21:57   评测 day9: 查询 30,000，池 3,495,361，新物料 863,700，目标为新物料 0.150，目标曾曝光 0.0048
+12:23:10    pop              HR@10 0.0029 HR@50 0.0100 HR@200 0.0280 NDCG@10 0.0018 新物料目标 HR@50 0.0000 fresh_share@50 0.0
+12:23:10    pool             HR@10 0.0059 HR@50 0.0184 HR@200 0.0466 NDCG@10 0.0028 新物料目标 HR@50 0.0007 fresh_share@50 0.0249 fresh_share@K 0.04843 ms_per_query 0.923
+12:23:10    pool+seen        HR@10 0.0070 HR@50 0.0209 HR@200 0.0488 NDCG@10 0.0036 新物料目标 HR@50 0.0009 fresh_share@50 0.02851 fresh_share@K 0.05356 ms_per_query 0.905
+12:23:17 day9: 窗口 453,449，训练目标 10,773,531
+12:23:17  day9 epoch 1/1
+12:24:28   step 200/1772 loss 8.9287 (0.352s/step)
+12:25:38   step 400/1772 loss 8.7312 (0.352s/step)
+12:26:49   step 600/1772 loss 8.6301 (0.352s/step)
+12:27:59   step 800/1772 loss 8.5611 (0.352s/step)
+12:29:10   step 1000/1772 loss 8.4999 (0.352s/step)
+12:30:20   step 1200/1772 loss 8.4583 (0.352s/step)
+12:31:31   step 1400/1772 loss 8.4212 (0.352s/step)
+12:32:41   step 1600/1772 loss 8.3858 (0.352s/step)
+12:33:41   step 1772/1772 loss 8.3484 (0.352s/step)
+12:33:50   评测 day10: 查询 30,000，池 4,188,205，新物料 802,266，目标为新物料 0.146，目标曾曝光 0.0036
+12:35:16    pop              HR@10 0.0035 HR@50 0.0141 HR@200 0.0356 NDCG@10 0.0019 新物料目标 HR@50 0.0000 fresh_share@50 0.0
+12:35:16    pool             HR@10 0.0073 HR@50 0.0234 HR@200 0.0544 NDCG@10 0.0036 新物料目标 HR@50 0.0014 fresh_share@50 0.02061 fresh_share@K 0.04048 ms_per_query 1.103
+12:35:16    pool+seen        HR@10 0.0088 HR@50 0.0269 HR@200 0.0570 NDCG@10 0.0044 新物料目标 HR@50 0.0023 fresh_share@50 0.02412 fresh_share@K 0.0453 ms_per_query 1.085
+12:35:23 day10: 窗口 438,578，训练目标 10,283,955
+12:35:23  day10 epoch 1/1
+12:36:33   step 200/1714 loss 8.9867 (0.351s/step)
+12:37:44   step 400/1714 loss 8.7930 (0.352s/step)
+12:38:54   step 600/1714 loss 8.6937 (0.352s/step)
+12:40:05   step 800/1714 loss 8.6216 (0.352s/step)
+12:41:15   step 1000/1714 loss 8.5684 (0.352s/step)
+12:42:26   step 1200/1714 loss 8.5190 (0.352s/step)
+12:43:36   step 1400/1714 loss 8.4772 (0.352s/step)
+12:44:47   step 1600/1714 loss 8.4447 (0.352s/step)
+12:45:26   step 1714/1714 loss 8.4105 (0.352s/step)
+12:45:36   评测 day11: 查询 30,000，池 4,785,719，新物料 744,428，目标为新物料 0.149，目标曾曝光 0.0062
+12:47:13    pop              HR@10 0.0022 HR@50 0.0089 HR@200 0.0316 NDCG@10 0.0012 新物料目标 HR@50 0.0000 fresh_share@50 0.0
+12:47:13    pool             HR@10 0.0058 HR@50 0.0217 HR@200 0.0537 NDCG@10 0.0027 新物料目标 HR@50 0.0016 fresh_share@50 0.02086 fresh_share@K 0.04014 ms_per_query 1.254
+12:47:13    pool+seen        HR@10 0.0070 HR@50 0.0238 HR@200 0.0567 NDCG@10 0.0033 新物料目标 HR@50 0.0018 fresh_share@50 0.0242 fresh_share@K 0.0451 ms_per_query 1.241
+12:47:19 day11: 窗口 432,505，训练目标 10,095,574
+12:47:20  day11 epoch 1/1
+12:48:30   step 200/1690 loss 9.0269 (0.352s/step)
+12:49:40   step 400/1690 loss 8.8450 (0.352s/step)
+12:50:51   step 600/1690 loss 8.7440 (0.352s/step)
+12:52:01   step 800/1690 loss 8.6673 (0.352s/step)
+12:53:12   step 1000/1690 loss 8.6186 (0.352s/step)
+12:54:22   step 1200/1690 loss 8.5707 (0.352s/step)
+12:55:33   step 1400/1690 loss 8.5259 (0.352s/step)
+12:56:43   step 1600/1690 loss 8.5006 (0.352s/step)
+12:57:15   step 1690/1690 loss 8.4661 (0.352s/step)
+12:57:25   评测 day12: 查询 30,000，池 5,350,819，新物料 768,541，目标为新物料 0.132，目标曾曝光 0.0046
+Traceback (most recent call last):
+  File "/root/autodl-tmp/jobprep/recsys/code/genrec/train.py", line 423, in <module>
+    main()
+  File "/root/autodl-tmp/jobprep/recsys/code/genrec/train.py", line 410, in main
+    r = evaluate(model, feats, items, ev.subset(a.eval_max), nxt, a, pop_of(win),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/jobprep/recsys/code/genrec/train.py", line 219, in evaluate
+    pool_vec = torch.cat([model.item_vec(*feats.get(pool[i: i + 50_000]), pool[i: i + 50_000]).half()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 5.10 GiB. GPU 0 has a total capacity of 11.90 GiB of which 4.67 GiB is free. Process 77129 has 7.22 GiB memory in use. Of the allocated memory 6.66 GiB is allocated by PyTorch, and 393.65 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
