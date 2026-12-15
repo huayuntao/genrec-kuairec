@@ -15,11 +15,18 @@ from trie import CODES, LEVELS, SidTrie
 
 
 @torch.no_grad()
-def beam_search(model, h, B: int, trie: SidTrie | None = None, banned=None, mem=None, mem_mask=None):
-    """h [N,d] -> codes [N,B,8]、scores [N,B]（无效位置分数为 -inf）。mem/mem_mask 供 xattn 头使用。"""
+def beam_search(model, h, B: int, trie: SidTrie | None = None, banned=None, mem=None, mem_mask=None,
+                prior=None, alpha: float = 0.0, trace: bool = False):
+    """h [N,d] -> codes [N,B,8]、scores [N,B]（无效位置分数为 -inf）。mem/mem_mask 供 xattn 头使用。
+
+    去热度偏置（需要前缀树）：prior[lv] 是第 lv 层每个节点的 log 先验频率，beam 每一层按
+    “累计 log p − alpha · prior[lv][节点]” 排序和剪枝，累计 log p 本身不变；返回的 scores 是排序用的分数。
+    alpha=0 或 prior=None 时与原来完全一致。
+    trace=True 时多返回 {"nodes": 每层保留的节点 id [N,B]，"keys": 每层排序分 [N,B]，"raw": 最终的累计 log p}。"""
     N, d = h.shape
     dev = h.device
     off = model.offset
+    adj = prior is not None and alpha != 0.0 and trie is not None
     zero = torch.zeros(N, d, device=dev)
     lp = F.log_softmax(model.level_logits(h, zero, 0, mem, mem_mask), -1)          # [N,512]
     child = None
@@ -27,11 +34,14 @@ def beam_search(model, h, B: int, trie: SidTrie | None = None, banned=None, mem=
         mask, child = trie.allowed(0, torch.zeros(N, dtype=torch.long, device=dev),
                                    torch.arange(N, device=dev), banned)
         lp = lp.masked_fill(~mask, float("-inf"))
-    scores, codes = lp.topk(min(B, CODES), dim=-1)                   # [N,B]
+    key = lp - alpha * prior[0][child.clamp(min=0)] if adj else lp
+    skey, codes = key.topk(min(B, CODES), dim=-1)                    # [N,B]
+    scores = lp.gather(1, codes) if adj else skey
     Bc = scores.shape[1]
     seq = codes.unsqueeze(-1)
     ps = model.prefix(codes + off[0])                                # [N,B,d]
     parent = child.gather(1, codes) if trie is not None else None    # [N,B]
+    tr = {"nodes": [parent], "keys": [skey]} if trace else None
     qrow = torch.arange(N, device=dev).repeat_interleave(Bc)
     for lv in range(1, LEVELS):
         logits = model.level_logits(h.unsqueeze(1).expand(-1, Bc, -1), ps, lv, mem, mem_mask)   # [N,B,512]
@@ -43,14 +53,21 @@ def beam_search(model, h, B: int, trie: SidTrie | None = None, banned=None, mem=
             mask &= valid.unsqueeze(-1)
             lp = lp.masked_fill(~mask.view(N, Bc, CODES), float("-inf"))
             ch = ch.view(N, Bc, CODES)
-        flat = lp.view(N, Bc * CODES)
-        scores, ix = flat.topk(Bc, dim=-1)
+        key = lp - alpha * prior[lv][ch.clamp(min=0)] if adj else lp
+        skey, ix = key.view(N, Bc * CODES).topk(Bc, dim=-1)
+        scores = lp.view(N, Bc * CODES).gather(1, ix) if adj else skey
         bi, ci = ix // CODES, ix % CODES
         seq = torch.cat([seq.gather(1, bi.unsqueeze(-1).expand(-1, -1, seq.shape[-1])), ci.unsqueeze(-1)], -1)
         ps = ps.gather(1, bi.unsqueeze(-1).expand(-1, -1, d)) + model.prefix(ci + off[lv])
         if trie is not None:
             parent = ch[torch.arange(N, device=dev).unsqueeze(1), bi, ci]
-    return seq, scores
+        if trace:
+            tr["nodes"].append(parent)
+            tr["keys"].append(skey)
+    if trace:
+        tr["raw"] = scores
+        return seq, skey, tr
+    return seq, skey
 
 
 def quota_merge(main_codes, main_scores, fresh_codes, fresh_scores, K: int, q: int):

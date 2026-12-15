@@ -1,0 +1,29 @@
+/root/autodl-tmp/jobprep/recsys/code/genrec/multichannel_eval.py:29: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  m.load_state_dict(torch.load(path, map_location=DEV))
+queries 30000, long-tail(<=100) share 0.534, age0 0.477 age1 0.242
+dot   @50 0.0455 @200 0.1016 | longtail@200 0.0062 age1@200 0.1276
+W=3: pairs 69,010,498 (2s), GPU 6.4 GiB
+  S=5 dec=0.75 M=300 tau=6h: i2i @50 0.0241 @200 0.0504 | longtail@200 0.0151 age1@200 0.0329 | i2i∪dot @200 0.1317 longtail 0.0209 (1s)
+  S=5 dec=0.75 M=300 tau=24h: i2i @50 0.0239 @200 0.0487 | longtail@200 0.0151 age1@200 0.0354 | i2i∪dot @200 0.1303 longtail 0.0209 (1s)
+  S=5 dec=0.75 M=1000 tau=6h: i2i @50 0.0328 @200 0.0601 | longtail@200 0.0144 age1@200 0.0419 | i2i∪dot @200 0.1360 longtail 0.0202 (1s)
+  S=5 dec=0.75 M=1000 tau=24h: i2i @50 0.0339 @200 0.0602 | longtail@200 0.0142 age1@200 0.0474 | i2i∪dot @200 0.1350 longtail 0.0199 (1s)
+  S=10 dec=0.75 M=300 tau=6h: i2i @50 0.0272 @200 0.0567 | longtail@200 0.0159 age1@200 0.0355 | i2i∪dot @200 0.1348 longtail 0.0216 (1s)
+  S=10 dec=0.75 M=300 tau=24h: i2i @50 0.0278 @200 0.0550 | longtail@200 0.0162 age1@200 0.0384 | i2i∪dot @200 0.1336 longtail 0.0219 (1s)
+  S=10 dec=0.75 M=1000 tau=6h: i2i @50 0.0374 @200 0.0686 | longtail@200 0.0149 age1@200 0.0461 | i2i∪dot @200 0.1400 longtail 0.0207 (1s)
+  S=10 dec=0.75 M=1000 tau=24h: i2i @50 0.0389 @200 0.0685 | longtail@200 0.0149 age1@200 0.0525 | i2i∪dot @200 0.1393 longtail 0.0205 (1s)
+  S=10 dec=0.9 M=300 tau=6h: i2i @50 0.0374 @200 0.0645 | longtail@200 0.0167 age1@200 0.0391 | i2i∪dot @200 0.1389 longtail 0.0224 (1s)
+  S=10 dec=0.9 M=300 tau=24h: i2i @50 0.0391 @200 0.0642 | longtail@200 0.0170 age1@200 0.0439 | i2i∪dot @200 0.1384 longtail 0.0227 (1s)
+  S=10 dec=0.9 M=1000 tau=6h: i2i @50 0.0452 @200 0.0812 | longtail@200 0.0152 age1@200 0.0540 | i2i∪dot @200 0.1467 longtail 0.0209 (1s)
+  S=10 dec=0.9 M=1000 tau=24h: i2i @50 0.0466 @200 0.0849 | longtail@200 0.0160 age1@200 0.0673 | i2i∪dot @200 0.1478 longtail 0.0216 (1s)
+  S=20 dec=0.9 M=300 tau=6h: i2i @50 0.0443 @200 0.0750 | longtail@200 0.0165 age1@200 0.0447 | i2i∪dot @200 0.1438 longtail 0.0222 (1s)
+  S=20 dec=0.9 M=300 tau=24h: i2i @50 0.0458 @200 0.0757 | longtail@200 0.0172 age1@200 0.0519 | i2i∪dot @200 0.1434 longtail 0.0229 (1s)
+  S=20 dec=0.9 M=1000 tau=6h: i2i @50 0.0503 @200 0.0929 | longtail@200 0.0147 age1@200 0.0604 | i2i∪dot @200 0.1521 longtail 0.0204 (2s)
+  S=20 dec=0.9 M=1000 tau=24h: i2i @50 0.0511 @200 0.0964 | longtail@200 0.0158 age1@200 0.0768 | i2i∪dot @200 0.1525 longtail 0.0214 (2s)
+Traceback (most recent call last):
+  File "/root/autodl-tmp/jobprep/recsys/dev/i2i_probe.py", line 47, in <module>
+    ii = I2I([(prev, prev_t), (ctx.lg, ctx.time)], ctx.leaf_of, ctx.t0, W=W)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/jobprep/recsys/code/genrec/i2i.py", line 39, in __init__
+    o = torch.argsort(key)
+        ^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.73 GiB. GPU 0 has a total capacity of 11.90 GiB of which 516.88 MiB is free. Process 453668 has 11.39 GiB memory in use. Of the allocated memory 10.91 GiB is allocated by PyTorch, and 312.27 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

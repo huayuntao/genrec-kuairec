@@ -1,0 +1,24 @@
+/root/autodl-tmp/jobprep/recsys/code/genrec/multichannel_eval.py:29: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  m.load_state_dict(torch.load(path, map_location=DEV))
+queries 30000, long-tail(<=100) share 0.534, age0 0.477 age1 0.242
+dot   @50 0.0455 @200 0.1016 | longtail@200 0.0062 age1@200 0.1276
+W=1: pairs 23,245,911 (1s), GPU 5.6 GiB
+  S=1 M=300 tau=6h: i2i @50 0.0106 @200 0.0204 | longtail@200 0.0060 age1@200 0.0164 | i2i∪dot @200 0.1142 longtail 0.0122 (1s)
+  S=1 M=300 tau=24h: i2i @50 0.0107 @200 0.0204 | longtail@200 0.0060 age1@200 0.0164 | i2i∪dot @200 0.1142 longtail 0.0122 (1s)
+  S=1 M=300 tau=1e+06h: i2i @50 0.0108 @200 0.0204 | longtail@200 0.0060 age1@200 0.0162 | i2i∪dot @200 0.1142 longtail 0.0122 (1s)
+  S=3 M=300 tau=6h: i2i @50 0.0186 @200 0.0361 | longtail@200 0.0089 age1@200 0.0267 | i2i∪dot @200 0.1228 longtail 0.0149 (1s)
+  S=3 M=300 tau=24h: i2i @50 0.0190 @200 0.0360 | longtail@200 0.0093 age1@200 0.0279 | i2i∪dot @200 0.1226 longtail 0.0154 (1s)
+  S=3 M=300 tau=1e+06h: i2i @50 0.0192 @200 0.0345 | longtail@200 0.0092 age1@200 0.0285 | i2i∪dot @200 0.1218 longtail 0.0152 (1s)
+  S=5 M=300 tau=6h: i2i @50 0.0221 @200 0.0435 | longtail@200 0.0113 age1@200 0.0306 | i2i∪dot @200 0.1269 longtail 0.0173 (1s)
+  S=5 M=300 tau=24h: i2i @50 0.0228 @200 0.0425 | longtail@200 0.0112 age1@200 0.0328 | i2i∪dot @200 0.1259 longtail 0.0172 (1s)
+  S=5 M=300 tau=1e+06h: i2i @50 0.0229 @200 0.0396 | longtail@200 0.0109 age1@200 0.0325 | i2i∪dot @200 0.1243 longtail 0.0168 (1s)
+W=3: pairs 69,010,498 (2s), GPU 6.4 GiB
+  S=1 M=300 tau=6h: i2i @50 0.0132 @200 0.0284 | longtail@200 0.0094 age1@200 0.0227 | i2i∪dot @200 0.1198 longtail 0.0154 (1s)
+  S=1 M=300 tau=24h: i2i @50 0.0124 @200 0.0281 | longtail@200 0.0092 age1@200 0.0229 | i2i∪dot @200 0.1196 longtail 0.0153 (1s)
+  S=1 M=300 tau=1e+06h: i2i @50 0.0122 @200 0.0280 | longtail@200 0.0092 age1@200 0.0224 | i2i∪dot @200 0.1196 longtail 0.0153 (1s)
+  S=3 M=300 tau=6h: i2i @50 0.0201 @200 0.0436 | longtail@200 0.0133 age1@200 0.0304 | i2i∪dot @200 0.1284 longtail 0.0192 (1s)
+  S=3 M=300 tau=24h: i2i @50 0.0200 @200 0.0424 | longtail@200 0.0135 age1@200 0.0319 | i2i∪dot @200 0.1272 longtail 0.0194 (1s)
+  S=3 M=300 tau=1e+06h: i2i @50 0.0192 @200 0.0404 | longtail@200 0.0134 age1@200 0.0315 | i2i∪dot @200 0.1263 longtail 0.0192 (1s)
+  S=5 M=300 tau=6h: i2i @50 0.0241 @200 0.0504 | longtail@200 0.0151 age1@200 0.0329 | i2i∪dot @200 0.1317 longtail 0.0209 (1s)
+  S=5 M=300 tau=24h: i2i @50 0.0239 @200 0.0487 | longtail@200 0.0151 age1@200 0.0354 | i2i∪dot @200 0.1303 longtail 0.0209 (1s)
+  S=5 M=300 tau=1e+06h: i2i @50 0.0234 @200 0.0459 | longtail@200 0.0146 age1@200 0.0344 | i2i∪dot @200 0.1288 longtail 0.0204 (1s)

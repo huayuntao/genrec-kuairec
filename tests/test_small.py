@@ -1,4 +1,5 @@
-"""CPU 小规模测试：xattn 头的训练损失、带约束 beam search、屏蔽、保量合并。"""
+"""CPU 小规模测试：xattn 头的训练损失、带约束 beam search、屏蔽、保量合并；实时 i2i 的因果性、屏蔽和打分；
+去热度偏置解码和前缀下叶子 id 连续；前缀展开通道（只出展开范围内、按相似度降序、屏蔽生效）。"""
 import sys
 from pathlib import Path
 
@@ -6,8 +7,12 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "genrec"))
+from types import SimpleNamespace  # noqa: E402
+
 from decode import beam_search, hit_rank, quota_merge  # noqa: E402
+from i2i import I2I, score_of, seeds_of  # noqa: E402
 from model import SeqRec  # noqa: E402
+from tail import LeafEmb, expand_topk, leaf_range  # noqa: E402
 from trie import SidTrie  # noqa: E402
 
 torch.manual_seed(0)
@@ -65,5 +70,99 @@ def test_trie_and_beam(xattn):
     print(f"ok xattn={xattn}")
 
 
+def test_i2i():
+    # 用户 0 依次点 1、2、3（时刻 10、20、30）；用户 1 点 1、2（100、200）；用户 2 点 1、4（5000、5100，在查询之后）
+    lg = SimpleNamespace(users=np.array([0, 1, 2]), ptr=np.array([0, 3, 5, 7]),
+                         item=np.array([1, 2, 3, 1, 2, 1, 4], np.int32), click=np.ones(7, np.int8))
+    tm = np.array([10, 20, 30, 100, 200, 5000, 5100])
+    ii = I2I([(lg, tm)], torch.arange(10), t0=0, W=2)       # 叶子 = dense idx，都在池里
+    assert ii.n == 5, "跨用户的点击不能配成对"
+    seeds, sw, nb = torch.tensor([[1, -1]]), torch.tensor([1.0, 0.5]), torch.empty(0, dtype=torch.long)
+
+    def q(tq, brow=nb, bleaf=nb, M=10):
+        return ii.query(seeds, sw, torch.tensor([tq]), brow, bleaf, nL=10, K=3, M=M, tau=1e12)
+    # 1→2 两次（权重 1 + 1），1→3 隔一次点击（权重 0.5）；1→4 发生在查询之后，不能出现
+    out, uk, us = q(1000)
+    assert out[0].tolist() == [2, 3, -1]
+    s = score_of(uk, us, torch.zeros(1, 3, dtype=torch.long), torch.tensor([[2, 3, 4]]), 10)
+    assert torch.allclose(s, torch.tensor([[2.0, 0.5, 0.0]]), atol=1e-4)
+    assert q(1000, torch.tensor([0]), torch.tensor([2]))[0][0].tolist() == [3, -1, -1], "屏蔽的物料被召回了"
+    assert q(1000, M=1)[0][0].tolist() == [2, -1, -1], "M=1 只取最近一条共现（t=200 的 1→2）"
+    assert q(25)[0][0].tolist() == [2, -1, -1], "查询时刻 25 只能看到 t=20 的 1→2"
+    assert seeds_of(torch.tensor([[5, 6, 7, -1]]), torch.tensor([3]), 4).tolist() == [[7, 6, 5, -1]]
+    print("ok i2i")
+
+
+def test_debias():
+    m = SeqRec(d=32, layers=1, heads=2, max_len=16, head="gen").eval()
+    pool = np.arange(0, N_ITEMS, 2)
+    trie = SidTrie(sid, pool, N_ITEMS, device="cpu")
+    hl = torch.randn(3, 32)
+    zero = [torch.zeros(n) for n in trie.n_nodes]
+    with torch.no_grad():
+        c0, s0 = beam_search(m, hl, 20, trie)
+        c1, s1 = beam_search(m, hl, 20, trie, prior=zero, alpha=1.0)
+        assert torch.equal(c0, c1) and torch.allclose(s0, s1), "先验全 0 时应与原解码一致"
+        c2, s2, tr = beam_search(m, hl, 20, trie, trace=True)
+        assert torch.equal(c0, c2)
+        leaf = trie.lookup(c2.reshape(-1, 8)).view(c2.shape[:2])
+        fin = torch.isfinite(s2)
+        assert torch.equal(tr["nodes"][-1][fin], leaf[fin]), "trace 的最后一层节点应是叶子"
+        # 第 1 层码为 0 的整棵子树先验调得极高（每层的节点都调，和真实的节点频率一样逐层一致）：
+        # beam 应完全避开它（其余分支物料足够多）
+        pr = [z.clone() for z in zero]
+        sub = trie.path[torch.from_numpy(pool[sid[pool, 0] == 0])]
+        for lv in range(8):
+            pr[lv][sub[:, lv]] = 100.0
+        c3, s3 = beam_search(m, hl, 20, trie, prior=pr, alpha=1.0)
+        f3 = torch.isfinite(s3)
+        assert (c3[..., 0][f3] != 0).all(), "去偏后仍选了被压低的分支"
+        assert (s3[:, :-1] >= s3[:, 1:]).all(), "返回的排序分应降序"
+    # 每个节点下面的叶子 id 连续
+    nL = trie.n_nodes[-1]
+    rep = torch.full((nL,), -1, dtype=torch.long)
+    lf = trie.path[:, -1]
+    rep[lf[torch.from_numpy(pool)]] = torch.from_numpy(pool)
+    lp = trie.path[rep]
+    for lv in range(8):
+        for nd in lp[:, lv].unique().tolist():
+            ids = torch.nonzero(lp[:, lv] == nd).squeeze(1)
+            assert int(ids.max() - ids.min() + 1) == len(ids), "叶子 id 不连续"
+    print("ok debias")
+
+
+def test_expand():
+    pool = np.arange(0, N_ITEMS, 2)
+    trie = SidTrie(sid, pool, N_ITEMS, device="cpu")
+    nL = trie.n_nodes[-1]
+    lf = trie.path[:, -1]
+    rep = torch.full((nL,), -1, dtype=torch.long)
+    rep[lf[torch.from_numpy(pool)]] = torch.from_numpy(pool)
+    lp = trie.path[rep]
+    lo, hi = leaf_range(lp, 1, trie.n_nodes[1], nL)
+    E = LeafEmb(torch.from_numpy(emb), rep)
+    full = torch.nn.functional.normalize(torch.from_numpy(emb)[rep].float(), dim=1).half()
+    assert torch.equal(E[torch.arange(nL)], full), "按需计算的叶子向量应与整块算好的一致"
+    nodes = torch.arange(trie.n_nodes[1]).flip(0).unsqueeze(0).repeat(2, 1)   # 两个查询，前缀顺序相同
+    keys = torch.zeros(nodes.shape)
+    prof = torch.nn.functional.normalize(torch.randn(2, 64), dim=1)
+    P = 3
+    allowed = torch.cat([torch.arange(int(lo[n]), int(hi[n])) for n in nodes[0, :P].tolist()])
+    ban = allowed[0]
+    out, sc, size = expand_topk(nodes, keys, P, lo, hi, E, prof, torch.tensor([0 * nL + int(ban)]), nL, K=5)
+    assert int(size[0]) == len(allowed)
+    for q in range(2):
+        got = out[q][out[q] >= 0]
+        assert torch.isin(got, allowed).all(), "展开出了范围外的叶子"
+        assert (sc[q][: len(got)][:-1] >= sc[q][: len(got)][1:]).all(), "应按相似度降序"
+        exp = min(5, len(allowed) - (1 if q == 0 else 0))
+        assert len(got) == exp
+    assert int(ban) not in out[0].tolist(), "屏蔽没生效"
+    print("ok expand")
+
+
 test_trie_and_beam(False)
 test_trie_and_beam(True)
+test_i2i()
+test_debias()
+test_expand()

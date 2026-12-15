@@ -1,0 +1,16 @@
+/root/autodl-tmp/jobprep/recsys/code/genrec/multichannel_eval.py:29: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  m.load_state_dict(torch.load(path, map_location=DEV))
+10:24:23 池 2,724,663，每层节点 [510, 195453, 1992012, 2570671, 2669591, 2695678, 2706163, 2711384]
+10:24:27 day8 val：查询 114,753，用 30,000
+10:24:28   展开规模（第一批）：；跑通道的组合 []
+10:24:28   128/30,000（1s）
+10:25:04   6,528/30,000（37s）
+10:25:41   12,928/30,000（74s）
+10:26:17   19,328/30,000（110s）
+10:26:53   25,728/30,000（147s）
+10:27:18 α=0.0：longtail HR@50 0.00012 HR@200 0.00537，mid HR@50 0.04447 HR@200 0.13228，head HR@50 0.32329 HR@200 0.45609，all HR@50 0.0427 HR@200 0.08997；长尾逐层前缀在 beam 里 [0.9671, 0.1982, 0.0268, 0.0097, 0.0066, 0.0058, 0.0054, 0.0054]
+10:27:18 α=0.2：longtail HR@50 0.00012 HR@200 0.00593，mid HR@50 0.04971 HR@200 0.14957，head HR@50 0.33093 HR@200 0.44421，all HR@50 0.04533 HR@200 0.09603；长尾逐层前缀在 beam 里 [0.9671, 0.1846, 0.0237, 0.0097, 0.0071, 0.0062, 0.006, 0.0059]
+10:27:18 α=0.3：longtail HR@50 0.00019 HR@200 0.00731，mid HR@50 0.05126 HR@200 0.14836，head HR@50 0.30972 HR@200 0.40136，all HR@50 0.0443 HR@200 0.09293；长尾逐层前缀在 beam 里 [0.9671, 0.1694, 0.0224, 0.0104, 0.0081, 0.0078, 0.0076, 0.0073]
+10:27:18 α=0.5：longtail HR@50 0.00025 HR@200 0.00974，mid HR@50 0.05487 HR@200 0.12867，head HR@50 0.24141 HR@200 0.29656，all HR@50 0.04037 HR@200 0.07837；长尾逐层前缀在 beam 里 [0.9671, 0.1138, 0.0203, 0.0119, 0.0105, 0.01, 0.0098, 0.0097]
+10:27:18 α=0.8：longtail HR@50 0.00044 HR@200 0.0098，mid HR@50 0.04249 HR@200 0.07302，head HR@50 0.13449 HR@200 0.14977，all HR@50 0.02727 HR@200 0.0453；长尾逐层前缀在 beam 里 [0.9671, 0.0379, 0.0129, 0.0102, 0.0099, 0.0098, 0.0098, 0.0098]
+10:27:18 完成，用时 3.1 分钟

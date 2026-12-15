@@ -1,0 +1,28 @@
+/root/autodl-tmp/jobprep/recsys/code/genrec/multichannel_eval.py:29: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  m.load_state_dict(torch.load(path, map_location=DEV))
+10:33:46 池 2,724,663，每层节点 [510, 195453, 1992012, 2570671, 2669591, 2695678, 2706163, 2711384]
+10:33:50 day8 test：查询 116,007，用 116,007
+10:33:51   展开规模（第一批）：2:200=32191；跑通道的组合 [(2, 200)]
+10:33:51   128/116,007（1s）
+10:34:12   6,528/116,007（22s）
+10:34:34   12,928/116,007（43s）
+10:34:55   19,328/116,007（65s）
+10:35:17   25,728/116,007（86s）
+10:35:38   32,128/116,007（108s）
+10:35:59   38,528/116,007（129s）
+10:36:21   44,928/116,007（150s）
+10:36:42   51,328/116,007（172s）
+10:37:04   57,728/116,007（193s）
+10:37:25   64,128/116,007（215s）
+10:37:46   70,528/116,007（236s）
+10:38:08   76,928/116,007（257s）
+10:38:29   83,328/116,007（279s）
+10:38:51   89,728/116,007（300s）
+10:39:12   96,128/116,007（322s）
+10:39:33   102,528/116,007（343s）
+10:39:55   108,928/116,007（364s）
+10:40:16   115,328/116,007（386s）
+10:40:18 α=0.0：longtail HR@50 5e-05 HR@200 0.00399，mid HR@50 0.04171 HR@200 0.13245，head HR@50 0.34379 HR@200 0.46041，all HR@50 0.04218 HR@200 0.08764；长尾逐层前缀在 beam 里 [0.967, 0.1973, 0.025, 0.0084, 0.005, 0.0043, 0.0041, 0.004]
+10:40:18 α=1.2：longtail HR@50 0.00019 HR@200 0.00874，mid HR@50 0.04858 HR@200 0.10515，head HR@50 0.26867 HR@200 0.287，all HR@50 0.0391 HR@200 0.06659；长尾逐层前缀在 beam 里 [0.967, 0.1973, 0.0112, 0.0091, 0.0089, 0.0088, 0.0088, 0.0087]
+10:40:18 展开 第2层前200个：平均 32054 个物料；longtail {'prefix_cover': 0.1973, 'HR@50': 0.00413, 'HR@200': 0.012, 'new_vs_gen200': 0.01165}，mid {'prefix_cover': 0.2829, 'HR@50': 0.00416, 'HR@200': 0.01297, 'new_vs_gen200': 0.00514}，head {'prefix_cover': 0.5125, 'HR@50': 0.00472, 'HR@200': 0.01439, 'new_vs_gen200': 0.00067}，all {'prefix_cover': 0.2539, 'HR@50': 0.00419, 'HR@200': 0.01255, 'new_vs_gen200': 0.00834}
+10:40:18 完成，用时 6.8 分钟
