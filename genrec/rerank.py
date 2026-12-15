@@ -125,6 +125,7 @@ GROUPS = {
     "v6_nogall": (FEATS4 + GDB2_FEATS + _ex2(TAIL_FEATS), "u8n"),
     "v6": (V6, "u8n"),
     "v6_noexpo": ([f for f in V6 if f not in EXPO], "u8n"),
+    "v6_big": (V6, "u8n"),
 }
 RRF_W = [0.0, 0.5, 1.0, 2.0]
 
@@ -572,10 +573,15 @@ def collect(ctx: DayCtx, ev: D.EvalSet, qpos, feats, items, a, tune_quota=None):
             "src_rank": src_rank, "quota": quota_hits, "n": Q, "attr": attr}
 
 
+# 各组粗排 MLP 的隐层宽度（默认 128-64，约 1.4 万参数）；v6_big 加宽到 512-256（约 15 万参数），检验粗排容量是不是瓶颈
+ARCH = {"v6_big": (512, 256)}
+
+
 class Scorer(nn.Module):
-    def __init__(self, nf):
+    def __init__(self, nf, hidden=(128, 64)):
         super().__init__()
-        self.net = nn.Sequential(nn.Linear(nf, 128), nn.ReLU(), nn.Linear(128, 64), nn.ReLU(), nn.Linear(64, 1))
+        h1, h2 = hidden
+        self.net = nn.Sequential(nn.Linear(nf, h1), nn.ReLU(), nn.Linear(h1, h2), nn.ReLU(), nn.Linear(h2, 1))
 
     def forward(self, x):
         return self.net(x).squeeze(-1)
@@ -611,7 +617,7 @@ def norm_stats(X, M, idx, cols, chunk=512):
     return mean.float(), var.clamp(min=0).sqrt().float().clamp(min=1e-3)
 
 
-def train_scorer(tr, cols, a, seed=0, union="u5"):
+def train_scorer(tr, cols, a, seed=0, union="u5", hidden=(128, 64)):
     """列表级 softmax 训练。特征按批取行和列，不复制整份特征（第五轮每个列表约 1,500 个候选、41 个特征，
     整份复制会超过服务器 15 GB 的内存上限）；划分和训练顺序与按行复制时一致。"""
     torch.manual_seed(seed)
@@ -623,7 +629,7 @@ def train_scorer(tr, cols, a, seed=0, union="u5"):
     nv = max(P // 10, 1)
     va, trn = sel[perm[:nv]], sel[perm[nv:]]
     mean, std = norm_stats(X, M, trn, cols)
-    model = Scorer(len(cols)).to(DEV)
+    model = Scorer(len(cols), hidden).to(DEV)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-4)
     mean, std = mean.to(DEV), std.to(DEV)
 
@@ -668,6 +674,23 @@ def eval_ranks(model, mean, std, ev_c, cols, union="u5"):
     out = []
     for i in range(0, len(lab), 256):
         s = model((X[i: i + 256][:, :, cols].to(DEV).float() - mean) / std)
+        out.append(label_ranks(s, M[i: i + 256].to(DEV), lab[i: i + 256]))
+    r = np.full(ev_c["n"], -1, dtype=np.int64)
+    r[ev_c["qidx"]] = np.where(ok.numpy(), torch.cat(out).cpu().numpy(), -1)
+    return r
+
+
+@torch.no_grad()
+def eval_ranks_ens(lst, ev_c):
+    """同一组几个种子的模型打分取平均（集成），再算名次。lst：[(模型, 均值, 标准差, 列, 并集)]。"""
+    X = ev_c["X"]
+    union = lst[0][4]
+    M, lab, ok = union_mask(ev_c, union)
+    lab = lab.to(DEV)
+    out = []
+    for i in range(0, len(lab), 256):
+        xb = X[i: i + 256].to(DEV).float()
+        s = sum(m((xb[:, :, cols] - mu) / sdv) for m, mu, sdv, cols, _ in lst) / len(lst)
         out.append(label_ranks(s, M[i: i + 256].to(DEV), lab[i: i + 256]))
     r = np.full(ev_c["n"], -1, dtype=np.int64)
     r[ev_c["qidx"]] = np.where(ok.numpy(), torch.cat(out).cpu().numpy(), -1)
@@ -730,6 +753,8 @@ def main():
     ap.add_argument("--list-bs", type=int, default=128)
     ap.add_argument("--lr", type=float, default=2e-3)
     ap.add_argument("--seeds", default="0,1,2")
+    ap.add_argument("--groups", default="", help="只训练这些组（逗号分隔，默认除 v6_big 以外的全部）")
+    ap.add_argument("--ens", type=int, default=0, help="1：每组再评测一次几个种子打分取平均的集成（rerank_<组>_ens）")
     # 第四轮：i2i 通道（取值在官方协议第 8 天的验证集上选，见 README 6.6）和零点不清零的实时热门
     ap.add_argument("--i2i-w", type=int, default=3, help="每次点击往后看几次点击")
     ap.add_argument("--i2i-s", type=int, default=20, help="种子数：用户最近几次点击")
@@ -791,11 +816,13 @@ def main():
     # ---- 粗排 ----
     models = {}
     seeds = [int(x) for x in a.seeds.split(",")]
-    for gname, (names, union) in GROUPS.items():
+    run_groups = [g for g in (a.groups.split(",") if a.groups else [g for g in GROUPS if g != "v6_big"])]
+    for gname in run_groups:
+        names, union = GROUPS[gname]
         cols = [FEATS.index(n) for n in names]
         models[gname] = []
         for sd in seeds:
-            m, mu, sdv, h = train_scorer(tr, cols, a, sd, union)
+            m, mu, sdv, h = train_scorer(tr, cols, a, sd, union, ARCH.get(gname, (128, 64)))
             models[gname].append((m, mu, sdv, cols, union))
             log(f"  粗排[{gname}] seed {sd}：验证 HR@50 逐轮 {h}")
     del tr
@@ -820,12 +847,14 @@ def main():
     for gname, lst in models.items():
         for i, (m, mu, sdv, cols, union) in enumerate(lst):
             R[f"rerank_{gname}_s{i}"] = eval_ranks(m, mu, sdv, te, cols, union)
+        if a.ens and len(lst) > 1:
+            R[f"rerank_{gname}_ens"] = eval_ranks_ens(lst, te)
     out = {k: summary(v) for k, v in R.items()}
     for key, kb in best_quota.items():
         h = te["quota"][kb]
         out[f"quota_{key}"] = {f"HR@{key.split('|K')[1]}": round(float(h.mean()), 5), "config": kb}
     # 三个种子的均值
-    for gname in GROUPS:
+    for gname in models:
         ms = [out[f"rerank_{gname}_s{i}"] for i in range(len(seeds))]
         out[f"rerank_{gname}_mean"] = {k: round(float(np.mean([x[k] for x in ms])), 5) for k in ms[0]}
         out[f"rerank_{gname}_mean"]["seed_range_HR@50"] = [min(x["HR@50"] for x in ms), max(x["HR@50"] for x in ms)]
@@ -834,9 +863,15 @@ def main():
     cmp = {}
     pairs = [("v6", "v5"), ("v6", "v4"), ("v5", "v4"), ("v5_gall", "v5"), ("v6", "v6_oldch"), ("v6", "v6_nogen"),
              ("v6", "v6_nogall"), ("v6", "v6_noexpo")]
+    pairs += [("v6_big", "v6")] + [(f"{g}_ens", f"{g}_s0") for g in models]
     for k in (10, 50, 200):
         for new, base in pairs:
-            cmp[f"{new}_vs_{base}@{k}"] = paired_boot(hits(R[f"rerank_{base}_s0"], k), hits(R[f"rerank_{new}_s0"], k))
+            kb = f"rerank_{base}" if base.endswith(("_s0", "_ens")) else f"rerank_{base}_s0"
+            kn = f"rerank_{new}" if new.endswith(("_s0", "_ens")) else f"rerank_{new}_s0"
+            if kb in R and kn in R:                                       # 只训练了部分组时跳过缺的
+                cmp[f"{new}_vs_{base}@{k}"] = paired_boot(hits(R[kb], k), hits(R[kn], k))
+        if "rerank_v6_s0" not in R:
+            continue
         for base in ("gen_only", "dot_only", "rrf_tuned"):
             cmp[f"v6_vs_{base}@{k}"] = paired_boot(hits(R[base], k), hits(R["rerank_v6_s0"], k))
         cmp[f"gdb_vs_gen_only@{k}"] = paired_boot(hits(R["gen_only"], k), hits(R["gdb_only"], k))
@@ -845,7 +880,8 @@ def main():
     for K in (50, 200):
         q = te["quota"][best_quota[f"gen|K{K}"]].astype(np.float64)
         for g_ in ("v6", "v6_noexpo", "v5", "v4"):
-            cmp[f"{g_}_vs_quota_gen@{K}"] = paired_boot(q, hits(R[f"rerank_{g_}_s0"], K))
+            if f"rerank_{g_}_s0" in R:
+                cmp[f"{g_}_vs_quota_gen@{K}"] = paired_boot(q, hits(R[f"rerank_{g_}_s0"], K))
     res["bootstrap"] = cmp
     # 分桶：长尾 / 中部 / 头部（目标当天的全天点击数）与发布天数
     at = te["attr"]
@@ -857,12 +893,15 @@ def main():
         row = {"share": round(float(m.mean()), 4)}
         for key in ("gen_only", "gdb_only", "gdb2_only", "tail_only", "exp_only", "exp2_only", "dot_only", "i2i_only",
                     "union5_oracle", "union7_oracle", "union8n_oracle", "rerank_v4_s0", "rerank_v5_s0", "rerank_v5_gall_s0",
-                    "rerank_v6_oldch_s0", "rerank_v6_nogen_s0", "rerank_v6_nogall_s0", "rerank_v6_s0"):
-            row[key] = round(float(hits(R[key], 200 if "oracle" in key else 50)[m].mean()), 5)
+                    "rerank_v6_oldch_s0", "rerank_v6_nogen_s0", "rerank_v6_nogall_s0", "rerank_v6_s0", "rerank_v6_big_s0",
+                    "rerank_v6_ens", "rerank_v6_big_ens"):
+            if key in R:
+                row[key] = round(float(hits(R[key], 200 if "oracle" in key else 50)[m].mean()), 5)
         row["quota_gen_K50"] = round(float(te["quota"][best_quota["gen|K50"]][m].mean()), 5)
         if m.sum() >= 200:
-            row["v5_vs_v4@50"] = paired_boot(hits(R["rerank_v4_s0"], 50)[m], hits(R["rerank_v5_s0"], 50)[m])
-            row["v6_vs_v5@50"] = paired_boot(hits(R["rerank_v5_s0"], 50)[m], hits(R["rerank_v6_s0"], 50)[m])
+            for new, base in (("v5", "v4"), ("v6", "v5")):
+                if f"rerank_{new}_s0" in R and f"rerank_{base}_s0" in R:
+                    row[f"{new}_vs_{base}@50"] = paired_boot(hits(R[f"rerank_{base}_s0"], 50)[m], hits(R[f"rerank_{new}_s0"], 50)[m])
         bk[bn] = row
     res["buckets"] = bk
     res["n_eval"] = int(te["n"])
