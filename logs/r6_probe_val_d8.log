@@ -1,0 +1,63 @@
+/root/autodl-tmp/jobprep/recsys/code/genrec/multichannel_eval.py:29: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  m.load_state_dict(torch.load(path, map_location=DEV))
+15:03:00 池 2,724,663，新视频叶子占 0.636，老视频平均点击 8.57，GPU 已用 5.3 GiB
+15:03:05 day8 val：查询 114,753，用 30,000
+15:03:08   128/30,000（3s）
+15:05:20   6,528/30,000（135s）
+15:07:30   12,928/30,000（265s）
+15:09:40   19,328/30,000（395s）
+15:11:50   25,728/30,000（525s）
+15:13:17 gen0                     all 0.0427/0.0900  longtail 0.0001/0.0054  mid 0.0445/0.1323  head 0.3233/0.4561  age0 0.0616/0.1212  age1 0.0468/0.1016  age2 0.0127/0.0387  age>=3 0.0031/0.0182
+15:13:17 tail                     all 0.0404/0.0697  longtail 0.0003/0.0115  mid 0.0490/0.1054  head 0.2703/0.2893  age0 0.0780/0.1311  age1 0.0127/0.0286  age2 0.0003/0.0003  age>=3 0.0006/0.0012
+15:13:17 raw_a0.1                 all 0.0444/0.0944  longtail 0.0001/0.0054  mid 0.0464/0.1424  head 0.3347/0.4620  age0 0.0738/0.1373  age1 0.0340/0.0962  age2 0.0068/0.0291  age>=3 0.0008/0.0131
+15:13:17 raw_a0.2                 all 0.0453/0.0961  longtail 0.0001/0.0059  mid 0.0497/0.1496  head 0.3309/0.4446  age0 0.0808/0.1487  age1 0.0260/0.0872  age2 0.0028/0.0223  age>=3 0.0008/0.0086
+15:13:17 raw_a0.3                 all 0.0444/0.0930  longtail 0.0002/0.0072  mid 0.0515/0.1486  head 0.3097/0.4018  age0 0.0810/0.1498  age1 0.0223/0.0778  age2 0.0023/0.0153  age>=3 0.0006/0.0057
+15:13:17 yzero_a0.1               all 0.0430/0.0938  longtail 0.0002/0.0049  mid 0.0443/0.1411  head 0.3280/0.4650  age0 0.0640/0.1314  age1 0.0483/0.1103  age2 0.0054/0.0237  age>=3 0.0010/0.0100
+15:13:17 yzero_a0.2               all 0.0428/0.0929  longtail 0.0001/0.0055  mid 0.0450/0.1420  head 0.3220/0.4446  age0 0.0645/0.1320  age1 0.0479/0.1125  age2 0.0020/0.0153  age>=3 0.0010/0.0053
+15:13:17 yzero_a0.3               all 0.0426/0.0907  longtail 0.0002/0.0067  mid 0.0458/0.1408  head 0.3144/0.4145  age0 0.0645/0.1299  age1 0.0476/0.1128  age2 0.0008/0.0082  age>=3 0.0008/0.0031
+15:13:17 yneut_a0.1               all 0.0430/0.0932  longtail 0.0001/0.0052  mid 0.0437/0.1387  head 0.3309/0.4667  age0 0.0636/0.1297  age1 0.0479/0.1064  age2 0.0071/0.0291  age>=3 0.0012/0.0131
+15:13:17 yneut_a0.2               all 0.0432/0.0948  longtail 0.0001/0.0054  mid 0.0444/0.1417  head 0.3305/0.4705  age0 0.0645/0.1337  age1 0.0485/0.1108  age2 0.0042/0.0218  age>=3 0.0012/0.0096
+15:13:17 yneut_a0.3               all 0.0432/0.0942  longtail 0.0001/0.0056  mid 0.0450/0.1431  head 0.3267/0.4552  age0 0.0647/0.1341  age1 0.0487/0.1134  age2 0.0028/0.0158  age>=3 0.0010/0.0057
+15:13:17 exp_cos                  all 0.0038/0.0115  longtail 0.0037/0.0107  mid 0.0039/0.0126  head 0.0042/0.0115  age0 0.0043/0.0124  age1 0.0039/0.0113  age2 0.0028/0.0099  age>=3 0.0033/0.0104
+15:13:17 exp_lp3                  all 0.0120/0.0277  longtail 0.0011/0.0041  mid 0.0092/0.0285  head 0.0993/0.1833  age0 0.0194/0.0408  age1 0.0083/0.0255  age2 0.0040/0.0096  age>=3 0.0014/0.0055
+15:13:17 exp_lp3-pop.5            all 0.0330/0.0629  longtail 0.0014/0.0072  mid 0.0364/0.0914  head 0.2308/0.3012  age0 0.0631/0.1168  age1 0.0114/0.0284  age2 0.0003/0.0011  age>=3 0.0006/0.0012
+15:13:17 exp_lp3-pop1             all 0.0326/0.0615  longtail 0.0011/0.0087  mid 0.0362/0.0896  head 0.2291/0.2813  age0 0.0632/0.1166  age1 0.0095/0.0233  age2 0.0003/0.0003  age>=3 0.0006/0.0010
+15:13:17 exp_dot                  all 0.0459/0.0906  longtail 0.0019/0.0089  mid 0.0455/0.1250  head 0.3475/0.4760  age0 0.0633/0.1169  age1 0.0541/0.1067  age2 0.0172/0.0469  age>=3 0.0037/0.0213
+15:13:17 exp_cos-pop.5            all 0.0042/0.0125  longtail 0.0029/0.0097  mid 0.0049/0.0144  head 0.0089/0.0225  age0 0.0077/0.0235  age1 0.0014/0.0034  age2 0.0003/0.0014  age>=3 0.0006/0.0021
+15:13:17 exp_cos+lp3.5            all 0.0105/0.0281  longtail 0.0029/0.0113  mid 0.0164/0.0422  head 0.0327/0.0730  age0 0.0139/0.0365  age1 0.0103/0.0274  age2 0.0071/0.0169  age>=3 0.0033/0.0129
+15:13:17 exp_cos+lp3              all 0.0116/0.0321  longtail 0.0022/0.0095  mid 0.0175/0.0466  head 0.0467/0.1137  age0 0.0166/0.0425  age1 0.0102/0.0318  age2 0.0054/0.0181  age>=3 0.0039/0.0119
+15:13:17 exp_cos+lp3-pop.5        all 0.0241/0.0527  longtail 0.0036/0.0129  mid 0.0342/0.0783  head 0.1141/0.1973  age0 0.0460/0.0919  age1 0.0078/0.0310  age2 0.0011/0.0054  age>=3 0.0010/0.0047
+15:13:17 exp_cos+lp3.5-pop.5      all 0.0188/0.0400  longtail 0.0046/0.0142  mid 0.0268/0.0575  head 0.0759/0.1294  age0 0.0365/0.0736  age1 0.0054/0.0176  age2 0.0006/0.0020  age>=3 0.0004/0.0025
+15:13:17 exp_cos+dot.5            all 0.0226/0.0466  longtail 0.0048/0.0135  mid 0.0306/0.0654  head 0.1040/0.1790  age0 0.0297/0.0583  age1 0.0253/0.0511  age2 0.0104/0.0271  age>=3 0.0066/0.0201
+15:13:17 exp_cos+dot              all 0.0337/0.0665  longtail 0.0042/0.0132  mid 0.0419/0.0911  head 0.1939/0.3068  age0 0.0447/0.0844  age1 0.0391/0.0761  age2 0.0150/0.0350  age>=3 0.0070/0.0223
+15:13:17 exp_cos+lp3+dot          all 0.0391/0.0788  longtail 0.0025/0.0118  mid 0.0482/0.1123  head 0.2431/0.3691  age0 0.0523/0.1026  age1 0.0468/0.0899  age2 0.0167/0.0376  age>=3 0.0051/0.0227
+15:13:17 exp_cos+lp3-pop.5+dot    all 0.0445/0.0869  longtail 0.0034/0.0137  mid 0.0574/0.1266  head 0.2609/0.3886  age0 0.0746/0.1300  age1 0.0326/0.0828  age2 0.0051/0.0246  age>=3 0.0027/0.0121
+15:13:17 exp_cos+lp3.5-pop.5+dot.5 all 0.0341/0.0667  longtail 0.0049/0.0156  mid 0.0458/0.0959  head 0.1748/0.2698  age0 0.0622/0.1103  age1 0.0163/0.0483  age2 0.0017/0.0099  age>=3 0.0016/0.0074
+15:13:17 （每格：HR@50 / HR@200）
+15:13:17 gen0                     与原生成式并集@200 all 0.0900  longtail 0.0054  mid 0.1323  head 0.4561  age0 0.1212  age1 0.1016  age2 0.0387  age>=3 0.0182；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0000  longtail 0.0000  age0 0.0000  age1 0.0000
+15:13:17 tail                     与原生成式并集@200 all 0.1122  longtail 0.0149  mid 0.1744  head 0.4658  age0 0.1631  age1 0.1104  age2 0.0387  age>=3 0.0188；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0000  longtail 0.0000  age0 0.0000  age1 0.0000
+15:13:17 raw_a0.1                 与原生成式并集@200 all 0.1013  longtail 0.0061  mid 0.1546  head 0.4858  age0 0.1410  age1 0.1090  age2 0.0398  age>=3 0.0182；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0002  longtail 0.0000  age0 0.0003  age1 0.0001
+15:13:17 raw_a0.2                 与原生成式并集@200 all 0.1113  longtail 0.0072  mid 0.1743  head 0.5074  age0 0.1587  age1 0.1148  age2 0.0404  age>=3 0.0186；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0000  longtail 0.0000  age0 0.0000  age1 0.0000
+15:13:17 raw_a0.3                 与原生成式并集@200 all 0.1175  longtail 0.0088  mid 0.1862  head 0.5176  age0 0.1689  age1 0.1199  age2 0.0407  age>=3 0.0192；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0052  longtail 0.0006  age0 0.0082  age1 0.0047
+15:13:17 yzero_a0.1               与原生成式并集@200 all 0.1012  longtail 0.0059  mid 0.1540  head 0.4875  age0 0.1370  age1 0.1166  age2 0.0390  age>=3 0.0182；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0027  longtail 0.0003  age0 0.0010  age1 0.0092
+15:13:17 yzero_a0.2               与原生成式并集@200 all 0.1089  longtail 0.0069  mid 0.1688  head 0.5070  age0 0.1475  age1 0.1278  age2 0.0393  age>=3 0.0184；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0051  longtail 0.0006  age0 0.0023  age1 0.0164
+15:13:17 yzero_a0.3               与原生成式并集@200 all 0.1149  longtail 0.0084  mid 0.1797  head 0.5180  age0 0.1553  age1 0.1369  age2 0.0393  age>=3 0.0184；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0081  longtail 0.0014  age0 0.0046  age1 0.0242
+15:13:17 yneut_a0.1               与原生成式并集@200 all 0.0974  longtail 0.0058  mid 0.1460  head 0.4803  age0 0.1325  age1 0.1101  age2 0.0387  age>=3 0.0182；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0015  longtail 0.0003  age0 0.0008  age1 0.0047
+15:13:17 yneut_a0.2               与原生成式并集@200 all 0.1038  longtail 0.0063  mid 0.1576  head 0.5006  age0 0.1410  age1 0.1194  age2 0.0393  age>=3 0.0182；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0033  longtail 0.0005  age0 0.0017  age1 0.0102
+15:13:17 yneut_a0.3               与原生成式并集@200 all 0.1091  longtail 0.0069  mid 0.1677  head 0.5146  age0 0.1480  age1 0.1274  age2 0.0398  age>=3 0.0182；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0057  longtail 0.0007  age0 0.0036  age1 0.0164
+15:13:17 exp_cos                  与原生成式并集@200 all 0.0974  longtail 0.0150  mid 0.1381  head 0.4561  age0 0.1282  age1 0.1089  age2 0.0463  age>=3 0.0270；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0063  longtail 0.0091  age0 0.0046  age1 0.0072
+15:13:17 exp_lp3                  与原生成式并集@200 all 0.0919  longtail 0.0080  mid 0.1336  head 0.4561  age0 0.1234  age1 0.1028  age2 0.0404  age>=3 0.0207；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0017  longtail 0.0025  age0 0.0018  age1 0.0012
+15:13:17 exp_lp3-pop.5            与原生成式并集@200 all 0.1034  longtail 0.0106  mid 0.1578  head 0.4654  age0 0.1464  age1 0.1071  age2 0.0387  age>=3 0.0186；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0007  longtail 0.0011  age0 0.0010  age1 0.0007
+15:13:17 exp_lp3-pop1             与原生成式并集@200 all 0.1064  longtail 0.0125  mid 0.1630  head 0.4654  age0 0.1522  age1 0.1082  age2 0.0387  age>=3 0.0186；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0006  longtail 0.0009  age0 0.0010  age1 0.0003
+15:13:17 exp_dot                  与原生成式并集@200 all 0.1098  longtail 0.0128  mid 0.1673  head 0.4854  age0 0.1419  age1 0.1268  age2 0.0571  age>=3 0.0287；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0138  longtail 0.0065  age0 0.0091  age1 0.0234
+15:13:17 exp_cos-pop.5            与原生成式并集@200 all 0.0975  longtail 0.0143  mid 0.1392  head 0.4565  age0 0.1347  age1 0.1041  age2 0.0401  age>=3 0.0201；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0046  longtail 0.0076  age0 0.0075  age1 0.0023
+15:13:17 exp_cos+lp3.5            与原生成式并集@200 all 0.0991  longtail 0.0142  mid 0.1433  head 0.4578  age0 0.1312  age1 0.1106  age2 0.0461  age>=3 0.0264；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0067  longtail 0.0078  age0 0.0052  age1 0.0087
+15:13:17 exp_cos+lp3              与原生成式并集@200 all 0.0972  longtail 0.0126  mid 0.1405  head 0.4582  age0 0.1292  age1 0.1090  age2 0.0444  age>=3 0.0242；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0055  longtail 0.0065  age0 0.0045  age1 0.0072
+15:13:17 exp_cos+lp3-pop.5        与原生成式并集@200 all 0.1057  longtail 0.0156  mid 0.1579  head 0.4608  age0 0.1482  age1 0.1108  age2 0.0413  age>=3 0.0205；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0051  longtail 0.0057  age0 0.0066  age1 0.0058
+15:13:17 exp_cos+lp3.5-pop.5      与原生成式并集@200 all 0.1058  longtail 0.0177  mid 0.1556  head 0.4586  age0 0.1493  age1 0.1099  age2 0.0401  age>=3 0.0199；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0059  longtail 0.0075  age0 0.0087  age1 0.0056
+15:13:17 exp_cos+dot.5            与原生成式并集@200 all 0.1065  longtail 0.0173  mid 0.1565  head 0.4663  age0 0.1382  age1 0.1195  age2 0.0534  age>=3 0.0328；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0122  longtail 0.0109  age0 0.0083  age1 0.0171
+15:13:17 exp_cos+dot              与原生成式并集@200 all 0.1089  longtail 0.0168  mid 0.1621  head 0.4722  age0 0.1404  age1 0.1243  age2 0.0545  age>=3 0.0332；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0137  longtail 0.0104  age0 0.0091  age1 0.0211
+15:13:17 exp_cos+lp3+dot          与原生成式并集@200 all 0.1075  longtail 0.0146  mid 0.1616  head 0.4722  age0 0.1399  age1 0.1224  age2 0.0526  age>=3 0.0305；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0120  longtail 0.0078  age0 0.0082  age1 0.0189
+15:13:17 exp_cos+lp3-pop.5+dot    与原生成式并集@200 all 0.1119  longtail 0.0165  mid 0.1705  head 0.4718  age0 0.1547  age1 0.1197  age2 0.0452  age>=3 0.0233；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0101  longtail 0.0071  age0 0.0107  age1 0.0146
+15:13:17 exp_cos+lp3.5-pop.5+dot.5 与原生成式并集@200 all 0.1106  longtail 0.0188  mid 0.1651  head 0.4658  age0 0.1552  age1 0.1152  age2 0.0427  age>=3 0.0223；相对 生成式+长尾通道+去偏(raw,0.2) 新增 all 0.0089  longtail 0.0087  age0 0.0114  age1 0.0100
+15:13:17 完成，用时 10.6 分钟

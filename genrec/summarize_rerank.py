@@ -2,7 +2,7 @@
 
 用法：python summarize_rerank.py --dir ../../results/rerank_v5 --pairs 8:9,9:10,10:11,11:12 --out ../../results/rerank_v5/summary
 第三、四轮的结果（results/rerank/、results/rerank_v4/）同样能汇总：没有的方法自动跳过。
-主方法默认取最新一轮（v5 → v4 → 第三轮的 full），逐天表和分桶再和上一轮比。
+主方法默认取最新一轮（v6 → v5 → v4 → 第三轮的 full），逐天表和分桶再和上一轮比。
 """
 import argparse
 import json
@@ -26,7 +26,12 @@ ROWS = [("gen_only", "生成式单路"), ("gdb_only", "去偏生成式单路（�
         ("rerank_v4_s0", "粗排 v4（五路候选 + 全部特征）"),
         # 第五轮
         ("rerank_v5_db_s0", "v4 + 去偏主召回"), ("rerank_v5_tail_s0", "v4 + 两路长尾召回"),
-        ("rerank_v5_noexpo_s0", "粗排 v5 去掉曝光量特征"), ("rerank_v5_s0", "粗排 v5（第五轮全部改动）")]
+        ("rerank_v5_noexpo_s0", "粗排 v5 去掉曝光量特征"), ("rerank_v5_s0", "粗排 v5（第五轮全部改动）"),
+        # 第六轮
+        ("gdb2_only", "新视频中性先验的去偏生成式单路"), ("exp2_only", "前缀展开（新排序）单路"),
+        ("rerank_v5_gall_s0", "v5 + 所有候选的生成式分"), ("rerank_v6_oldch_s0", "v6 但用第五轮的两路通道"),
+        ("rerank_v6_nogen_s0", "v6 不保留原生成式"), ("rerank_v6_nogall_s0", "v6 不加所有候选的生成式分"),
+        ("rerank_v6_noexpo_s0", "粗排 v6 去掉曝光量特征"), ("rerank_v6_s0", "粗排 v6（第六轮全部改动）")]
 COMPS = [("rerank_full_s0", "gen_only", (10, 50, 200)), ("rerank_full_s0", "hot_only", (10, 50, 200)),
          ("rerank_full_s0", "rrf_tuned", (10, 50, 200)), ("rerank_full_s0", "rerank_popular_s0", (10, 50, 200)),
          ("rerank_full_s0", "rerank_noexpo_s0", (10, 50, 200)), ("rerank_noexpo_s0", "quota_gen_K50", (50,)),
@@ -41,7 +46,14 @@ COMPS = [("rerank_full_s0", "gen_only", (10, 50, 200)), ("rerank_full_s0", "hot_
          ("rerank_v5_s0", "rerank_v4_s0", (10, 50, 200)), ("rerank_v5_db_s0", "rerank_v4_s0", (10, 50, 200)),
          ("rerank_v5_tail_s0", "rerank_v4_s0", (10, 50, 200)), ("rerank_v5_s0", "rerank_v5_noexpo_s0", (50,)),
          ("rerank_v5_s0", "quota_gen_K50", (50,)), ("rerank_v5_s0", "quota_gen_K200", (200,)),
-         ("rerank_v5_noexpo_s0", "quota_gen_K50", (50,)), ("rerank_v5_noexpo_s0", "quota_gen_K200", (200,))]
+         ("rerank_v5_noexpo_s0", "quota_gen_K50", (50,)), ("rerank_v5_noexpo_s0", "quota_gen_K200", (200,)),
+         ("gdb2_only", "gdb_only", (50, 200)), ("exp2_only", "exp_only", (50, 200)),
+         ("rerank_v6_s0", "rerank_v5_s0", (10, 50, 200)), ("rerank_v6_s0", "rerank_v4_s0", (10, 50, 200)),
+         ("rerank_v5_gall_s0", "rerank_v5_s0", (50, 200)), ("rerank_v6_s0", "rerank_v6_oldch_s0", (50, 200)),
+         ("rerank_v6_s0", "rerank_v6_nogen_s0", (50, 200)), ("rerank_v6_s0", "rerank_v6_nogall_s0", (50, 200)),
+         ("rerank_v6_s0", "rerank_v6_noexpo_s0", (50,)), ("rerank_v6_s0", "gen_only", (10, 50, 200)),
+         ("rerank_v6_s0", "quota_gen_K50", (50,)), ("rerank_v6_s0", "quota_gen_K200", (200,)),
+         ("rerank_v6_noexpo_s0", "quota_gen_K50", (50,))]
 BUCKETS = [("longtail", "长尾（全天点击 ≤100）"), ("mid", "中部（101～1000）"), ("head", "头部（>1000）"),
            ("age0", "当天发布"), ("age1", "发布 1 天"), ("age2", "发布 2 天"), ("age3+", "发布 ≥3 天")]
 
@@ -77,9 +89,9 @@ def main():
     def have(key):
         return all(key in zs[d] for d in days)
 
-    main_key = a.main or next(k for k in ("rerank_v5_s0", "rerank_v4_s0", "rerank_full_s0") if have(k))
-    prev_key = {"rerank_v5_s0": "rerank_v4_s0", "rerank_v4_s0": "rerank_v3_s0"}.get(main_key, "")
-    prev_name = {"rerank_v4_s0": "粗排 v4", "rerank_v3_s0": "粗排 v3"}.get(prev_key, "")
+    main_key = a.main or next(k for k in ("rerank_v6_s0", "rerank_v5_s0", "rerank_v4_s0", "rerank_full_s0") if have(k))
+    prev_key = {"rerank_v6_s0": "rerank_v5_s0", "rerank_v5_s0": "rerank_v4_s0", "rerank_v4_s0": "rerank_v3_s0"}.get(main_key, "")
+    prev_name = {"rerank_v5_s0": "粗排 v5", "rerank_v4_s0": "粗排 v4", "rerank_v3_s0": "粗排 v3"}.get(prev_key, "")
     tag = f"{main_key.split('_')[1]} vs {prev_key.split('_')[1]}" if prev_key else ""
     res = {"days": days, "per_day": {}, "pooled": {}, "bootstrap": {}, "buckets": {}}
     md = ["| 方法 | " + " | ".join(f"第 {d} 天 HR@50" for d in days) + " | 合并 HR@10 | 合并 HR@50 | 合并 HR@200 |",
@@ -120,8 +132,8 @@ def main():
         md.append(f"| {d} | " + " | ".join(cells) + " |")
     # 分桶（合并所有天）
     if days and all("attr_day_clk" in zs[d] for d in days):
-        cols = [k for k in ("dot_only", "i2i_only", "gdb_only", "tail_only", "exp_only", "quota_gen_K50", "rerank_v3_s0",
-                            "rerank_v4_s0", "rerank_v5_s0") if have(k)]
+        cols = [k for k in ("gen_only", "dot_only", "i2i_only", "gdb_only", "gdb2_only", "tail_only", "exp_only", "exp2_only",
+                            "quota_gen_K50", "rerank_v3_s0", "rerank_v4_s0", "rerank_v5_s0", "rerank_v6_s0") if have(k)]
         md += ["", "| 分桶（合并所有天） | 占比 | " + " | ".join(f"{c} HR@50" for c in cols) + f" | {tag}（95% 置信区间） |",
                "|---|---|" + "---|" * (len(cols) + 1)]
         for bname, label in BUCKETS:

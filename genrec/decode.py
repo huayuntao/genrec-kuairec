@@ -1,6 +1,7 @@
 """解码与评测：
 
 - beam_search：分层 SID beam search，可选前缀树约束（物料池）和按用户屏蔽（已看、负反馈）；
+- prefix_logp：给定物料逐层打分（teacher forcing），第六轮给粗排的所有候选算生成式分；
 - quota_merge：新内容保量。主 beam 在全池树上搜，保量 beam 只在新物料树上搜，前 K 里保证 q 个新物料，按模型分数统一排序；
 - dot_retrieve：点积双塔在物料池上全量打分取前 K，可选屏蔽；
 - metrics：HR@K、NDCG@K（按 SID 相等判命中，与官方评测一致）。
@@ -16,13 +17,15 @@ from trie import CODES, LEVELS, SidTrie
 
 @torch.no_grad()
 def beam_search(model, h, B: int, trie: SidTrie | None = None, banned=None, mem=None, mem_mask=None,
-                prior=None, alpha: float = 0.0, trace: bool = False):
+                prior=None, alpha: float = 0.0, trace: bool = False, full_at: int | None = None):
     """h [N,d] -> codes [N,B,8]、scores [N,B]（无效位置分数为 -inf）。mem/mem_mask 供 xattn 头使用。
 
     去热度偏置（需要前缀树）：prior[lv] 是第 lv 层每个节点的 log 先验频率，beam 每一层按
     “累计 log p − alpha · prior[lv][节点]” 排序和剪枝，累计 log p 本身不变；返回的 scores 是排序用的分数。
     alpha=0 或 prior=None 时与原来完全一致。
-    trace=True 时多返回 {"nodes": 每层保留的节点 id [N,B]，"keys": 每层排序分 [N,B]，"raw": 最终的累计 log p}。"""
+    trace=True 时多返回 {"nodes": 每层保留的节点 id [N,B]，"keys": 每层排序分 [N,B]，"raw": 最终的累计 log p}；
+    再给 full_at=lv 时，还返回第 lv 层剪枝前的全部累计 log p（"full" [N,上一层保留的 beam 数,512]，不允许处为 -inf，
+    不含去偏项）：第 j 个 beam 对应 trace["nodes"][lv-1][:, j]。"""
     N, d = h.shape
     dev = h.device
     off = model.offset
@@ -53,6 +56,8 @@ def beam_search(model, h, B: int, trie: SidTrie | None = None, banned=None, mem=
             mask &= valid.unsqueeze(-1)
             lp = lp.masked_fill(~mask.view(N, Bc, CODES), float("-inf"))
             ch = ch.view(N, Bc, CODES)
+        if trace and lv == full_at:
+            tr["full"] = lp.view(N, Bc, CODES).clone()
         key = lp - alpha * prior[lv][ch.clamp(min=0)] if adj else lp
         skey, ix = key.view(N, Bc * CODES).topk(Bc, dim=-1)
         scores = lp.view(N, Bc * CODES).gather(1, ix) if adj else skey
@@ -68,6 +73,32 @@ def beam_search(model, h, B: int, trie: SidTrie | None = None, banned=None, mem=
         tr["raw"] = scores
         return seq, skey, tr
     return seq, skey
+
+
+@torch.no_grad()
+def prefix_logp(model, h, codes, L: int, lp0=None, chunk: int = 32768):
+    """给定物料的 SID 逐层打分（teacher forcing）：h [N,d]，codes [N,C,>=L]（无效候选随便给个合法码）
+    -> 前 L 层逐层累计 log p [N,C,L]。与 beam search 用的是同一个 level_logits，所以 beam 里的物料分数一致。
+    lp0 [N,512]：第 1 层的 log_softmax（只依赖用户，可以复用已经算好的）。按行分块，显存与候选数无关。"""
+    N, C = codes.shape[:2]
+    out = torch.empty(N * C, L, device=h.device)
+    cf = codes.reshape(N * C, -1)[:, :L].long()
+    r = torch.arange(N, device=h.device).repeat_interleave(C)
+    off = model.offset
+    for i in range(0, N * C, chunk):
+        rr, cc = r[i: i + chunk], cf[i: i + chunk]
+        hh = h[rr]
+        ps = torch.zeros_like(hh)
+        if lp0 is not None:
+            acc = lp0[rr].float().gather(1, cc[:, :1]).squeeze(1)
+        else:
+            acc = F.log_softmax(model.level_logits(hh, ps, 0), -1).gather(1, cc[:, :1]).squeeze(1)
+        out[i: i + chunk, 0] = acc
+        for lv in range(1, L):
+            ps = ps + model.prefix(cc[:, lv - 1] + off[lv - 1])
+            acc = acc + F.log_softmax(model.level_logits(hh, ps, lv), -1).gather(1, cc[:, lv: lv + 1]).squeeze(1)
+            out[i: i + chunk, lv] = acc
+    return out.view(N, C, L)
 
 
 def quota_merge(main_codes, main_scores, fresh_codes, fresh_scores, K: int, q: int):

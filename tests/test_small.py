@@ -5,11 +5,12 @@ from pathlib import Path
 
 import numpy as np
 import torch
+import torch.nn.functional as F
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "genrec"))
 from types import SimpleNamespace  # noqa: E402
 
-from decode import beam_search, hit_rank, quota_merge  # noqa: E402
+from decode import beam_search, prefix_logp, hit_rank, quota_merge  # noqa: E402
 from i2i import I2I, score_of, seeds_of  # noqa: E402
 from model import SeqRec  # noqa: E402
 from tail import LeafEmb, expand_topk, leaf_range  # noqa: E402
@@ -108,6 +109,26 @@ def test_debias():
         leaf = trie.lookup(c2.reshape(-1, 8)).view(c2.shape[:2])
         fin = torch.isfinite(s2)
         assert torch.equal(tr["nodes"][-1][fin], leaf[fin]), "trace 的最后一层节点应是叶子"
+        # 逐层打分（teacher forcing）与 beam 的累计分一致；复用第 1 层分数时也一致
+        sel = torch.isfinite(s0)
+        tp = prefix_logp(m, hl, c0.clamp(min=0), 8)
+        assert torch.allclose(tp[..., -1][sel], s0[sel], atol=1e-4), "teacher forcing 分数应等于 beam 分数"
+        lp0 = F.log_softmax(m.level_logits(hl, torch.zeros_like(hl), 0), -1)
+        tp2 = prefix_logp(m, hl, c0.clamp(min=0), 3, lp0=lp0, chunk=7)
+        assert torch.allclose(tp2, tp[..., :3], atol=1e-4), "复用第 1 层分数、分块时应一致"
+        _, _, tf = beam_search(m, hl, 20, trie, trace=True, full_at=2)
+        assert torch.allclose(tf["full"].flatten(1).max(1).values, tf["keys"][2][:, 0]), "第 3 层全部累计 log p 的最大值应是保留的第一名"
+        # 第 3 层第 j 个 beam 对应第 2 层保留的第 j 个节点：每个保留下来的第 3 层节点的分数应能在 full 里按（父节点, 码）找到
+        par = tf["nodes"][1]
+        for q in range(3):
+            for k in range(5):
+                n3 = int(tf["nodes"][2][q, k])
+                if n3 < 0:
+                    continue
+                leaf_k = (trie.path[:, 2] == n3).nonzero()[0, 0]
+                code = int(sid[leaf_k, 2])
+                jj = (par[q] == trie.path[leaf_k, 1]).nonzero()[0, 0]
+                assert torch.isclose(tf["full"][q, jj, code], tf["keys"][2][q, k]), "full 的下标对不上"
         # 第 1 层码为 0 的整棵子树先验调得极高（每层的节点都调，和真实的节点频率一样逐层一致）：
         # beam 应完全避开它（其余分支物料足够多）
         pr = [z.clone() for z in zero]

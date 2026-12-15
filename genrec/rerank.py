@@ -21,6 +21,18 @@ bad case 分析（badcase.py，results/badcase/）的结论：
      按与用户最近点击的多模态向量相似度取前 200）。粗排加这三路的名次、内容相似度、候选的第 2 层前缀在 beam 里的名次。
   v5 = 第五轮全部改动（去偏主召回替换原生成式）；v5_db 只换去偏主召回；v5_tail 只加两路长尾召回。
 
+第六轮（README 6.8；取值在官方协议第 8 天的验证集上选，见 r6_probe.py）：
+  7) 第五轮去偏的副作用：先验只用查询日之前的点击，昨天刚发布、刚火起来的视频被当成热门压分（发布 1 天的目标
+     单路 −44%）。新视频（发布 ≤ young-age 天）的点击不计入先验：它们的热度还在增长期，不该被当成头部压分：gdb2 通道；
+     验证集上比过“新视频记成老视频的平均点击数（中性）”和第五轮的先验：按和原生成式合并后的 HR@200 选 α=0.5，
+     整体覆盖比第五轮的先验低 0.2 个点，发布 1 天的目标高 2.2 个点；
+  8) 前缀展开通道在簇里的排序从只看内容余弦，改成余弦 + 双塔分（各自按查询标准化）：exp2 通道。验证集上还比过
+     生成式第 3 层累计 log p 和第 3 层节点热度惩罚，前者偏向热门、对长尾没有帮助；
+  9) 粗排给并集里的每个候选算生成式前 2、3 层的累计 log p（之前只有生成式 beam 里的 200 个有模型分）；
+ 10) 原生成式不再被去偏主召回替换，两路都留在并集里。
+  v6 = 第六轮全部改动；v6_oldch 用第五轮的两路通道；v6_nogen 不保留原生成式；v6_nogall 不加所有候选的生成式分；
+  v5_gall = v5 只加所有候选的生成式分。
+
 协议：
   official：第 t 天每个用户最后一次点击做测试（与官方 TIGER 同一测试集）；粗排用官方验证集（倒数第二次点击）训练。
   nextday：在 train-day 的次日首点查询上训练粗排（召回模型只用 train-day 之前的数据训练），
@@ -42,13 +54,13 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 import data as D
-from decode import beam_search
+from decode import beam_search, prefix_logp
 from fresh_eval import topk_chunked
 from i2i import I2I, OFF, score_of, seeds_of
 from multichannel_eval import load, merge_hit
 from online_eval import GRID_A, GRID_B, ban_of_sel, paired_boot
 from train import DEV, Feats, banned_of, log, pool_vectors, user_states
-from tail import LeafEmb, expand_topk, leaf_range, node_prior, user_profile
+from tail import LeafEmb, expand_topk, leaf_range, node_prior, seg_z, user_profile
 from trie import SidTrie
 
 K_MAIN, K_FRESH, K_I2I, K_TAIL, K_EXP, EXTRA = 200, 100, 200, 200, 200, 3000
@@ -66,23 +78,35 @@ FEATS4 = FEATS3 + I2I_FEATS + TIME_FEATS
 # 第五轮新增：去偏主召回的名次和分数；两路长尾召回的名次、与用户最近点击的内容相似度、候选的第 2 层前缀在 beam 里的名次
 GDB_FEATS = ["gdb_in", "gdb_rank", "gdb_lp"]
 TAIL_FEATS = ["tail_in", "tail_rank", "exp_in", "exp_rank", "cos_s", "p2_rank"]
-FEATS = FEATS4 + GDB_FEATS + TAIL_FEATS
+# 第六轮新增：所有候选的生成式前 2、3 层累计 log p；新视频中性先验的去偏主召回；新排序的前缀展开
+GALL_FEATS = ["g_l2", "g_l3"]
+GDB2_FEATS = ["gdb2_in", "gdb2_rank", "gdb2_lp"]
+EXP2_FEATS = ["exp2_in", "exp2_rank"]
+FEATS = FEATS4 + GDB_FEATS + TAIL_FEATS + GALL_FEATS + GDB2_FEATS + EXP2_FEATS
 # 曝光次数部分反映了线上系统自己的投放选择（曝光偏差），单独看去掉它们的效果
 EXPO = ("imp_cum", "imp_30m", "ctr")
 
 
-def _db(fs):
+def _db(fs, to="gdb"):
     """生成式主召回的三个特征换成去偏解码的。"""
-    return [{"gen_in": "gdb_in", "gen_rank": "gdb_rank", "gen_lp": "gdb_lp"}.get(f, f) for f in fs]
+    return [{"gen_in": f"{to}_in", "gen_rank": f"{to}_rank", "gen_lp": f"{to}_lp"}.get(f, f) for f in fs]
+
+
+def _ex2(fs):
+    """前缀展开通道的特征换成新排序的。"""
+    return [{"exp_in": "exp2_in", "exp_rank": "exp2_rank"}.get(f, f) for f in fs]
 
 
 # 每个候选来自哪几路（位掩码）；每个并集由哪几路组成
-BIT = {"gen": 1, "dot": 2, "hot": 4, "fresh": 8, "i2i": 16, "gdb": 32, "tail": 64, "exp": 128}
+BIT = {"gen": 1, "dot": 2, "hot": 4, "fresh": 8, "i2i": 16, "gdb": 32, "tail": 64, "exp": 128, "gdb2": 256, "exp2": 512}
 UNIONS = {"u4": ("gen", "dot", "hot", "fresh"),                                   # 第三轮
           "u5": ("gen", "dot", "hot", "fresh", "i2i"),                            # 第四轮
           "u5db": ("gdb", "dot", "hot", "fresh", "i2i"),                          # 生成式换成去偏解码
           "u5t": ("gen", "dot", "hot", "fresh", "i2i", "tail", "exp"),            # 加两路长尾召回
-          "u7": ("gdb", "dot", "hot", "fresh", "i2i", "tail", "exp")}             # 第五轮全部
+          "u7": ("gdb", "dot", "hot", "fresh", "i2i", "tail", "exp"),             # 第五轮全部
+          "u8": ("gen", "gdb", "dot", "hot", "fresh", "i2i", "tail", "exp"),      # 第五轮 + 保留原生成式
+          "u7n": ("gdb2", "dot", "hot", "fresh", "i2i", "tail", "exp2"),          # 第六轮的两路新通道、不保留原生成式
+          "u8n": ("gen", "gdb2", "dot", "hot", "fresh", "i2i", "tail", "exp2")}   # 第六轮全部
 
 
 def ubits(u):
@@ -90,14 +114,17 @@ def ubits(u):
 
 
 V5 = _db(FEATS4) + TAIL_FEATS
-# 每组：(特征, 候选集合)
+V6 = FEATS4 + GDB2_FEATS + _ex2(TAIL_FEATS) + GALL_FEATS
+# 每组：(特征, 候选集合)。第三～五轮的消融已经在各自的结果里，这一轮只留 v4、v5 作锚点
 GROUPS = {
-    "v3": (FEATS3, "u4"),
     "v4": (FEATS4, "u5"),
-    "v5_db": (_db(FEATS4), "u5db"),
-    "v5_tail": (FEATS4 + TAIL_FEATS, "u5t"),
     "v5": (V5, "u7"),
-    "v5_noexpo": ([f for f in V5 if f not in EXPO], "u7"),
+    "v5_gall": (V5 + GALL_FEATS, "u7"),
+    "v6_oldch": (FEATS4 + GDB_FEATS + TAIL_FEATS + GALL_FEATS, "u8"),
+    "v6_nogen": (_db(FEATS4, "gdb2") + _ex2(TAIL_FEATS) + GALL_FEATS, "u7n"),
+    "v6_nogall": (FEATS4 + GDB2_FEATS + _ex2(TAIL_FEATS), "u8n"),
+    "v6": (V6, "u8n"),
+    "v6_noexpo": ([f for f in V6 if f not in EXPO], "u8n"),
 }
 RRF_W = [0.0, 0.5, 1.0, 2.0]
 
@@ -175,11 +202,18 @@ class DayCtx:
         leaf_cnt = torch.bincount(pl[pl >= 0], minlength=self.nL).float()
         self.prior_db = node_prior(self.trie, self.lpath, leaf_cnt, start=0)
         self.prior_tail = node_prior(self.trie, self.lpath, leaf_cnt, start=a.tail_from - 1)
+        # 第六轮：新视频（发布 ≤ young-age 天，查询日之前没有完整的点击历史）的点击数换成老视频的平均值
+        young = (day - torch.from_numpy(items.day.astype(np.int64)).to(DEV)[self.rep]) <= a.young_age
+        cnt2 = torch.where(young, leaf_cnt[~young].mean(), leaf_cnt) if a.db2_prior == "yneut" else \
+            (leaf_cnt.masked_fill(young, 0.0) if a.db2_prior == "yzero" else leaf_cnt)
+        self.prior_db2 = node_prior(self.trie, self.lpath, cnt2, start=0)
         self.E = LeafEmb(feats.emb, self.rep)
         k_ = a.exp_level - 1
         self.exp_lo, self.exp_hi = leaf_range(self.lpath, k_, self.trie.n_nodes[k_], self.nL)
         self.lpath_k = self.lpath[:, k_].int()                         # 只留展开层的前缀（给 p2_rank 特征）
-        del pc, pl, leaf_cnt, prev_clk, self.lpath
+        self.node_next = self.lpath[:, k_ + 1].contiguous()             # 叶子在展开层下一层的节点和码（exp2 打分用）
+        self.code_next = torch.from_numpy(items.sid[:, k_ + 1].astype(np.int64)).to(DEV)[self.rep]
+        del pc, pl, leaf_cnt, prev_clk, self.lpath, young, cnt2
         self.pos = torch.full((items.n,), -1, dtype=torch.long, device=DEV)
         self.pos[self.pool] = torch.arange(len(self.pool), device=DEV)
         self.gen, self.dot = load(gen_ckpt, "gen", a), load(dot_ckpt, "dot", a)
@@ -268,7 +302,8 @@ def collect(ctx: DayCtx, ev: D.EvalSet, qpos, feats, items, a, tune_quota=None):
     buf = {}
 
     def put(name, lo, x, cpu=False):
-        # cpu=True：第五轮新增的几路结果放内存，构造特征时再按批搬上 GPU（第 11、12 天的物料池大，显存不够）
+        # cpu=True：第五轮新增的几路结果放内存，构造特征时再按批搬上 GPU（第 11、12 天的物料池大，显存不够）；
+        # 叶子 id 在内存里存 int32（不到 2^31），搬上 GPU 时再转回 int64
         if name not in buf:
             buf[name] = torch.empty((Q,) + tuple(x.shape[1:]), dtype=x.dtype, device="cpu" if cpu else x.device)
         buf[name][lo: lo + len(x)] = x.cpu() if cpu else x
@@ -279,35 +314,60 @@ def collect(ctx: DayCtx, ev: D.EvalSet, qpos, feats, items, a, tune_quota=None):
         brow, bitem = banned_of(ev, lo, hi)
         h = user_states(ctx.gen, feats, ev, lo, hi)
         banned = ctx.trie.banned_index(brow, bitem)
-        c, s, tr = beam_search(ctx.gen, h, K_MAIN, ctx.trie, banned, trace=True)
+        c, s, tr = beam_search(ctx.gen, h, K_MAIN, ctx.trie, banned, trace=True, full_at=kx + 1)
         fin = torch.isfinite(s)
+        put("H", lo, h, cpu=True)                                                 # 第六轮：给所有候选算生成式分
         put("G", lo, ctx.trie.lookup(c.reshape(-1, 8)).view(c.shape[:2]).masked_fill(~fin, -1))
         put("GS", lo, s.masked_fill(~fin, float("nan")))
         # 第五轮：去偏主召回、长尾通道、前缀展开（同一个用户状态和屏蔽）
         put("P2", lo, tr["nodes"][kx].masked_fill(~torch.isfinite(tr["keys"][kx]), -1).int(), cpu=True)
         c2, s2 = beam_search(ctx.gen, h, K_MAIN, ctx.trie, banned, prior=ctx.prior_db, alpha=a.db_alpha)
         f2 = torch.isfinite(s2)
-        put("GD", lo, ctx.trie.lookup(c2.reshape(-1, 8)).view(c2.shape[:2]).masked_fill(~f2, -1), cpu=True)
+        put("GD", lo, ctx.trie.lookup(c2.reshape(-1, 8)).view(c2.shape[:2]).masked_fill(~f2, -1).int(), cpu=True)
         put("GDS", lo, s2.masked_fill(~f2, float("nan")), cpu=True)
         c3, s3 = beam_search(ctx.gen, h, K_TAIL, ctx.trie, banned, prior=ctx.prior_tail, alpha=a.tail_alpha)
-        put("TC", lo, ctx.trie.lookup(c3.reshape(-1, 8)).view(c3.shape[:2]).masked_fill(~torch.isfinite(s3), -1), cpu=True)
+        put("TC", lo, ctx.trie.lookup(c3.reshape(-1, 8)).view(c3.shape[:2]).masked_fill(~torch.isfinite(s3), -1).int(), cpu=True)
+        c4, s4 = beam_search(ctx.gen, h, K_MAIN, ctx.trie, banned, prior=ctx.prior_db2, alpha=a.db2_alpha)
+        f4 = torch.isfinite(s4)
+        put("GD2", lo, ctx.trie.lookup(c4.reshape(-1, 8)).view(c4.shape[:2]).masked_fill(~f4, -1).int(), cpu=True)
+        put("GD2S", lo, s4.masked_fill(~f4, float("nan")), cpu=True)
         prof = user_profile(feats.emb, torch.from_numpy(ev.hist[lo:hi].astype(np.int64)).to(DEV),
                             torch.from_numpy(ev.hist_len[lo:hi].astype(np.int64)).to(DEV), a.prof_s)
         put("PROF", lo, prof.half(), cpu=True)
         bl0 = ctx.leaf_of[bitem]
         ban_key = (brow * ctx.nL + bl0.clamp(min=0))[bl0 >= 0]
         ex, _, _ = expand_topk(tr["nodes"][kx], tr["keys"][kx], a.exp_p, ctx.exp_lo, ctx.exp_hi, ctx.E, prof,
-                               ban_key, ctx.nL, K_EXP)
-        put("EX", lo, ex, cpu=True)
+                               ban_key, ctx.nL, K_EXP, chunk=8)
+        put("EX", lo, ex.int(), cpu=True)
         put("L0", lo, F.log_softmax(ctx.gen.level_logits(h, torch.zeros_like(h), 0), -1).half())
         u = ctx.dot.user_vec(user_states(ctx.dot, feats, ev, lo, hi))
+        # 第六轮：前缀展开的新排序（各项按查询标准化后加权：余弦、第 3 层累计 log p、第 3 层节点热度（减）、双塔分）
+        full = tr["full"]
+
+        def sfn(c0, rows, leaf, j, cos, nb):
+            g, w = c0 + rows, a.exp2_w
+            sc = w[0] * seg_z(rows, cos, nb)
+            if w[1]:
+                sc = sc + w[1] * seg_z(rows, full[g, j, ctx.code_next[leaf]], nb)
+            if w[2]:
+                sc = sc - w[2] * seg_z(rows, ctx.prior_db[kx + 1][ctx.node_next[leaf]], nb)
+            if w[3]:
+                dt = torch.cat([(u[g[i:i + 65536]] * ctx.pool_vec[ctx.pos[ctx.rep[leaf[i:i + 65536]]]].float()).sum(1)
+                                for i in range(0, len(g), 65536)])
+                sc = sc + w[3] * seg_z(rows, dt, nb)
+            return sc
+        ex2, _, _ = expand_topk(tr["nodes"][kx], tr["keys"][kx], a.exp_p, ctx.exp_lo, ctx.exp_hi, ctx.E, prof,
+                                ban_key, ctx.nL, K_EXP, chunk=8, score_fn=sfn)
+        put("EX2", lo, ex2.int(), cpu=True)
+        del full, tr
         put("U", lo, u.half())
         di, _ = topk_chunked(lambda l2, h2: u @ ctx.pool_vec[l2:h2].float().T, ctx.pool, K_MAIN, brow, bitem, hi - lo)
         put("DL", lo, ctx.leaf_of[di.clamp(min=0)].masked_fill(di < 0, -1))
     G, GS, DL, U, L0 = buf["G"], buf["GS"], buf["DL"], buf["U"], buf["L0"]
     GD, GDS, TC, EX, P2, PROF = buf["GD"], buf["GDS"], buf["TC"], buf["EX"], buf["P2"], buf["PROF"]
+    H, GD2, GD2S, EX2 = buf["H"], buf["GD2"], buf["GD2S"], buf["EX2"]
     del buf
-    log(f"  主召回（生成式 + 双塔 + 去偏生成式 + 长尾通道 + 前缀展开）{Q:,} 条（{time.time() - t_start:.0f}s）")
+    log(f"  主召回（生成式 + 双塔 + 两种去偏生成式 + 长尾通道 + 两种前缀展开）{Q:,} 条（{time.time() - t_start:.0f}s）")
 
     # 实时热门 + 新视频通道：按查询时刻排序，流式维护 5 分钟粒度、30 分钟衰减的热度
     t1 = time.time()
@@ -354,12 +414,12 @@ def collect(ctx: DayCtx, ev: D.EvalSet, qpos, feats, items, a, tune_quota=None):
     def rank_in(lst):
         out = []
         for i in range(0, Q, 16384):                                              # lst 可能在内存里：分块搬上 GPU
-            l_, t_ = lst[i: i + 16384].to(DEV), tgt[i: i + 16384]
+            l_, t_ = lst[i: i + 16384].to(DEV).long(), tgt[i: i + 16384]
             eq = (l_ == t_.unsqueeze(1)) & (t_ >= 0).unsqueeze(1)
             out.append(torch.where(eq.any(1), eq.float().argmax(1), torch.full_like(t_, -1)).cpu().numpy())
         return np.concatenate(out)
     src_rank = {"gen": rank_in(G), "dot": rank_in(DL), "hot": rank_in(HOT), "fresh": rank_in(FR),
-                "gdb": rank_in(GD), "tail": rank_in(TC), "exp": rank_in(EX)}
+                "gdb": rank_in(GD), "tail": rank_in(TC), "exp": rank_in(EX), "gdb2": rank_in(GD2), "exp2": rank_in(EX2)}
 
     # 配额合并（之前的方案）：优先级 新视频 → 热门 → 主召回，网格上的所有组合
     quota_hits = {}
@@ -383,7 +443,10 @@ def collect(ctx: DayCtx, ev: D.EvalSet, qpos, feats, items, a, tune_quota=None):
     iday = torch.from_numpy(items.day.astype(np.int64)).to(DEV)
     I2 = torch.full((Q, K_I2I), -1, dtype=torch.long, device=DEV)
     sw = a.i2i_decay ** torch.arange(a.i2i_s, device=DEV).float()
-    Xs, Ms, Bs, labs, qidx = [], [], [], np.full(Q, -1, dtype=np.int64), []
+    # 有目标的列表直接写进按“所有查询”预先分配的整块张量：只有写到的部分才占物理内存（Linux 按页分配），
+    # 不用先存列表再拼接（拼接时释放的小块内存不一定还给系统，峰值接近两倍，第六轮在 15 GB 的容器上会顶到上限）
+    XB, MB, BB, labs, qidx = None, None, None, np.full(Q, -1, dtype=np.int64), []
+    keep_n, nh = 0, 0
     # 特征逐个查询独立计算，批大小不影响结果；第五轮每个查询约 1,500 个候选，批小一些省显存
     for lo in range(0, Q, a.feat_bs):
         hi = min(lo + a.feat_bs, Q)
@@ -399,8 +462,9 @@ def collect(ctx: DayCtx, ev: D.EvalSet, qpos, feats, items, a, tune_quota=None):
                                    a.i2i_m, a.i2i_tau * HOUR)
         I2[lo:hi] = i2
         g, dl, ho, fr = G[lo:hi], DL[lo:hi], HOT[lo:hi], FR[lo:hi]
-        gd, tc, ex = GD[lo:hi].to(DEV), TC[lo:hi].to(DEV), EX[lo:hi].to(DEV)
-        cand = torch.cat([g, dl, ho, fr, i2, gd, tc, ex], 1)                      # [b,C]，新的几路依次放在后面
+        gd, tc, ex = GD[lo:hi].to(DEV).long(), TC[lo:hi].to(DEV).long(), EX[lo:hi].to(DEV).long()
+        gd2, ex2 = GD2[lo:hi].to(DEV).long(), EX2[lo:hi].to(DEV).long()
+        cand = torch.cat([g, dl, ho, fr, i2, gd, tc, ex, gd2, ex2], 1)            # [b,C]，新的几路依次放在后面
         keep = first_keep(cand)
         cl = cand.clamp(min=0)
         gin, gr = mem_rank(cand, g)
@@ -411,9 +475,12 @@ def collect(ctx: DayCtx, ev: D.EvalSet, qpos, feats, items, a, tune_quota=None):
         gdin, gdr = mem_rank(cand, gd)
         tin, tr_ = mem_rank(cand, tc)
         ein, er = mem_rank(cand, ex)
+        gd2in, gd2r = mem_rank(cand, gd2)
+        e2in, e2r = mem_rank(cand, ex2)
         isc = score_of(uk, us, torch.arange(b, device=DEV).unsqueeze(1).expand_as(cand), cand, ctx.nL)
         bits = (gin * BIT["gen"] + din * BIT["dot"] + hin * BIT["hot"] + fin_ * BIT["fresh"] + iin * BIT["i2i"]
-                + gdin * BIT["gdb"] + tin * BIT["tail"] + ein * BIT["exp"]).to(torch.uint8)
+                + gdin * BIT["gdb"] + tin * BIT["tail"] + ein * BIT["exp"]
+                + gd2in.long() * BIT["gdb2"] + e2in.long() * BIT["exp2"]).to(torch.int16)
         gs = GS[lo:hi]
         gmin = torch.nan_to_num(gs, nan=float("inf")).min(1, keepdim=True).values
         glp = torch.where(gin, gs.gather(1, gr.clamp(max=K_MAIN - 1)), gmin - 2.0)
@@ -422,6 +489,10 @@ def collect(ctx: DayCtx, ev: D.EvalSet, qpos, feats, items, a, tune_quota=None):
         gdmin = torch.nan_to_num(gds, nan=float("inf")).min(1, keepdim=True).values
         gdlp = torch.where(gdin, gds.gather(1, gdr.clamp(max=K_MAIN - 1)), gdmin - 2.0)
         gdlp = torch.nan_to_num(gdlp, nan=-60.0, posinf=-60.0, neginf=-60.0)
+        gd2s = GD2S[lo:hi].to(DEV)
+        gd2min = torch.nan_to_num(gd2s, nan=float("inf")).min(1, keepdim=True).values
+        gd2lp = torch.where(gd2in, gd2s.gather(1, gd2r.clamp(max=K_MAIN - 1)), gd2min - 2.0)
+        gd2lp = torch.nan_to_num(gd2lp, nan=-60.0, posinf=-60.0, neginf=-60.0)
         cos = (ctx.E[cl].float() * PROF[lo:hi].to(DEV).float().unsqueeze(1)).sum(-1)
         _, p2r = mem_rank(ctx.lpath_k[cl].long().masked_fill(cand < 0, -2), P2[lo:hi].to(DEV).long())
         rep = ctx.rep[cl]
@@ -430,6 +501,9 @@ def collect(ctx: DayCtx, ev: D.EvalSet, qpos, feats, items, a, tune_quota=None):
         ds = (u.unsqueeze(1) * ctx.pool_vec[rp].float()).sum(-1)
         c1, c2 = sid[rep.clamp(min=0), 0], sid[rep.clamp(min=0), 1]
         l1lp = L0[lo:hi].float().gather(1, c1)
+        # 第六轮：所有候选的生成式前 2、3 层累计 log p（第 1 层复用 L0）
+        gl = prefix_logp(ctx.gen, H[lo:hi].to(DEV), sid[rep.clamp(min=0), :3], 3, lp0=L0[lo:hi])
+        gl = gl.masked_fill((cand < 0).unsqueeze(-1), -60.0).clamp(min=-60.0)
         h1, h2 = sid[hist.clamp(min=0), 0], sid[hist.clamp(min=0), 1]
         m1 = (c1.unsqueeze(2) == h1.unsqueeze(1)) & hv.unsqueeze(1)
         m12 = m1 & (c2.unsqueeze(2) == h2.unsqueeze(1))
@@ -463,15 +537,24 @@ def collect(ctx: DayCtx, ev: D.EvalSet, qpos, feats, items, a, tune_quota=None):
             torch.log1p(c6), torch.log1p(c24), first_seen, tod,
             gdin.float(), torch.log1p(gdr.float()), gdlp,
             tin.float(), torch.log1p(tr_.float()), ein.float(), torch.log1p(er.float()), cos, torch.log1p(p2r.float()),
+            gl[..., 1], gl[..., 2],
+            gd2in.float(), torch.log1p(gd2r.float()), gd2lp, e2in.float(), torch.log1p(e2r.float()),
         ], -1)                                                                    # [b,C,F]
+        keep_n += int(keep.sum())
         lab = ((cand == tgt[lo:hi].unsqueeze(1)) & keep)
         has = lab.any(1)
         li = torch.where(has, lab.float().argmax(1), torch.full_like(tgt[lo:hi], -1))
         labs[lo:hi] = li.cpu().numpy()
         if has.any():
-            Xs.append(X[has].half().cpu())
-            Ms.append(keep[has].cpu())
-            Bs.append(bits[has].cpu())
+            if XB is None:
+                XB = torch.empty((Q,) + tuple(X.shape[1:]), dtype=torch.float16)
+                MB = torch.empty((Q, X.shape[1]), dtype=torch.bool)
+                BB = torch.empty((Q, X.shape[1]), dtype=torch.int16)
+            k = int(has.sum())
+            XB[nh: nh + k] = X[has].half().cpu()
+            MB[nh: nh + k] = keep[has].cpu()
+            BB[nh: nh + k] = bits[has].cpu()
+            nh += k
             qidx.append(np.nonzero(has.cpu().numpy())[0] + lo)
     src_rank["i2i"] = rank_in(I2)
     # 按目标分桶用的属性（只用于分析）：全天点击数（长尾 / 中部 / 头部）、发布天数、查询前的实时点击数
@@ -480,12 +563,12 @@ def collect(ctx: DayCtx, ev: D.EvalSet, qpos, feats, items, a, tune_quota=None):
             "age": (ctx.day - items.day[ev.target]).astype(np.int64),
             "rt": ctx.count(ctx.k_clk, tgt.unsqueeze(1), torch.zeros_like(qt).unsqueeze(1),
                             (qt - DELAY).clamp(min=0).unsqueeze(1)).squeeze(1).cpu().numpy()}
-    B_all, q_all = torch.cat(Bs), np.concatenate(qidx)
+    B_all, q_all = BB[:nh], np.concatenate(qidx)
     bt = B_all[torch.arange(len(q_all)), torch.from_numpy(labs[q_all])]
     cov = {u: float(((bt & ubits(u)) != 0).sum()) / Q for u in UNIONS}
     log(f"  并集与特征（{time.time() - t2:.0f}s），目标在各并集里的比例 " + "，".join(f"{u} {v:.4f}" for u, v in cov.items())
-        + f"，全部八路 {np.mean(labs >= 0):.4f}")
-    return {"X": torch.cat(Xs), "M": torch.cat(Ms), "B": B_all, "lab": labs, "qidx": q_all,
+        + f"，全部十路 {np.mean(labs >= 0):.4f}；每个查询平均 {float(keep_n) / Q:.0f} 个不重复候选")
+    return {"X": XB[:nh], "M": MB[:nh], "B": B_all, "lab": labs, "qidx": q_all,
             "src_rank": src_rank, "quota": quota_hits, "n": Q, "attr": attr}
 
 
@@ -661,8 +744,14 @@ def main():
     ap.add_argument("--exp-level", type=int, default=2, help="前缀展开在第几层（从 1 数）")
     ap.add_argument("--exp-p", type=int, default=200, help="展开 beam 在这一层的前几个前缀")
     ap.add_argument("--prof-s", type=int, default=20, help="内容画像用最近几次点击")
+    # 第六轮（取值在官方协议第 8 天的验证集上选，见 README 6.8 和 r6_probe.py）
+    ap.add_argument("--young-age", type=int, default=1, help="发布天数 ≤ 这个值的视频算新视频")
+    ap.add_argument("--db2-prior", choices=["raw", "yzero", "yneut"], default="yzero", help="gdb2 通道的先验")
+    ap.add_argument("--db2-alpha", type=float, default=0.5)
+    ap.add_argument("--exp2-w", default="1,0,0,1", help="exp2 排序权重：余弦,第 3 层累计 log p,第 3 层节点热度（减）,双塔分")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
+    a.exp2_w = [float(x) for x in a.exp2_w.split(",")]
     torch.set_num_threads(6)
     t_all = time.time()
     proc, ck = Path(a.proc), Path(a.ckpt_dir)
@@ -721,8 +810,8 @@ def main():
     R = {}
     for s_, r in te["src_rank"].items():
         R[f"{s_}_only"] = r
-    R["union_oracle"] = np.where(te["lab"] >= 0, 0, -1)                       # 八路全部
-    for u, key in (("u4", "union4_oracle"), ("u5", "union5_oracle"), ("u7", "union7_oracle")):
+    R["union_oracle"] = np.where(te["lab"] >= 0, 0, -1)                       # 十路全部
+    for u, key in (("u5", "union5_oracle"), ("u7", "union7_oracle"), ("u8", "union8_oracle"), ("u8n", "union8n_oracle")):
         _, _, ok_ = union_mask(te, u)
         R[key] = np.full(te["n"], -1, dtype=np.int64)
         R[key][te["qidx"][ok_.numpy()]] = 0
@@ -743,18 +832,20 @@ def main():
     res["eval"] = out
     # 配对 bootstrap（种子 0）：新方法 vs 基线
     cmp = {}
-    pairs = [("v5", "v4"), ("v5_db", "v4"), ("v5_tail", "v4"), ("v5", "v5_noexpo"), ("v5_noexpo", "v4"), ("v4", "v3")]
+    pairs = [("v6", "v5"), ("v6", "v4"), ("v5", "v4"), ("v5_gall", "v5"), ("v6", "v6_oldch"), ("v6", "v6_nogen"),
+             ("v6", "v6_nogall"), ("v6", "v6_noexpo")]
     for k in (10, 50, 200):
         for new, base in pairs:
             cmp[f"{new}_vs_{base}@{k}"] = paired_boot(hits(R[f"rerank_{base}_s0"], k), hits(R[f"rerank_{new}_s0"], k))
         for base in ("gen_only", "dot_only", "rrf_tuned"):
-            cmp[f"v5_vs_{base}@{k}"] = paired_boot(hits(R[base], k), hits(R["rerank_v5_s0"], k))
+            cmp[f"v6_vs_{base}@{k}"] = paired_boot(hits(R[base], k), hits(R["rerank_v6_s0"], k))
         cmp[f"gdb_vs_gen_only@{k}"] = paired_boot(hits(R["gen_only"], k), hits(R["gdb_only"], k))
+        cmp[f"gdb2_vs_gdb_only@{k}"] = paired_boot(hits(R["gdb_only"], k), hits(R["gdb2_only"], k))
+        cmp[f"exp2_vs_exp_only@{k}"] = paired_boot(hits(R["exp_only"], k), hits(R["exp2_only"], k))
     for K in (50, 200):
         q = te["quota"][best_quota[f"gen|K{K}"]].astype(np.float64)
-        cmp[f"v5_vs_quota_gen@{K}"] = paired_boot(q, hits(R["rerank_v5_s0"], K))
-        cmp[f"v5_noexpo_vs_quota_gen@{K}"] = paired_boot(q, hits(R["rerank_v5_noexpo_s0"], K))
-        cmp[f"v4_vs_quota_gen@{K}"] = paired_boot(q, hits(R["rerank_v4_s0"], K))
+        for g_ in ("v6", "v6_noexpo", "v5", "v4"):
+            cmp[f"{g_}_vs_quota_gen@{K}"] = paired_boot(q, hits(R[f"rerank_{g_}_s0"], K))
     res["bootstrap"] = cmp
     # 分桶：长尾 / 中部 / 头部（目标当天的全天点击数）与发布天数
     at = te["attr"]
@@ -764,12 +855,14 @@ def main():
     bk = {}
     for bn, m in buckets.items():
         row = {"share": round(float(m.mean()), 4)}
-        for key in ("gen_only", "gdb_only", "tail_only", "exp_only", "dot_only", "i2i_only", "union5_oracle",
-                    "union7_oracle", "rerank_v4_s0", "rerank_v5_db_s0", "rerank_v5_tail_s0", "rerank_v5_s0"):
+        for key in ("gen_only", "gdb_only", "gdb2_only", "tail_only", "exp_only", "exp2_only", "dot_only", "i2i_only",
+                    "union5_oracle", "union7_oracle", "union8n_oracle", "rerank_v4_s0", "rerank_v5_s0", "rerank_v5_gall_s0",
+                    "rerank_v6_oldch_s0", "rerank_v6_nogen_s0", "rerank_v6_nogall_s0", "rerank_v6_s0"):
             row[key] = round(float(hits(R[key], 200 if "oracle" in key else 50)[m].mean()), 5)
         row["quota_gen_K50"] = round(float(te["quota"][best_quota["gen|K50"]][m].mean()), 5)
         if m.sum() >= 200:
             row["v5_vs_v4@50"] = paired_boot(hits(R["rerank_v4_s0"], 50)[m], hits(R["rerank_v5_s0"], 50)[m])
+            row["v6_vs_v5@50"] = paired_boot(hits(R["rerank_v5_s0"], 50)[m], hits(R["rerank_v6_s0"], 50)[m])
         bk[bn] = row
     res["buckets"] = bk
     res["n_eval"] = int(te["n"])

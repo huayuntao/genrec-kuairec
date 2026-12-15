@@ -1,0 +1,150 @@
+/root/autodl-tmp/jobprep/recsys/code/genrec/multichannel_eval.py:29: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  m.load_state_dict(torch.load(path, map_location=DEV))
+04:15:57   i2i 共现 58,978,745 条，GPU 已用 8.7 GiB
+04:16:01 day11 test：查询 113,367，用 113,367
+04:40:14   主召回（生成式 + 双塔 + 两种去偏生成式 + 长尾通道 + 两种前缀展开）113,367 条（1453s）
+04:40:53   实时热门 + 新视频通道（38s）
+04:46:28   并集与特征（329s），目标在各并集里的比例 u4 0.1747，u5 0.1991，u5db 0.2004，u5t 0.2045，u7 0.2058，u8 0.2071，u7n 0.2098，u8n 0.2164，全部十路 0.2203；每个查询平均 1358 个不重复候选
+04:49:48 配额（训练集选出）{'gen|K50': 'gen|K50|hot0.6|fresh0.4', 'gen|K200': 'gen|K200|hot0.5|fresh0.3', 'dot|K50': 'dot|K50|hot0.6|fresh0.3', 'dot|K200': 'dot|K200|hot0.5|fresh0.3'}；RRF 权重 (0.5, 0.5, 1.0, 1.0)
+04:50:30   粗排[v4] seed 0：验证 HR@50 逐轮 [0.4692, 0.4701, 0.4701, 0.4714, 0.4829, 0.4696, 0.4745, 0.4732, 0.4812, 0.4688, 0.4807, 0.4763]
+04:51:16   粗排[v4] seed 1：验证 HR@50 逐轮 [0.4502, 0.4533, 0.4595, 0.463, 0.4696, 0.4679, 0.4714, 0.4723, 0.4674, 0.471, 0.4701, 0.4767]
+04:51:55   粗排[v4] seed 2：验证 HR@50 逐轮 [0.4723, 0.4741, 0.4847, 0.4878, 0.4821, 0.4829, 0.4812, 0.4794, 0.4843, 0.4856, 0.4865, 0.4803]
+04:52:48   粗排[v5] seed 0：验证 HR@50 逐轮 [0.4455, 0.4558, 0.4528, 0.4605, 0.4507, 0.4515, 0.4558, 0.4503, 0.4528, 0.4593, 0.4533, 0.4631]
+04:53:39   粗排[v5] seed 1：验证 HR@50 逐轮 [0.4335, 0.4494, 0.4528, 0.4584, 0.4498, 0.4473, 0.4653, 0.464, 0.4653, 0.4623, 0.4648, 0.467]
+04:54:28   粗排[v5] seed 2：验证 HR@50 逐轮 [0.4481, 0.4563, 0.4558, 0.4605, 0.4584, 0.4494, 0.4567, 0.4545, 0.4631, 0.4653, 0.4618, 0.464]
+04:55:17   粗排[v5_gall] seed 0：验证 HR@50 逐轮 [0.4481, 0.4571, 0.4507, 0.455, 0.4575, 0.4524, 0.4597, 0.4558, 0.464, 0.4674, 0.4648, 0.4627]
+04:56:04   粗排[v5_gall] seed 1：验证 HR@50 逐轮 [0.434, 0.4477, 0.4567, 0.464, 0.4515, 0.443, 0.4653, 0.4726, 0.4747, 0.47, 0.473, 0.4768]
+04:56:56   粗排[v5_gall] seed 2：验证 HR@50 逐轮 [0.449, 0.4511, 0.4567, 0.4644, 0.4631, 0.4541, 0.4666, 0.4563, 0.4687, 0.473, 0.4666, 0.47]
+04:57:54   粗排[v6_oldch] seed 0：验证 HR@50 逐轮 [0.4395, 0.4532, 0.4566, 0.4519, 0.4583, 0.4629, 0.4595, 0.4612, 0.4659, 0.46, 0.4659, 0.4668]
+04:58:54   粗排[v6_oldch] seed 1：验证 HR@50 逐轮 [0.4557, 0.46, 0.4647, 0.4753, 0.4638, 0.471, 0.4676, 0.4715, 0.4766, 0.4693, 0.4749, 0.4736]
+04:59:52   粗排[v6_oldch] seed 2：验证 HR@50 逐轮 [0.4527, 0.4532, 0.4561, 0.4612, 0.4519, 0.4655, 0.4617, 0.4629, 0.4727, 0.4668, 0.4655, 0.4706]
+05:00:44   粗排[v6_nogen] seed 0：验证 HR@50 逐轮 [0.4153, 0.4405, 0.4426, 0.4409, 0.4321, 0.4515, 0.4519, 0.4536, 0.4397, 0.4527, 0.4468, 0.4536]
+05:01:34   粗排[v6_nogen] seed 1：验证 HR@50 逐轮 [0.4304, 0.4254, 0.4405, 0.4422, 0.4414, 0.4443, 0.4493, 0.4414, 0.4544, 0.4498, 0.451, 0.4418]
+05:02:25   粗排[v6_nogen] seed 2：验证 HR@50 逐轮 [0.4477, 0.4632, 0.4599, 0.4678, 0.467, 0.4691, 0.4805, 0.4792, 0.4704, 0.4729, 0.4746, 0.4788]
+05:03:23   粗排[v6_nogall] seed 0：验证 HR@50 逐轮 [0.4207, 0.4313, 0.4317, 0.4342, 0.4354, 0.4321, 0.4415, 0.4354, 0.4399, 0.4407, 0.4395, 0.4395]
+05:04:22   粗排[v6_nogall] seed 1：验证 HR@50 逐轮 [0.4374, 0.4411, 0.446, 0.4529, 0.4517, 0.4525, 0.4497, 0.4566, 0.455, 0.4603, 0.4545, 0.4598]
+05:05:20   粗排[v6_nogall] seed 2：验证 HR@50 逐轮 [0.4521, 0.4594, 0.4586, 0.4639, 0.4529, 0.4639, 0.4684, 0.4729, 0.4635, 0.4696, 0.4676, 0.4688]
+05:06:20   粗排[v6] seed 0：验证 HR@50 逐轮 [0.4215, 0.4329, 0.4366, 0.4378, 0.4362, 0.4382, 0.4403, 0.435, 0.4423, 0.4419, 0.4439, 0.4444]
+05:07:17   粗排[v6] seed 1：验证 HR@50 逐轮 [0.4248, 0.4517, 0.4525, 0.4545, 0.4623, 0.4603, 0.4562, 0.4566, 0.4558, 0.4554, 0.4566, 0.4607]
+05:08:18   粗排[v6] seed 2：验证 HR@50 逐轮 [0.4505, 0.4574, 0.4643, 0.466, 0.4574, 0.468, 0.4733, 0.4741, 0.4651, 0.4672, 0.4713, 0.4749]
+05:09:08   粗排[v6_noexpo] seed 0：验证 HR@50 逐轮 [0.4211, 0.4219, 0.4256, 0.4207, 0.4256, 0.4195, 0.4346, 0.4317, 0.4285, 0.4321, 0.4346, 0.4382]
+05:10:01   粗排[v6_noexpo] seed 1：验证 HR@50 逐轮 [0.4268, 0.4338, 0.4395, 0.4423, 0.448, 0.4513, 0.4513, 0.4529, 0.4525, 0.459, 0.4509, 0.4554]
+05:10:51   粗排[v6_noexpo] seed 2：验证 HR@50 逐轮 [0.4497, 0.4545, 0.4558, 0.4603, 0.448, 0.4594, 0.4639, 0.4578, 0.4566, 0.4607, 0.4668, 0.4627]
+/root/autodl-tmp/jobprep/recsys/code/genrec/multichannel_eval.py:29: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  m.load_state_dict(torch.load(path, map_location=DEV))
+05:11:51   i2i 共现 57,864,619 条，GPU 已用 9.4 GiB
+05:11:55 day12 test：查询 112,993，用 30,000
+05:18:42   主召回（生成式 + 双塔 + 两种去偏生成式 + 长尾通道 + 两种前缀展开）30,000 条（406s）
+05:18:56   实时热门 + 新视频通道（14s）
+05:20:23   并集与特征（88s），目标在各并集里的比例 u4 0.1861，u5 0.2084，u5db 0.2093，u5t 0.2138，u7 0.2146，u8 0.2160，u7n 0.2171，u8n 0.2252，全部十路 0.2290；每个查询平均 1372 个不重复候选
+05:21:24 gen_only                     {'HR@10': 0.0101, 'HR@50': 0.0325, 'HR@200': 0.06137, 'NDCG@10': 0.0051}
+05:21:24 dot_only                     {'HR@10': 0.01007, 'HR@50': 0.0283, 'HR@200': 0.0614, 'NDCG@10': 0.00508}
+05:21:24 hot_only                     {'HR@10': 0.03663, 'HR@50': 0.06157, 'HR@200': 0.1069, 'NDCG@10': 0.02383}
+05:21:24 fresh_only                   {'HR@10': 0.01193, 'HR@50': 0.0271, 'HR@200': 0.03553, 'NDCG@10': 0.0068}
+05:21:24 gdb_only                     {'HR@10': 0.01023, 'HR@50': 0.03193, 'HR@200': 0.05997, 'NDCG@10': 0.00511}
+05:21:24 tail_only                    {'HR@10': 0.00013, 'HR@50': 0.0002, 'HR@200': 0.00097, 'NDCG@10': 7e-05}
+05:21:24 exp_only                     {'HR@10': 0.00063, 'HR@50': 0.00277, 'HR@200': 0.00837, 'NDCG@10': 0.00034}
+05:21:24 gdb2_only                    {'HR@10': 0.01363, 'HR@50': 0.03043, 'HR@200': 0.05193, 'NDCG@10': 0.00705}
+05:21:24 exp2_only                    {'HR@10': 0.00733, 'HR@50': 0.01877, 'HR@200': 0.0385, 'NDCG@10': 0.00387}
+05:21:24 i2i_only                     {'HR@10': 0.02467, 'HR@50': 0.05297, 'HR@200': 0.091, 'NDCG@10': 0.01372}
+05:21:24 union_oracle                 {'HR@10': 0.22897, 'HR@50': 0.22897, 'HR@200': 0.22897, 'NDCG@10': 0.22897}
+05:21:24 union5_oracle                {'HR@10': 0.20843, 'HR@50': 0.20843, 'HR@200': 0.20843, 'NDCG@10': 0.20843}
+05:21:24 union7_oracle                {'HR@10': 0.21457, 'HR@50': 0.21457, 'HR@200': 0.21457, 'NDCG@10': 0.21457}
+05:21:24 union8_oracle                {'HR@10': 0.21603, 'HR@50': 0.21603, 'HR@200': 0.21603, 'NDCG@10': 0.21603}
+05:21:24 union8n_oracle               {'HR@10': 0.22517, 'HR@50': 0.22517, 'HR@200': 0.22517, 'NDCG@10': 0.22517}
+05:21:24 rrf_tuned                    {'HR@10': 0.02103, 'HR@50': 0.0717, 'HR@200': 0.12483, 'NDCG@10': 0.01039}
+05:21:24 rrf_equal_gen_dot            {'HR@10': 0.01017, 'HR@50': 0.03333, 'HR@200': 0.06987, 'NDCG@10': 0.00536}
+05:21:24 rerank_v4_s0                 {'HR@10': 0.04967, 'HR@50': 0.1032, 'HR@200': 0.16743, 'NDCG@10': 0.02891}
+05:21:24 rerank_v4_s1                 {'HR@10': 0.05233, 'HR@50': 0.10397, 'HR@200': 0.16633, 'NDCG@10': 0.03168}
+05:21:24 rerank_v4_s2                 {'HR@10': 0.05063, 'HR@50': 0.1043, 'HR@200': 0.16727, 'NDCG@10': 0.0306}
+05:21:24 rerank_v5_s0                 {'HR@10': 0.04883, 'HR@50': 0.1027, 'HR@200': 0.16823, 'NDCG@10': 0.02834}
+05:21:24 rerank_v5_s1                 {'HR@10': 0.0511, 'HR@50': 0.10587, 'HR@200': 0.16927, 'NDCG@10': 0.02989}
+05:21:24 rerank_v5_s2                 {'HR@10': 0.0494, 'HR@50': 0.10533, 'HR@200': 0.1688, 'NDCG@10': 0.02929}
+05:21:24 rerank_v5_gall_s0            {'HR@10': 0.05153, 'HR@50': 0.1067, 'HR@200': 0.17137, 'NDCG@10': 0.03093}
+05:21:24 rerank_v5_gall_s1            {'HR@10': 0.05037, 'HR@50': 0.1076, 'HR@200': 0.17077, 'NDCG@10': 0.02947}
+05:21:24 rerank_v5_gall_s2            {'HR@10': 0.05067, 'HR@50': 0.10577, 'HR@200': 0.17017, 'NDCG@10': 0.02994}
+05:21:24 rerank_v6_oldch_s0           {'HR@10': 0.04893, 'HR@50': 0.10507, 'HR@200': 0.17, 'NDCG@10': 0.02843}
+05:21:24 rerank_v6_oldch_s1           {'HR@10': 0.0501, 'HR@50': 0.104, 'HR@200': 0.17103, 'NDCG@10': 0.03009}
+05:21:24 rerank_v6_oldch_s2           {'HR@10': 0.05217, 'HR@50': 0.106, 'HR@200': 0.17257, 'NDCG@10': 0.03108}
+05:21:24 rerank_v6_nogen_s0           {'HR@10': 0.0524, 'HR@50': 0.1059, 'HR@200': 0.17207, 'NDCG@10': 0.03123}
+05:21:24 rerank_v6_nogen_s1           {'HR@10': 0.05, 'HR@50': 0.10267, 'HR@200': 0.17143, 'NDCG@10': 0.0288}
+05:21:24 rerank_v6_nogen_s2           {'HR@10': 0.05217, 'HR@50': 0.1061, 'HR@200': 0.17253, 'NDCG@10': 0.0306}
+05:21:24 rerank_v6_nogall_s0          {'HR@10': 0.05197, 'HR@50': 0.1058, 'HR@200': 0.17223, 'NDCG@10': 0.03085}
+05:21:24 rerank_v6_nogall_s1          {'HR@10': 0.0526, 'HR@50': 0.10403, 'HR@200': 0.1713, 'NDCG@10': 0.03108}
+05:21:24 rerank_v6_nogall_s2          {'HR@10': 0.0535, 'HR@50': 0.1062, 'HR@200': 0.17017, 'NDCG@10': 0.03221}
+05:21:24 rerank_v6_s0                 {'HR@10': 0.0532, 'HR@50': 0.10663, 'HR@200': 0.1736, 'NDCG@10': 0.03151}
+05:21:24 rerank_v6_s1                 {'HR@10': 0.0509, 'HR@50': 0.1052, 'HR@200': 0.17347, 'NDCG@10': 0.02993}
+05:21:24 rerank_v6_s2                 {'HR@10': 0.05153, 'HR@50': 0.10657, 'HR@200': 0.1731, 'NDCG@10': 0.0306}
+05:21:24 rerank_v6_noexpo_s0          {'HR@10': 0.05097, 'HR@50': 0.10343, 'HR@200': 0.16983, 'NDCG@10': 0.02953}
+05:21:24 rerank_v6_noexpo_s1          {'HR@10': 0.05157, 'HR@50': 0.103, 'HR@200': 0.16943, 'NDCG@10': 0.03047}
+05:21:24 rerank_v6_noexpo_s2          {'HR@10': 0.04997, 'HR@50': 0.10373, 'HR@200': 0.16997, 'NDCG@10': 0.02913}
+05:21:24 quota_gen|K50                {'HR@50': 0.06907, 'config': 'gen|K50|hot0.6|fresh0.4'}
+05:21:24 quota_gen|K200               {'HR@200': 0.122, 'config': 'gen|K200|hot0.5|fresh0.3'}
+05:21:24 quota_dot|K50                {'HR@50': 0.07037, 'config': 'dot|K50|hot0.6|fresh0.3'}
+05:21:24 quota_dot|K200               {'HR@200': 0.1208, 'config': 'dot|K200|hot0.5|fresh0.3'}
+05:21:24 rerank_v4_mean               {'HR@10': 0.05088, 'HR@50': 0.10382, 'HR@200': 0.16701, 'NDCG@10': 0.0304, 'seed_range_HR@50': [0.1032, 0.1043]}
+05:21:24 rerank_v5_mean               {'HR@10': 0.04978, 'HR@50': 0.10463, 'HR@200': 0.16877, 'NDCG@10': 0.02917, 'seed_range_HR@50': [0.1027, 0.10587]}
+05:21:24 rerank_v5_gall_mean          {'HR@10': 0.05086, 'HR@50': 0.10669, 'HR@200': 0.17077, 'NDCG@10': 0.03011, 'seed_range_HR@50': [0.10577, 0.1076]}
+05:21:24 rerank_v6_oldch_mean         {'HR@10': 0.0504, 'HR@50': 0.10502, 'HR@200': 0.1712, 'NDCG@10': 0.02987, 'seed_range_HR@50': [0.104, 0.106]}
+05:21:24 rerank_v6_nogen_mean         {'HR@10': 0.05152, 'HR@50': 0.10489, 'HR@200': 0.17201, 'NDCG@10': 0.03021, 'seed_range_HR@50': [0.10267, 0.1061]}
+05:21:24 rerank_v6_nogall_mean        {'HR@10': 0.05269, 'HR@50': 0.10534, 'HR@200': 0.17123, 'NDCG@10': 0.03138, 'seed_range_HR@50': [0.10403, 0.1062]}
+05:21:24 rerank_v6_mean               {'HR@10': 0.05188, 'HR@50': 0.10613, 'HR@200': 0.17339, 'NDCG@10': 0.03068, 'seed_range_HR@50': [0.1052, 0.10663]}
+05:21:24 rerank_v6_noexpo_mean        {'HR@10': 0.05084, 'HR@50': 0.10339, 'HR@200': 0.16974, 'NDCG@10': 0.02971, 'seed_range_HR@50': [0.103, 0.10373]}
+05:21:24 v6_vs_v5@10                  rel +0.089 CI [0.0608, 0.1189]
+05:21:24 v6_vs_v4@10                  rel +0.071 CI [0.0427, 0.0999]
+05:21:24 v5_vs_v4@10                  rel -0.017 CI [-0.0439, 0.013]
+05:21:24 v5_gall_vs_v5@10             rel +0.055 CI [0.0296, 0.0841]
+05:21:24 v6_vs_v6_oldch@10            rel +0.087 CI [0.0585, 0.1177]
+05:21:24 v6_vs_v6_nogen@10            rel +0.015 CI [-0.0095, 0.0398]
+05:21:24 v6_vs_v6_nogall@10           rel +0.024 CI [0.0, 0.05]
+05:21:24 v6_vs_v6_noexpo@10           rel +0.044 CI [0.0203, 0.0678]
+05:21:24 v6_vs_gen_only@10            rel +4.267 CI [3.7484, 4.9245]
+05:21:24 v6_vs_dot_only@10            rel +4.285 CI [3.7368, 4.959]
+05:21:24 v6_vs_rrf_tuned@10           rel +1.529 CI [1.3641, 1.7152]
+05:21:24 gdb_vs_gen_only@10           rel +0.013 CI [-0.0381, 0.0717]
+05:21:24 gdb2_vs_gdb_only@10          rel +0.332 CI [0.2239, 0.453]
+05:21:24 exp2_vs_exp_only@10          rel +10.579 CI [6.7584, 18.5887]
+05:21:24 v6_vs_v5@50                  rel +0.038 CI [0.0218, 0.0565]
+05:21:24 v6_vs_v4@50                  rel +0.033 CI [0.0168, 0.0495]
+05:21:24 v5_vs_v4@50                  rel -0.005 CI [-0.0211, 0.0111]
+05:21:24 v5_gall_vs_v5@50             rel +0.039 CI [0.0248, 0.0541]
+05:21:24 v6_vs_v6_oldch@50            rel +0.015 CI [0.0, 0.031]
+05:21:24 v6_vs_v6_nogen@50            rel +0.007 CI [-0.0071, 0.0211]
+05:21:24 v6_vs_v6_nogall@50           rel +0.008 CI [-0.0059, 0.0222]
+05:21:24 v6_vs_v6_noexpo@50           rel +0.031 CI [0.0165, 0.0448]
+05:21:24 v6_vs_gen_only@50            rel +2.281 CI [2.0866, 2.4946]
+05:21:24 v6_vs_dot_only@50            rel +2.768 CI [2.5334, 3.0194]
+05:21:24 v6_vs_rrf_tuned@50           rel +0.487 CI [0.442, 0.5342]
+05:21:24 gdb_vs_gen_only@50           rel -0.017 CI [-0.0406, 0.0074]
+05:21:24 gdb2_vs_gdb_only@50          rel -0.047 CI [-0.0984, 0.0076]
+05:21:24 exp2_vs_exp_only@50          rel +5.783 CI [4.5643, 7.4465]
+05:21:24 v6_vs_v5@200                 rel +0.032 CI [0.0215, 0.0423]
+05:21:24 v6_vs_v4@200                 rel +0.037 CI [0.0268, 0.0467]
+05:21:24 v5_vs_v4@200                 rel +0.005 CI [-0.0047, 0.0139]
+05:21:24 v5_gall_vs_v5@200            rel +0.019 CI [0.011, 0.0262]
+05:21:24 v6_vs_v6_oldch@200           rel +0.021 CI [0.0112, 0.0308]
+05:21:24 v6_vs_v6_nogen@200           rel +0.009 CI [0.0013, 0.0164]
+05:21:24 v6_vs_v6_nogall@200          rel +0.008 CI [0.0002, 0.016]
+05:21:24 v6_vs_v6_noexpo@200          rel +0.022 CI [0.0132, 0.0314]
+05:21:24 v6_vs_gen_only@200           rel +1.829 CI [1.7142, 1.9488]
+05:21:24 v6_vs_dot_only@200           rel +1.827 CI [1.7102, 1.9435]
+05:21:24 v6_vs_rrf_tuned@200          rel +0.391 CI [0.3632, 0.4202]
+05:21:24 gdb_vs_gen_only@200          rel -0.023 CI [-0.0407, -0.0054]
+05:21:24 gdb2_vs_gdb_only@200         rel -0.134 CI [-0.1705, -0.0956]
+05:21:24 exp2_vs_exp_only@200         rel +3.602 CI [3.1003, 4.2119]
+05:21:24 v6_vs_quota_gen@50           rel +0.544 CI [0.4974, 0.5943]
+05:21:24 v6_noexpo_vs_quota_gen@50    rel +0.498 CI [0.4513, 0.5489]
+05:21:24 v5_vs_quota_gen@50           rel +0.487 CI [0.44, 0.5373]
+05:21:24 v4_vs_quota_gen@50           rel +0.494 CI [0.4503, 0.5448]
+05:21:24 v6_vs_quota_gen@200          rel +0.423 CI [0.3948, 0.4524]
+05:21:24 v6_noexpo_vs_quota_gen@200   rel +0.392 CI [0.3642, 0.4217]
+05:21:24 v5_vs_quota_gen@200          rel +0.379 CI [0.3514, 0.4075]
+05:21:24 v4_vs_quota_gen@200          rel +0.372 CI [0.3459, 0.4017]
+05:21:24 longtail(<=100)    share=0.5473 gen_only=0.00195 gdb_only=0.00256 gdb2_only=0.0028 tail_only=0.0003 exp_only=0.0028 exp2_only=0.00402 dot_only=0.00262 i2i_only=0.00353 union5_oracle=0.03234 union7_oracle=0.03989 union8n_oracle=0.04464 rerank_v4_s0=0.00804 rerank_v5_s0=0.01133 rerank_v5_gall_s0=0.01041 rerank_v6_oldch_s0=0.01072 rerank_v6_nogen_s0=0.00853 rerank_v6_nogall_s0=0.01005 rerank_v6_s0=0.00907 quota_gen_K50=0.00225
+05:21:24 mid(101-1000)      share=0.3489 gen_only=0.04471 gdb_only=0.0449 gdb2_only=0.0449 tail_only=0.0001 exp_only=0.00248 exp2_only=0.02837 dot_only=0.04232 i2i_only=0.03668 union5_oracle=0.29232 union7_oracle=0.29786 union8n_oracle=0.31935 rerank_v4_s0=0.10709 rerank_v5_s0=0.11301 rerank_v5_gall_s0=0.11186 rerank_v6_oldch_s0=0.11378 rerank_v6_nogen_s0=0.10986 rerank_v6_nogall_s0=0.11311 rerank_v6_s0=0.1133 quota_gen_K50=0.05283
+05:21:24 head(>1000)        share=0.1038 gen_only=0.15259 gdb_only=0.14327 gdb2_only=0.12753 tail_only=0.0 exp_only=0.00353 exp2_only=0.06425 dot_only=0.11661 i2i_only=0.36845 union5_oracle=0.85512 union7_oracle=0.85577 union8n_oracle=0.86058 rerank_v4_s0=0.59203 rerank_v5_s0=0.54995 rerank_v5_gall_s0=0.59717 rerank_v6_oldch_s0=0.5734 rerank_v6_nogen_s0=0.60617 rerank_v6_nogall_s0=0.58625 rerank_v6_s0=0.59878 quota_gen_K50=0.47607
+05:21:24 age0               share=0.1323 gen_only=0.0005 gdb_only=0.00025 gdb2_only=0.00076 tail_only=0.0005 exp_only=0.00428 exp2_only=0.00277 dot_only=0.00302 i2i_only=0.01461 union5_oracle=0.28715 union7_oracle=0.29673 union8n_oracle=0.29547 rerank_v4_s0=0.15768 rerank_v5_s0=0.19068 rerank_v5_gall_s0=0.17809 rerank_v6_oldch_s0=0.18615 rerank_v6_nogen_s0=0.16322 rerank_v6_nogall_s0=0.17154 rerank_v6_s0=0.15768 quota_gen_K50=0.13879
+05:21:24 age1               share=0.5142 gen_only=0.04388 gdb_only=0.04447 gdb2_only=0.05776 tail_only=0.00019 exp_only=0.00305 exp2_only=0.02139 dot_only=0.02988 i2i_only=0.08874 union5_oracle=0.24418 union7_oracle=0.25092 union8n_oracle=0.26959 rerank_v4_s0=0.14714 rerank_v5_s0=0.13904 rerank_v5_gall_s0=0.14779 rerank_v6_oldch_s0=0.14507 rerank_v6_nogen_s0=0.14818 rerank_v6_nogall_s0=0.14747 rerank_v6_s0=0.15227 quota_gen_K50=0.08641
+05:21:24 age2               share=0.1752 gen_only=0.04756 gdb_only=0.0449 gdb2_only=0.00342 tail_only=0.00019 exp_only=0.00133 exp2_only=0.02873 dot_only=0.05365 i2i_only=0.0215 union5_oracle=0.16971 union7_oracle=0.17352 union8n_oracle=0.17846 rerank_v4_s0=0.0253 rerank_v5_s0=0.02302 rerank_v5_gall_s0=0.02626 rerank_v6_oldch_s0=0.02302 rerank_v6_nogen_s0=0.02873 rerank_v6_nogall_s0=0.02721 rerank_v6_s0=0.03025 quota_gen_K50=0.01598
+05:21:24 age>=3             share=0.1782 gen_only=0.0086 gdb_only=0.00655 gdb2_only=0.00019 tail_only=0.0 exp_only=0.00224 exp2_only=0.01328 dot_only=0.01758 i2i_only=0.00916 union5_oracle=0.08491 union7_oracle=0.08902 union8n_oracle=0.09071 rerank_v4_s0=0.01253 rerank_v5_s0=0.01085 rerank_v5_gall_s0=0.01421 rerank_v6_oldch_s0=0.0101 rerank_v6_nogen_s0=0.01721 rerank_v6_nogall_s0=0.01403 rerank_v6_s0=0.01216 quota_gen_K50=0.01945
+05:21:24 完成，用时 66.4 分钟
