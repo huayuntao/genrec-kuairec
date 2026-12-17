@@ -728,7 +728,8 @@ def summary(r, ks=(10, 50, 200)):
     return out
 
 
-def main():
+def parser():
+    """命令行参数（在线回放 replay.py 也用它，保证和离线评测同一套默认值）。"""
     ap = argparse.ArgumentParser()
     ap.add_argument("--proc", default="/root/autodl-tmp/jobprep/recsys/data/proc")
     ap.add_argument("--ckpt-dir", default="/root/autodl-tmp/jobprep/recsys/ckpt")
@@ -775,7 +776,11 @@ def main():
     ap.add_argument("--db2-alpha", type=float, default=0.5)
     ap.add_argument("--exp2-w", default="1,0,0,1", help="exp2 排序权重：余弦,第 3 层累计 log p,第 3 层节点热度（减）,双塔分")
     ap.add_argument("--out", required=True)
-    a = ap.parse_args()
+    return ap
+
+
+def main():
+    a = parser().parse_args()
     a.exp2_w = [float(x) for x in a.exp2_w.split(",")]
     torch.set_num_threads(6)
     t_all = time.time()
